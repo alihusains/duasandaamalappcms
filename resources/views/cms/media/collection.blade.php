@@ -1,0 +1,3 @@
+@extends('layouts.admin')
+@section('title', $row->title)
+@section('content')<div class="card"><div class="card-header"><i class="bi bi-collection me-1"></i> {{ $row->title }}</div><div class="table-responsive"><table class="table mb-0"><thead><tr><th>ID</th><th>Type</th><th>Title</th><th>Language</th><th>Visible</th></tr></thead><tbody>@foreach($assets as $asset)<tr><td><a href="{{ route('admin.cms.media.asset', $asset->id) }}">#{{ $asset->id }}</a></td><td>{{ $asset->media_type }}</td><td>{{ $asset->title ?: $asset->title_en }}</td><td>{{ $asset->language_code }}</td><td>{{ $asset->is_visible ? 'Yes' : 'No' }}</td></tr>@endforeach</tbody></table></div></div>@endsection

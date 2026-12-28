@@ -1,0 +1,727 @@
+.duas-review-app * {
+box-sizing: border-box;
+}
+
+.duas-review-app {
+margin: 0; background: #f2f4f7; color: #1c1c1c; font-family: -apple-system, "Segoe UI", sans-serif;
+}
+
+.duas-review-app .app {
+max-width: 980px; margin: 0 auto; min-height: 100vh; background: #fff; box-shadow: 0 0 20px rgba(0,0,0,.06); display: flex; flex-direction: column;
+}
+
+.duas-review-app header {
+position: sticky; top: 0; z-index: 5; background: #114b36; color: #fff; padding: 10px 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+
+.duas-review-app header .back {
+border: 0; background: rgba(255,255,255,.15); color: #fff; border-radius: 8px; padding: 7px 11px; font-size: 14px; cursor: pointer;
+}
+
+.duas-review-app header .back:disabled {
+opacity: .35; cursor: default;
+}
+
+.duas-review-app header h1 {
+font-size: 16px; margin: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.duas-review-app header .home-btn, .duas-review-app header .settings-btn, .duas-review-app header .pending-btn, .duas-review-app header .db-btn {
+border: 0; background: rgba(255,255,255,.15); color: #fff; border-radius: 8px; padding: 7px 11px; font-size: 14px; cursor: pointer;
+}
+
+.duas-review-app .searchbar {
+padding: 10px 14px; border-bottom: 1px solid #e5e5e5; background: #fafafa;
+}
+
+.duas-review-app .searchbar input {
+width: 100%; padding: 9px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px;
+}
+
+.duas-review-app .crumb {
+padding: 10px 16px 0; font-size: 13px; color: #555; font-family: "Noto Serif Gujarati", serif;
+}
+
+.duas-review-app .crumb button {
+border: 0; background: none; color: #114b36; text-decoration: underline; cursor: pointer; padding: 0; font: inherit;
+}
+
+.duas-review-app main {
+flex: 1; padding: 12px 16px 40px;
+}
+
+.duas-review-app .gj {
+font-family: "Noto Serif Gujarati", serif;
+}
+
+.duas-review-app .section-title {
+margin: 4px 0 12px; font-size: 20px; font-weight: 600;
+}
+
+.duas-review-app .section-sub {
+margin: -8px 0 14px; color: #666; font-size: 14px;
+}
+
+.duas-review-app .sec-grid {
+display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px;
+}
+
+.duas-review-app .sec-card {
+border: 1px solid #ddd; border-radius: 12px; padding: 16px; cursor: pointer; background: #fff; text-align: left;
+}
+
+.duas-review-app .sec-card:hover {
+border-color: #114b36; box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.duas-review-app .sec-card .gj {
+font-size: 20px; font-weight: 600; display: block; color: #114b36;
+}
+
+.duas-review-app .sec-card small {
+display: block; color: #666; margin-top: 4px; font-size: 13px;
+}
+
+.duas-review-app .sec-card .cnt {
+display: inline-block; margin-top: 10px; background: #eef4f1; color: #114b36; border-radius: 20px; padding: 2px 9px; font-size: 12px;
+}
+
+.duas-review-app .cat-list {
+display: flex; flex-direction: column;
+}
+
+.duas-review-app .cat-row {
+display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #eee; background: #fff; padding: 12px 8px; cursor: pointer; font-size: 15px;
+}
+
+.duas-review-app .cat-row:hover {
+background: #f4f8f6;
+}
+
+.duas-review-app .cat-row .num {
+width: 26px; color: #999; font-size: 12px; text-align: right; flex: none;
+}
+
+.duas-review-app .cat-row .txt {
+flex: 1; min-width: 0;
+}
+
+.duas-review-app .cat-row .txt .gj {
+display: block; font-size: 16px; font-weight: 600;
+}
+
+.duas-review-app .cat-row .txt .en {
+display: block; color: #666; font-size: 13px; margin-top: 2px;
+}
+
+.duas-review-app .cat-row .arrow {
+color: #999; flex: none;
+}
+
+.duas-review-app .badge {
+display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 10px; font-weight: 600; flex: none;
+}
+
+.duas-review-app .badge.new {
+background: #e3f4e9; color: #1e6b3c;
+}
+
+.duas-review-app .badge.oldonly {
+background: #f0f0f0; color: #777;
+}
+
+.duas-review-app .badge.none {
+background: #fdecec; color: #a33;
+}
+
+.duas-review-app .item-head {
+margin-bottom: 10px;
+}
+
+.duas-review-app .item-head h2 {
+margin: 0; font-size: 21px; font-family: "Noto Serif Gujarati", serif;
+}
+
+.duas-review-app .item-head .en {
+color: #666; font-size: 14px; margin-top: 2px;
+}
+
+.duas-review-app .item-head .meta {
+color: #888; font-size: 12px; margin-top: 6px;
+}
+
+.duas-review-app .old, .duas-review-app .blank-row {
+border: 1px dashed #c0392b; background: #fff5f4; border-radius: 8px; padding: 10px 14px; margin-bottom: 10px;
+}
+
+.duas-review-app .blank-row {
+border-color: #2980b9; background: #f3f8ff;
+}
+
+.duas-review-app .tag {
+display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; margin-bottom: 6px;
+}
+
+.duas-review-app .tag.old-tag {
+background: #c0392b; color: #fff;
+}
+
+.duas-review-app .tag.blank-tag {
+background: #2980b9; color: #fff;
+}
+
+.duas-review-app pre.raw {
+white-space: pre-wrap; word-break: break-word; font-size: 12px; max-height: 130px; overflow-y: auto; background: #fff; border: 1px solid #e3b7b2; padding: 8px; border-radius: 4px; margin: 0;
+}
+
+.duas-review-app .old-fields {
+display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+
+.duas-review-app .old-fields div {
+font-size: 12px; color: #555; min-width: 0;
+}
+
+.duas-review-app .blank-row input {
+width: 100%; padding: 6px 8px; border: 1px solid #9cc3e6; border-radius: 4px; font-size: 14px;
+}
+
+.duas-review-app .toolbar {
+display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center;
+}
+
+.duas-review-app .toolbar button {
+padding: 6px 12px; border: 1px solid #bbb; background: #fff; border-radius: 6px; cursor: pointer; font-size: 13px;
+}
+
+.duas-review-app .toolbar button.active {
+background: #114b36; color: #fff; border-color: #114b36;
+}
+
+.duas-review-app .tabs {
+display: flex; gap: 0; margin: 14px 0 12px; border-bottom: 2px solid #114b36;
+}
+
+.duas-review-app .tabs button {
+border: 1px solid #ccc; border-bottom: 0; background: #f4f4f4; color: #555; padding: 9px 16px; font-size: 14px; cursor: pointer; border-radius: 8px 8px 0 0; margin-right: 4px; font-weight: 600;
+}
+
+.duas-review-app .tabs button.active {
+background: #114b36; color: #fff; border-color: #114b36;
+}
+
+.duas-review-app .cmp-box {
+border: 1px solid #ddd; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; background: #fafafa;
+}
+
+.duas-review-app .cmp-banner {
+font-size: 14px; font-weight: 600; padding: 8px 12px; border-radius: 6px; margin-bottom: 10px;
+}
+
+.duas-review-app .cmp-banner.ok {
+background: #e3f4e9; color: #1e6b3c; border: 1px solid #b8e0c5;
+}
+
+.duas-review-app .cmp-banner.bad {
+background: #fdecec; color: #a33; border: 1px solid #f0bcbc;
+}
+
+.duas-review-app .cmp-table {
+width: 100%; border-collapse: collapse; margin-bottom: 8px;
+}
+
+.duas-review-app .cmp-table th, .duas-review-app .cmp-table td {
+border: 1px solid #e2e2e2; padding: 6px 8px; font-size: 13px; text-align: left; background: #fff;
+}
+
+.duas-review-app .cmp-table th {
+background: #f0f0f0; font-size: 12px;
+}
+
+.duas-review-app .cmp-table td.ok {
+color: #1e6b3c; font-weight: 700;
+}
+
+.duas-review-app .cmp-table td.bad {
+color: #a33; font-weight: 700;
+}
+
+.duas-review-app .cmp-table td.warn {
+color: #b26a00; font-weight: 700;
+}
+
+.duas-review-app .m-tag {
+display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 8px; margin-left: 4px; vertical-align: middle; text-transform: none; letter-spacing: 0;
+}
+
+.duas-review-app .m-tag.in {
+background: #e3f4e9; color: #1e6b3c;
+}
+
+.duas-review-app .m-tag.out {
+background: #fdecec; color: #a33;
+}
+
+.duas-review-app .miss-list {
+margin: 4px 0 10px; padding: 8px 10px 8px 28px; background: #fff; border: 1px solid #eee; border-radius: 6px; font-size: 13px; max-height: 220px; overflow-y: auto; font-family: "Noto Serif Gujarati", serif;
+}
+
+.duas-review-app .miss-list li {
+margin-bottom: 4px;
+}
+
+.duas-review-app details.miss {
+margin-bottom: 8px; font-size: 13px;
+}
+
+.duas-review-app details.miss summary {
+cursor: pointer; color: #a33;
+}
+
+.duas-review-app iframe.old-frame {
+width: 100%; height: 360px; border: 1px solid #ddd; border-radius: 6px; background: #fff;
+}
+
+.duas-review-app .card {
+border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px; overflow: hidden;
+}
+
+.duas-review-app .card-head {
+background: #2d7a46; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px;
+}
+
+.duas-review-app .card-body {
+display: grid; grid-template-columns: 30% 24% 24% 22%;
+}
+
+.duas-review-app .card-body > div {
+padding: 8px 10px; border-right: 1px solid #eee; min-width: 0;
+}
+
+.duas-review-app .card-body > div:last-child {
+border-right: 0;
+}
+
+.duas-review-app .card-body .en {
+background: #fffbe6;
+}
+
+.duas-review-app .card-body .tr, .duas-review-app .card-body .tl, .duas-review-app .card-body .en {
+font-family: "Noto Serif Gujarati", serif; line-height: 1.8;
+}
+
+.duas-review-app .card-body .ar {
+direction: rtl; font-size: 17px; line-height: 1.9;
+}
+
+.duas-review-app .lbl {
+display: block; font-size: 10px; text-transform: uppercase; color: #888; margin-bottom: 3px; letter-spacing: .5px;
+}
+
+.duas-review-app .notice {
+border: 1px solid #f0c36d; background: #fff8e1; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 10px;
+}
+
+.duas-review-app a.dua-link {
+color: #1565c0; text-decoration: underline;
+}
+
+.duas-review-app .empty {
+color: #bbb;
+}
+
+.duas-review-app .review-bar {
+border: 1px solid #ddd; background: #f8f9fb; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+}
+
+.duas-review-app .btn-approve {
+background: #114b36 !important; color: #fff !important; border-color: #114b36 !important; font-weight: 600;
+}
+
+.duas-review-app .btn-unapprove {
+background: #fff !important; color: #a33 !important; border-color: #e0a0a0 !important; font-weight: 600;
+}
+
+.duas-review-app .btn-del {
+background: #fdecec !important; border-color: #e0a0a0 !important; color: #a33 !important;
+}
+
+.duas-review-app .btn-save {
+background: #114b36 !important; color: #fff !important; border-color: #114b36 !important;
+}
+
+.duas-review-app .btn-edit {
+background: #eef4f1 !important; border-color: #9cc3b0 !important; color: #114b36 !important;
+}
+
+.duas-review-app .edit-grid {
+display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 10px; background: #fff;
+}
+
+.duas-review-app .edit-grid label {
+display: block; font-size: 11px; color: #666; font-weight: 600; margin-bottom: 3px;
+}
+
+.duas-review-app .edit-grid textarea {
+width: 100%; min-height: 60px; font-size: 14px; padding: 6px; border: 1px solid #ccc; border-radius: 4px; font-family: "Noto Serif Gujarati", "Noto Naskh Arabic", serif;
+}
+
+.duas-review-app .edit-grid textarea.ar {
+direction: rtl; font-size: 17px; font-family: "Noto Naskh Arabic", "Noto Serif Gujarati", serif;
+}
+
+.duas-review-app .btn-add {
+background: #eef4f1 !important; border-color: #9cc3b0 !important; color: #114b36 !important;
+}
+
+.duas-review-app .edit-grid textarea.ar {
+direction: rtl; font-size: 17px;
+}
+
+.duas-review-app .row-btns {
+margin-left: auto; display: flex; gap: 6px;
+}
+
+.duas-review-app .row-btns button {
+border: 1px solid #bbb; background: #fff; border-radius: 5px; padding: 2px 8px; font-size: 11px; cursor: pointer;
+}
+
+.duas-review-app .review-msg {
+font-size: 12px; color: #a33; margin-top: 6px;
+}
+
+.duas-review-app .pending-card {
+border: 1px solid #ddd; border-radius: 8px; margin-bottom: 12px; padding: 10px 12px; background: #fafafa;
+}
+
+.duas-review-app .pending-title {
+font-weight: 700; margin-bottom: 6px; color: #114b36;
+}
+
+.duas-review-app .diff {
+display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0;
+}
+
+.duas-review-app .diff .oldv {
+background: #fdecec; padding: 6px 8px; border-radius: 4px; font-size: 13px;
+}
+
+.duas-review-app .diff .newv {
+background: #e3f4e9; padding: 6px 8px; border-radius: 4px; font-size: 13px;
+}
+
+.duas-review-app .modal {
+position: fixed; inset: 0; background: rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+
+.duas-review-app .modal-card {
+background: #fff; border-radius: 10px; padding: 18px; width: 92%; max-width: 460px;
+}
+
+.duas-review-app .modal-card input {
+width: 100%; padding: 8px; margin: 6px 0 10px; border: 1px solid #ccc; border-radius: 6px;
+}
+
+.duas-review-app .modal-card button {
+padding: 8px 14px; border: 0; background: #114b36; color: #fff; border-radius: 6px; cursor: pointer; margin-right: 8px;
+}
+
+@media (max-width: 700px) {
+.duas-review-app .card-body {
+grid-template-columns: 1fr;
+}
+
+.duas-review-app .card-body > div {
+border-right: 0; border-bottom: 1px solid #eee;
+}
+
+.duas-review-app .old-fields {
+grid-template-columns: 1fr;
+}
+
+.duas-review-app .diff {
+grid-template-columns: 1fr;
+}
+
+.duas-review-app .edit-grid {
+grid-template-columns: 1fr;
+}
+
+.duas-review-app .old-grid {
+grid-template-columns: 1fr !important;
+}
+
+.duas-review-app header {
+padding: 8px 10px; gap: 6px;
+}
+
+.duas-review-app header h1 {
+font-size: 14px;
+}
+
+.duas-review-app header .back, .duas-review-app header .home-btn, .duas-review-app header .settings-btn, .duas-review-app header .pending-btn {
+padding: 6px 9px; font-size: 12px;
+}
+
+.duas-review-app .searchbar {
+padding: 8px 10px;
+}
+
+.duas-review-app .searchbar input {
+font-size: 16px; padding: 10px 12px;
+}
+
+.duas-review-app main {
+padding: 10px 12px 60px;
+}
+
+.duas-review-app .section-title {
+font-size: 18px;
+}
+
+.duas-review-app .cat-row {
+padding: 14px 6px; font-size: 16px;
+}
+
+.duas-review-app .cat-row .txt .gj {
+font-size: 17px;
+}
+
+.duas-review-app .tabs {
+overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+
+.duas-review-app .tabs button {
+padding: 8px 12px; font-size: 13px; white-space: nowrap;
+}
+
+.duas-review-app .cmp-table {
+font-size: 12px;
+}
+
+.duas-review-app .cmp-table th, .duas-review-app .cmp-table td {
+padding: 4px 6px;
+}
+
+.duas-review-app .review-bar {
+flex-direction: column; align-items: stretch; gap: 8px;
+}
+
+.duas-review-app .review-bar button {
+width: 100%; padding: 10px; font-size: 14px;
+}
+
+.duas-review-app .review-msg {
+text-align: center;
+}
+
+.duas-review-app .toolbar {
+flex-direction: column;
+}
+
+.duas-review-app .toolbar button {
+width: 100%; padding: 10px;
+}
+
+.duas-review-app iframe.old-frame {
+height: 260px;
+}
+
+.duas-review-app .modal-card {
+width: 96%; padding: 14px;
+}
+
+.duas-review-app .modal-card input {
+font-size: 16px; padding: 10px;
+}
+
+.duas-review-app .modal-card button {
+padding: 10px 14px; font-size: 14px;
+}
+
+.duas-review-app .row-btns button {
+padding: 6px 10px; font-size: 12px;
+}
+
+.duas-review-app .card-head {
+font-size: 12px; padding: 6px 10px;
+}
+
+.duas-review-app .card-body > div {
+padding: 10px;
+}
+
+.duas-review-app .edit-grid textarea {
+min-height: 80px; font-size: 16px;
+}
+
+.duas-review-app .add-row-bar {
+margin-top: 10px;
+}
+
+.duas-review-app .add-row-bar button {
+width: 100%; padding: 10px; font-size: 14px;
+}
+
+.duas-review-app .blank-row input {
+font-size: 16px; padding: 10px;
+}
+
+.duas-review-app .miss-list {
+max-height: 160px;
+}
+
+.duas-review-app .sec-grid {
+grid-template-columns: 1fr;
+}
+
+.duas-review-app .sec-card {
+padding: 14px;
+}
+
+}
+
+@media (pointer: coarse) {
+.duas-review-app button {
+min-height: 40px;
+}
+
+.duas-review-app .cat-row {
+min-height: 48px;
+}
+
+}
+
+.duas-review-app .add-row-bar {
+margin-top: 12px; text-align: center;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+Gujarati:wght@400;600;700&display=swap"); header .media-btn, header .sync-btn, header .history-btn {
+}
+
+.duas-review-app .review-row {
+display: flex; align-items: center; gap: 10px; width: 100%; border-bottom: 1px solid #eee; background: #fff; padding: 12px 8px; font-size: 15px; flex-wrap: wrap;
+}
+
+.duas-review-app .review-row .txt {
+flex: 1; min-width: 200px;
+}
+
+.duas-review-app .review-row .num {
+color: #999; font-size: 12px; margin-right: 6px;
+}
+
+.duas-review-app .review-row .gj {
+display: block; font-size: 16px; font-weight: 600;
+}
+
+.duas-review-app .review-row .en {
+display: block; color: #666; font-size: 13px; margin-top: 2px;
+}
+
+.duas-review-app .review-row .cnt2 {
+display: block; color: #114b36; font-size: 12px; margin-top: 3px; font-weight: 600;
+}
+
+.duas-review-app .review-row .row-btns {
+margin-left: auto; display: flex; gap: 6px;
+}
+
+.duas-review-app .review-row .row-btns button {
+border: 1px solid #bbb; background: #fff; border-radius: 5px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; font-weight: 600;
+}
+
+.duas-review-app .media-row {
+border: 1px solid #eee; border-radius: 8px; background: #fff; padding: 10px 12px; margin: 8px 0;
+}
+
+.duas-review-app .media-name {
+font-size: 15px; margin-bottom: 6px;
+}
+
+.duas-review-app .media-name .gj {
+font-weight: 600;
+}
+
+.duas-review-app .media-name .en {
+color: #666; font-size: 13px;
+}
+
+.duas-review-app .media-name .mut {
+color: #999; font-size: 11.5px;
+}
+
+.duas-review-app .media-url {
+display: flex; align-items: center; gap: 8px; padding: 4px 0; flex-wrap: wrap;
+}
+
+.duas-review-app .media-label {
+font-size: 11.5px; font-weight: 700; color: #114b36; background: #eef4f1; border-radius: 5px; padding: 2px 8px; flex: none;
+}
+
+.duas-review-app .media-link {
+flex: 1; min-width: 180px; font-size: 12.5px; color: #2b6cb0; word-break: break-all; text-decoration: none;
+}
+
+.duas-review-app .media-link:hover {
+text-decoration: underline;
+}
+
+.duas-review-app .btn-copy {
+border: 1px solid #9cc3b0; background: #eef4f1; color: #114b36; border-radius: 5px; padding: 3px 10px; font-size: 12px; cursor: pointer; font-weight: 600; flex: none;
+}
+
+.duas-review-app .btn-copy:hover {
+background: #dcebe4;
+}
+
+.duas-review-app .media-h {
+margin: 18px 0 6px; font-size: 16px; color: #114b36;
+}
+
+.duas-review-app .blank-row .btn-save {
+flex: none;
+}
+
+.duas-review-app .hist-row {
+display: flex; align-items: center; gap: 10px; width: 100%; border-bottom: 1px solid #eee; background: #fff; padding: 10px 8px;
+}
+
+.duas-review-app .hist-name {
+border: 0; background: none; text-align: left; cursor: pointer; font-size: 15px; flex: 1; min-width: 0; padding: 0; color: #1c1c1c;
+}
+
+.duas-review-app .hist-name .gj {
+font-weight: 600;
+}
+
+.duas-review-app .hist-name:hover .gj {
+text-decoration: underline;
+}
+
+.duas-review-app .hist-row .badge {
+margin-left: 6px;
+}
+
+.duas-review-app .hist-level {
+color: #666; font-size: 12.5px; flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl;
+}
+
+.duas-review-app .hist-details {
+border-bottom: 1px solid #eee; background: #fafafa; padding: 10px 12px; font-size: 13px;
+}
+
+.duas-review-app .hist-field {
+margin: 4px 0; color: #555;
+}
+
+.duas-review-app .saved-tag {
+color: #1a7f4b; font-weight: 700; font-size: 13px;
+}
+
+.duas-review-app .row-btns {
+flex-wrap: wrap;
+}
+
+/* Embedded-in-CMS overrides: the app lives inside the admin content area */
+.duas-review-app .app { min-height: 0; }
