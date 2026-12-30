@@ -323,6 +323,76 @@ class MajmuoController extends Controller
         return view('cms.majmuo.events', compact('events', 'aamals', 'stats', 'month', 'search', 'categoryLabels'));
     }
 
+    public function today(Request $request)
+    {
+        $this->majmuo->ensureSchema();
+        $db = CmsService::db();
+
+        $tz = 'Asia/Kolkata';
+        $dateInput = trim((string) $request->query('date', ''));
+        try {
+            $date = $dateInput !== '' ? new \DateTime($dateInput, new \DateTimeZone($tz)) : new \DateTime('now', new \DateTimeZone($tz));
+        } catch (\Throwable $e) {
+            $date = new \DateTime('now', new \DateTimeZone($tz));
+        }
+        $gregorianDate = $date->format('Y-m-d');
+        $weekday = $date->format('l');
+
+        $fmt = new \IntlDateFormatter(
+            'en_US@calendar=islamic-civil',
+            \IntlDateFormatter::FULL,
+            \IntlDateFormatter::NONE,
+            $tz,
+            \IntlDateFormatter::TRADITIONAL,
+            'd-M-yyyy'
+        );
+        $hijriParts = $fmt->format($date);
+        // format d-M-yyyy => day-month-year
+        $hijriDay = 0;
+        $hijriMonth = 0;
+        $hijriYear = 0;
+        if (is_string($hijriParts) && preg_match('/^(\d+)-(\d+)-(\d+)$/', $hijriParts, $m)) {
+            $hijriDay = (int) $m[1];
+            $hijriMonth = (int) $m[2];
+            $hijriYear = (int) $m[3];
+        }
+
+        $dateKeyDay = $hijriDay.'-'.$hijriMonth;
+        $dateKeyMonth = '0-'.$hijriMonth;
+
+        $rows = $db->table('events_aamal_list as eal')
+            ->leftJoin('majmuo_events as e', 'e.ev_id', '=', 'eal.ev_id')
+            ->leftJoin('majmuo_duas as d', 'd.dua_id', '=', 'eal.dua_id')
+            ->select([
+                'eal.*', 'e.ev_title', 'e.ev_type', 'e.ev_desc',
+                'd.dua_name', 'd.dua_name_guj', 'd.dua_days', 'd.dua_dates',
+            ])
+            ->where(function ($q) use ($dateKeyDay, $dateKeyMonth, $weekday) {
+                $q->where(function ($q2) use ($dateKeyDay) {
+                    $q2->where('eal.scope', 'day')->where('eal.date_key', $dateKeyDay);
+                })->orWhere(function ($q2) use ($dateKeyMonth) {
+                    $q2->where('eal.scope', 'month')->where('eal.date_key', $dateKeyMonth);
+                })->orWhere(function ($q2) {
+                    $q2->where('eal.scope', 'global')->where('eal.date_key', '0-0');
+                })->orWhere(function ($q2) use ($weekday) {
+                    $q2->where('eal.scope', 'weekday')->where('eal.date_key', $weekday);
+                });
+            })
+            ->orderByRaw("CASE eal.scope WHEN 'day' THEN 1 WHEN 'month' THEN 2 WHEN 'global' THEN 3 WHEN 'weekday' THEN 4 ELSE 5 END")
+            ->orderBy('eal.ev_id')
+            ->orderBy('eal.priority')
+            ->orderBy('eal.lineno')
+            ->get();
+
+        $categoryLabels = $this->categoryLabels();
+        $hijriMonthName = CmsService::HIJRI_MONTHS[$hijriMonth] ?? ('Month '.$hijriMonth);
+
+        return view('cms.majmuo.today', compact(
+            'rows', 'categoryLabels', 'gregorianDate', 'weekday',
+            'hijriDay', 'hijriMonth', 'hijriYear', 'hijriMonthName', 'dateKeyDay'
+        ));
+    }
+
     public function history(Request $request)
     {
         $this->majmuo->ensureSchema();

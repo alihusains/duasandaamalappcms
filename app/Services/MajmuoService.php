@@ -20,6 +20,9 @@ class MajmuoService
 
     public const MAP_STATUSES = ['matched', 'partial', 'unmatched', 'no_content', 'manual'];
 
+    /** Base URL for majmuo dua audio files referenced by dua_audio JSON. */
+    public const MAJMUO_AUDIO_BASE = 'https://majmuo.com/data/audio/';
+
     /**
      * Manual choices for old items that have more than one mapped majmuo dua.
      *
@@ -175,6 +178,12 @@ class MajmuoService
 
         $db->statement('CREATE INDEX IF NOT EXISTS idx_majmuo_events_date ON majmuo_events (ev_month, ev_day)');
 
+        $existingEventsAamal = $db->selectOne("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'events_aamal_list'");
+
+        if ((string) ($existingEventsAamal->sql ?? '') !== '' && ! str_contains((string) $existingEventsAamal->sql, 'UNIQUE(ev_id, dua_id, date_key)')) {
+            $db->statement('DROP TABLE events_aamal_list');
+        }
+
         $db->statement('CREATE TABLE IF NOT EXISTS events_aamal_list (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             ev_id INTEGER NOT NULL,
@@ -188,7 +197,7 @@ class MajmuoService
             lineno INTEGER NOT NULL DEFAULT 0,
             status INTEGER NOT NULL DEFAULT 1,
             created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-            UNIQUE(ev_id, dua_id)
+            UNIQUE(ev_id, dua_id, date_key)
         )');
 
         $db->statement('CREATE INDEX IF NOT EXISTS idx_eal_ev ON events_aamal_list (ev_id, priority, lineno)');
@@ -662,7 +671,7 @@ class MajmuoService
         } else {
             $events = $db->table('majmuo_events')->orderBy('ev_month')->orderBy('ev_day')->orderBy('ev_id')->get();
         }
-        $duas = $db->table('majmuo_duas')->get(['dua_id', 'dua_dates']);
+        $duas = $db->table('majmuo_duas')->get(['dua_id', 'dua_dates', 'dua_days']);
         $localMap = $db->table('majmuo_local_map')
             ->whereNotNull('local_category_id')
             ->pluck('local_category_id', 'dua_id')
@@ -677,9 +686,11 @@ class MajmuoService
                     $keys[$key] = true;
                 }
             }
-            if ($keys !== []) {
-                $parsedDuas[] = [(int) $dua->dua_id, $keys];
-            }
+            $days = array_values(array_filter(
+                array_map(fn ($day) => ucfirst(strtolower(trim($day))), preg_split('/\s*,\s*/', trim((string) ($dua->dua_days ?? ''))) ?: []),
+                fn ($day) => $day !== ''
+            ));
+            $parsedDuas[] = [(int) $dua->dua_id, $keys, $days];
         }
 
         $best = [];
@@ -690,7 +701,7 @@ class MajmuoService
             $dayKey = $day.'-'.$month;
             $monthKey = '0-'.$month;
 
-            foreach ($parsedDuas as [$duaId, $keys]) {
+            foreach ($parsedDuas as [$duaId, $keys, $_days]) {
                 if (isset($keys[$dayKey])) {
                     $scope = 'day';
                     $priority = 1;
@@ -721,14 +732,42 @@ class MajmuoService
         }
 
         $rows = array_values($best);
+
+        foreach ($parsedDuas as [$duaId, $keys, $days]) {
+            foreach ($days as $day) {
+                $rows[] = [
+                    'ev_id' => 0,
+                    'event_day' => 0,
+                    'event_month' => 0,
+                    'date_key' => $day,
+                    'scope' => 'weekday',
+                    'priority' => 4,
+                    'dua_id' => $duaId,
+                    'local_category_id' => $localMap[$duaId] ?? null,
+                ];
+            }
+        }
         usort($rows, function (array $a, array $b): int {
+            $weekdayA = $a['ev_id'] === 0 ? 1 : 0;
+            $weekdayB = $b['ev_id'] === 0 ? 1 : 0;
+
+            if ($weekdayA !== $weekdayB) {
+                return $weekdayA <=> $weekdayB;
+            }
+
+            if ($weekdayA === 1) {
+                return [$a['date_key'], $a['dua_id']] <=> [$b['date_key'], $b['dua_id']];
+            }
+
             return [$a['ev_id'], $a['priority'], $a['dua_id']] <=> [$b['ev_id'], $b['priority'], $b['dua_id']];
         });
 
         $lineNumbers = [];
         $scopeCounts = [];
         foreach ($rows as &$row) {
-            $key = $row['ev_id'].':'.$row['scope'];
+            $key = $row['scope'] === 'weekday'
+                ? 'weekday:'.$row['date_key']
+                : $row['ev_id'].':'.$row['scope'];
             $lineNumbers[$key] = ($lineNumbers[$key] ?? 0) + 1;
             $row['lineno'] = $lineNumbers[$key];
             $scopeCounts[$row['scope']] = ($scopeCounts[$row['scope']] ?? 0) + 1;
@@ -739,7 +778,7 @@ class MajmuoService
             'dry_run' => $dryRun,
             'total_events' => count($events),
             'rows' => count($rows),
-            'covered_events' => count(array_unique(array_column($rows, 'ev_id'))),
+            'covered_events' => count(array_unique(array_filter(array_column($rows, 'ev_id'), fn ($id) => $id > 0))),
             'by_scope' => $scopeCounts,
         ];
 
@@ -1497,8 +1536,8 @@ class MajmuoService
             throw new \RuntimeException('Item #'.$itemId.' was not found.');
         }
 
-        if ((int) ($item->is_line_by_line ?? 0) === 1 || ($item->majmuo_cont_id ?? null) !== null) {
-            return ['status' => 'skipped', 'reason' => 'item is already line-by-line', 'item_id' => $itemId, 'dua_id' => $duaId, 'inserted' => 0];
+        if (($item->majmuo_cont_id ?? null) !== null) {
+            return ['status' => 'skipped', 'reason' => 'item is already a majmuo line row', 'item_id' => $itemId, 'dua_id' => $duaId, 'inserted' => 0];
         }
 
         $lines = $db->table('majmuo_dualines')
@@ -1646,7 +1685,75 @@ class MajmuoService
             ['item_id' => $itemId, 'category_id' => $categoryId, 'dua_id' => $duaId, 'inserted' => $inserted, 'first_item_id' => $firstNewId]
         );
 
+        $this->applyCategoryExtras($categoryId, $duaId);
+
         return ['status' => 'replaced', 'item_id' => $itemId, 'category_id' => $categoryId, 'dua_id' => $duaId, 'inserted' => $inserted, 'first_item_id' => $firstNewId];
+    }
+
+    /**
+     * Fill missing category media and English name from the mapped majmuo dua.
+     *
+     * Media rule: existing audio/video is never replaced; only missing
+     * media is added from majmuo. English rule: the name is set when it
+     * is missing, still Gujarati, or equals the Gujarati title.
+     *
+     * @return array{media: array<string, string>, english: string|null}
+     */
+    public function applyCategoryExtras(int $categoryId, int $duaId): array
+    {
+        $db = CmsService::db();
+        $category = $db->table('categories')->where('id', $categoryId)->first();
+        $dua = $db->table('majmuo_duas')->where('dua_id', $duaId)->first();
+        $result = ['media' => [], 'english' => null];
+
+        if (! $category || ! $dua) {
+            return $result;
+        }
+
+        $updates = [];
+
+        $audio = json_decode((string) ($dua->dua_audio ?? '{}'), true);
+        $audioUrl = is_array($audio) && ! empty($audio['ar'])
+            ? self::MAJMUO_AUDIO_BASE.$audio['ar']
+            : null;
+
+        if (blank($category->audio_url) && $audioUrl !== null) {
+            $updates['audio_url'] = $audioUrl;
+            $result['media']['audio_url'] = $audioUrl;
+        }
+
+        if (blank($category->video_url) && ! empty($dua->dua_video)) {
+            $updates['video_url'] = (string) $dua->dua_video;
+            $result['media']['video_url'] = (string) $dua->dua_video;
+        }
+
+        $english = trim((string) ($category->english_name ?? ''));
+        $duaName = trim((string) ($dua->dua_name ?? ''));
+        $isLatinName = $duaName !== ''
+            && preg_match('/[A-Za-z]/u', $duaName) === 1
+            && preg_match('/[\x{0A80}-\x{0AFF}]/u', $duaName) === 0;
+        $isGujaratiEnglish = preg_match('/[\x{0A80}-\x{0AFF}]/u', $english) === 1;
+        $needsEnglish = $isLatinName
+            && ($english === '' || $english === trim((string) ($category->lang_name ?? '')) || $isGujaratiEnglish);
+
+        if ($needsEnglish) {
+            $updates['english_name'] = $duaName;
+            $result['english'] = $duaName;
+        }
+
+        if ($updates !== []) {
+            $db->table('categories')->where('id', $categoryId)->update($updates);
+
+            CmsService::log(
+                'majmuo_category_extras',
+                'categories',
+                $categoryId,
+                'Filled from majmuo dua #'.$duaId.': '.implode(', ', array_keys($updates)),
+                $result
+            );
+        }
+
+        return $result;
     }
 
     /**
@@ -1948,6 +2055,8 @@ class MajmuoService
             );
             $this->clearPendingLineChanges($duaId);
         });
+
+        $this->applyCategoryExtras($categoryId, $duaId);
 
         CmsService::log(
             'majmuo_placed_new_dua',

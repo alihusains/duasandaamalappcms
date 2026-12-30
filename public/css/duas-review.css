@@ -725,3 +725,20 @@ flex-wrap: wrap;
 
 /* Embedded-in-CMS overrides: the app lives inside the admin content area */
 .duas-review-app .app { min-height: 0; }
+
+/* Date feature chips (Today / This Month / weekday specific) */
+.chip-today,
+.chip-month,
+.chip-day {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-inline-start: 6px;
+    vertical-align: middle;
+}
+
+.chip-today { background: #1e6b3c; color: #fff; }
+.chip-month { background: #0b5ea8; color: #fff; }
+.chip-day { background: #8a6d1a; color: #fff; }

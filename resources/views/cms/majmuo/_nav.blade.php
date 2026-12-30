@@ -37,6 +37,11 @@
         </a>
     </li>
     <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('admin.cms.majmuo.today') ? 'active' : '' }}" href="{{ route('admin.cms.majmuo.today') }}">
+            <i class="bi bi-stars me-1"></i> Today
+        </a>
+    </li>
+    <li class="nav-item">
         <a class="nav-link {{ request()->routeIs('admin.cms.majmuo.history') ? 'active' : '' }}" href="{{ route('admin.cms.majmuo.history') }}">
             <i class="bi bi-clock-history me-1"></i> History
         </a>

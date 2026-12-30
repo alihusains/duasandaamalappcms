@@ -96,15 +96,19 @@
                 @forelse ($aamals as $aamal)
                     <tr>
                         <td>
-                            <span class="fw-semibold">#{{ $aamal->ev_id }}</span>
+                            <span class="fw-semibold">{{ $aamal->scope === 'weekday' ? '—' : '#'.$aamal->ev_id }}</span>
                             <div class="small text-muted">{{ $aamal->ev_title ?: '—' }}</div>
                         </td>
                         <td class="text-nowrap">
-                            {{ (int) $aamal->event_day }} {{ \App\Services\CmsService::HIJRI_MONTHS[(int) $aamal->event_month] ?? ('Month '.$aamal->event_month) }}
+                            @if ($aamal->scope === 'weekday')
+                                {{ $aamal->date_key }}
+                            @else
+                                {{ (int) $aamal->event_day }} {{ \App\Services\CmsService::HIJRI_MONTHS[(int) $aamal->event_month] ?? ('Month '.$aamal->event_month) }}
+                            @endif
                             <div class="small text-muted"><code>{{ $aamal->date_key }}</code></div>
                         </td>
                         <td>
-                            <span class="badge {{ $aamal->scope === 'day' ? 'text-bg-success' : ($aamal->scope === 'month' ? 'text-bg-primary' : 'text-bg-secondary') }}">
+                            <span class="badge {{ $aamal->scope === 'day' ? 'text-bg-success' : ($aamal->scope === 'month' ? 'text-bg-primary' : ($aamal->scope === 'weekday' ? 'text-bg-warning' : 'text-bg-secondary')) }}">
                                 {{ $aamal->scope }} (p{{ $aamal->priority }})
                             </span>
                         </td>

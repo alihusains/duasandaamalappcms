@@ -138,6 +138,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
             Route::post('/pending/apply', [MajmuoController::class, 'applyPending'])->name('pending.apply');
             Route::post('/pending/reject', [MajmuoController::class, 'rejectPending'])->name('pending.reject');
             Route::get('/events', [MajmuoController::class, 'events'])->name('events');
+            Route::get('/today', [MajmuoController::class, 'today'])->name('today');
             Route::get('/history', [MajmuoController::class, 'history'])->name('history');
         });
 

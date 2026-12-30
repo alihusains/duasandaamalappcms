@@ -99,11 +99,53 @@ class CategoryController extends Controller
         $defaultLang = $languages->firstWhere('code', 'gu') ? 'gu' : ($languages->first()->code ?? 'gu');
         $lang = (string) $request->query('lang', $defaultLang);
         $parentId = $request->query('parent');
+        $search = trim((string) $request->query('q', ''));
 
         $currentCategory = null;
         $breadcrumbs = [];
+        $duaResults = collect();
 
-        if ($parentId !== null && $parentId !== '') {
+        if ($search !== '') {
+            $like = '%'.$search.'%';
+            $isNumeric = ctype_digit($search);
+
+            $categories = $db->table('categories')
+                ->where(function ($query) use ($like, $isNumeric, $search) {
+                    $query->where('lang_name', 'like', $like)
+                        ->orWhere('english_name', 'like', $like);
+                    if ($isNumeric) {
+                        $query->orWhere('id', (int) $search);
+                    }
+                })
+                ->orderBy('id')
+                ->limit(100)
+                ->get();
+
+            $matchedItems = $db->table('items')
+                ->where(function ($query) use ($like, $isNumeric, $search) {
+                    $query->where('language_title', 'like', $like)
+                        ->orWhere('english', 'like', $like)
+                        ->orWhere('translation', 'like', $like);
+                    if ($isNumeric) {
+                        $query->orWhere('id', (int) $search);
+                    }
+                })
+                ->orderBy('id')
+                ->limit(100)
+                ->get();
+
+            $itemCategoryIds = $matchedItems->pluck('category_id')->unique()->all();
+            $itemCategories = empty($itemCategoryIds) ? collect() : $db->table('categories')
+                ->whereIn('id', $itemCategoryIds)
+                ->get(['id', 'lang_name', 'english_name', 'language_code'])
+                ->keyBy('id');
+
+            $duaResults = $matchedItems->map(function ($item) use ($itemCategories) {
+                $item->category = $itemCategories->get($item->category_id);
+
+                return $item;
+            });
+        } elseif ($parentId !== null && $parentId !== '') {
             $currentCategory = $db->table('categories')->where('id', (int) $parentId)->first();
             abort_if(! $currentCategory, 404);
             $lang = $currentCategory->language_code ?: $lang;
@@ -159,7 +201,7 @@ class CategoryController extends Controller
             ->orderBy('id')
             ->get(['id', 'parent_id', 'lang_name', 'language_code']);
 
-        return view('cms.categories.index', compact('languages', 'lang', 'categories', 'currentCategory', 'breadcrumbs', 'itemCounts', 'childCounts', 'allCategories', 'menuTargets', 'quranStats'));
+        return view('cms.categories.index', compact('languages', 'lang', 'categories', 'currentCategory', 'breadcrumbs', 'itemCounts', 'childCounts', 'allCategories', 'menuTargets', 'quranStats', 'search', 'duaResults'));
     }
 
     public function show(int $category)

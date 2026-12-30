@@ -13,6 +13,7 @@ let oldMode = "raw";
 let oldEditing = false;
 let editingId = null;
 let ITEM_META = {};   // category_id -> {hasOld, hasLines, approved, lineCount}
+let REVIEW_FILTER = "all";   // review queue bucket: all | today | month | weekday
 let CURRENT_ITEM = null;
 let CURRENT_CAT = null;
 let DB_TABLES = null;
@@ -457,9 +458,9 @@ function renderItemView(catId) {
   const reviewBar = `<div class="review-bar">
     ${it.approved
       ? `<button class="btn-unapprove" onclick="setApproved(${catId}, false)">Unapprove</button>
-         <span class="review-msg" style="color:#1e6b3c">Approved · is_line_by_line = true. Old row #1 is removed.</span>`
-      : `<button class="btn-approve" onclick="setApproved(${catId}, true)" ${it.lines.length ? "" : "disabled title='No majmuo line rows for this item'"}>Approve</button>
-         <span class="review-msg">Not approved · is_line_by_line = false (default).</span>`}
+         <span class="review-msg" style="color:#1e6b3c">Replaced · old HTML row archived, line rows are the content.</span>`
+      : `<button class="btn-approve" onclick="setApproved(${catId}, true)" ${it.lines.length ? "" : "disabled title='No majmuo line rows for this item'"}>Replace</button>
+         <span class="review-msg">Not replaced · old HTML row still shown.</span>`}
     <button class="btn-edit" onclick="addRow(${catId})">+ Add row</button>
   </div>`;
   let content = "";
@@ -742,7 +743,7 @@ async function deleteRow(id, catId) {
 }
 async function setApproved(catId, approved) {
   const msg = approved
-    ? "Approve this item? is_line_by_line becomes true and the old row #1 (HTML blob) is removed."
+    ? "Replace this item? The old HTML row is archived and removed, line rows become the content, and missing media / English name are filled from majmuo."
     : "Set is_line_by_line back to false?";
   if (!confirm(msg)) { render(); return; }
   try {
@@ -766,6 +767,25 @@ async function setApproved(catId, approved) {
       }
       await turso("UPDATE items SET is_line_by_line=1 WHERE category_id=?", [catId]);
       await turso("DELETE FROM items WHERE category_id=? AND sequence=0", [catId]);
+
+      // Media + English name: fill only what is missing from the mapped dua.
+      const mapRow = (await turso("SELECT d.dua_audio, d.dua_video, d.dua_name FROM majmuo_local_map m JOIN majmuo_duas d ON d.dua_id = m.dua_id WHERE m.local_category_id=? ORDER BY m.dua_id LIMIT 1", [catId]))[0];
+      if (mapRow) {
+        const cat = (await turso("SELECT audio_url, video_url, english_name, lang_name FROM categories WHERE id=?", [catId]))[0];
+        if (cat) {
+          let audio = null;
+          try { audio = JSON.parse(mapRow.dua_audio || "{}"); } catch (e) {}
+          const isGuj = (s) => /[઀-ો]/.test(s || "");
+          const isLatin = (s) => /[A-Za-z]/.test(s || "") && !isGuj(s);
+          const sets = [];
+          const args = [];
+          if (!cat.audio_url && audio && audio.ar) { sets.push("audio_url=?"); args.push("https://majmuo.com/data/audio/" + audio.ar); }
+          if (!cat.video_url && mapRow.dua_video) { sets.push("video_url=?"); args.push(mapRow.dua_video); }
+          const eng = (cat.english_name || "").trim();
+          if (isLatin(mapRow.dua_name || "") && (eng === "" || eng === (cat.lang_name || "").trim() || isGuj(eng))) { sets.push("english_name=?"); args.push(mapRow.dua_name); }
+          if (sets.length) await turso("UPDATE categories SET " + sets.join(", ") + " WHERE id=?", [...args, catId]);
+        }
+      }
     } else {
       await turso("UPDATE items SET is_line_by_line=0 WHERE category_id=?", [catId]);
       const archived = await turso("SELECT id, category_id, sequence, language_title, arabic, translation, transliteration, is_visible, english, is_line_by_line FROM item_translations_archive WHERE category_id=?", [catId]);
@@ -1120,9 +1140,39 @@ async function renderReview() {
     .sort((a, b) => a.category_id - b.category_id);
   const oldOnly = rows.filter(r => Number(r.has_old) === 1 && Number(r.line_count) === 0);
   const done = rows.filter(r => Number(r.approved) === 1);
+
+  // Date feature meta (Today / This Month / weekday) from the mapped majmuo dua.
+  const dateMeta = {};
+  try {
+    const dRows = await turso(
+      "SELECT m.local_category_id AS cat_id, d.dua_dates, d.dua_days " +
+      "FROM majmuo_local_map m JOIN majmuo_duas d ON d.dua_id = m.dua_id " +
+      "WHERE m.local_category_id IS NOT NULL ORDER BY m.local_category_id"
+    );
+    for (const r of dRows) {
+      if (!dateMeta[String(r.cat_id)]) dateMeta[String(r.cat_id)] = { dates: r.dua_dates || "", days: r.dua_days || "" };
+    }
+  } catch (e) {}
+
+  const hk = { todayKey: "", monthKey: "", weekday: "" };
+  try {
+    const h = hijriOf(new Date(), store.getSettings().dayAdjust);
+    hk.todayKey = `${h.d}-${h.m}`;
+    hk.monthKey = `0-${h.m}`;
+    hk.weekday = new Date().toLocaleDateString("en-US", { weekday: "long" });
+  } catch (e) {}
+
   let html = `<h2 class="section-title">Pending review</h2>`;
   html += `<div class="section-sub"><b>${ready.length}</b> item(s) have new lines + the old row and await review · `
-        + `<b>${oldOnly.length}</b> still old-only (not converted) · <b>${done.length}</b> approved</div>`;
+        + `<b>${oldOnly.length}</b> still old-only (not converted) · <b>${done.length}</b> replaced</div>`;
+  html += `<div class="searchbar" style="margin:8px 0">
+    <select id="reviewFilter" onchange="setReviewFilter(this.value)">
+      <option value="all" ${REVIEW_FILTER === "all" ? "selected" : ""}>All (${ready.length})</option>
+      <option value="today" ${REVIEW_FILTER === "today" ? "selected" : ""}>Today</option>
+      <option value="month" ${REVIEW_FILTER === "month" ? "selected" : ""}>This Month</option>
+      <option value="weekday" ${REVIEW_FILTER === "weekday" ? "selected" : ""}>Weekday specific</option>
+    </select>
+  </div>`;
   if (!ready.length) {
     html += `<div class="notice">Nothing pending. Items show up here once line-by-line rows exist alongside their old row.</div>`;
   } else {
@@ -1131,16 +1181,30 @@ async function renderReview() {
       const n = NODES[String(r.category_id)];
       const name = n ? nodeName(n) : ("Category " + r.category_id);
       const eng = n && n.eng ? n.eng : "";
+      const meta = dateMeta[String(r.category_id)] || { dates: "", days: "" };
+      const titleCase = (s) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+      const dates = meta.dates.split(",").map((x) => x.trim()).filter(Boolean);
+      const days = meta.days.split(",").map((x) => titleCase(x.trim())).filter(Boolean);
+      const isToday = dates.includes(hk.todayKey) || dates.includes("0-0");
+      const isMonth = dates.includes(hk.monthKey);
+      const isWeekday = days.length > 0;
+      if (REVIEW_FILTER === "today" && !isToday) continue;
+      if (REVIEW_FILTER === "month" && !isMonth) continue;
+      if (REVIEW_FILTER === "weekday" && !isWeekday) continue;
+      const chips = (isToday ? `<span class="chip-today">Today</span>` : "")
+        + (isMonth ? `<span class="chip-month">This Month</span>` : "")
+        + days.map((d) => `<span class="chip-day">${esc(d)}</span>`).join("");
       html += `<div class="review-row">
         <div class="txt">
           <span class="num">${r.category_id}</span>
           <span class="gj">${esc(name)}</span>
           ${eng ? `<span class="en">${esc(eng)}</span>` : ""}
+          ${chips}
           <span class="cnt2">${r.line_count} new line(s) + old row</span>
         </div>
         <div class="row-btns">
           <button class="btn-edit" onclick="openItemView(${r.category_id})">Open &amp; review</button>
-          <button class="btn-approve" onclick="setApproved(${r.category_id}, true)">Approve</button>
+          <button class="btn-approve" onclick="setApproved(${r.category_id}, true)">Replace</button>
         </div>
       </div>`;
     }
@@ -1148,6 +1212,8 @@ async function renderReview() {
   }
   view.innerHTML = html;
 }
+
+function setReviewFilter(v) { REVIEW_FILTER = v; renderReview(); }
 
 // ---------- media tab (audio / video URLs with copy) ----------
 function setMediaFilter(v) { MEDIA_FILTER = v; renderMedia(); }
