@@ -53,6 +53,15 @@
                 <i class="bi bi-book"></i> Quran
             </a>
 
+            <a class="nav-link {{ request()->routeIs('admin.cms.playlists.*') ? 'active' : '' }}" href="{{ route('admin.cms.playlists.index') }}">
+                <i class="bi bi-music-note-beamed"></i> Playlists
+            </a>
+            <a class="nav-link {{ request()->routeIs('admin.cms.recordings.*') ? 'active' : '' }}" href="{{ route('admin.cms.recordings.index') }}">
+                <i class="bi bi-vinyl"></i> Recordings
+            </a>
+            <a class="nav-link {{ request()->routeIs('admin.cms.slugs.*') ? 'active' : '' }}" href="{{ route('admin.cms.slugs.index') }}">
+                <i class="bi bi-link-45deg"></i> Slugs
+            </a>
             <a class="nav-link {{ request()->routeIs('admin.cms.media.*') ? 'active' : '' }}" href="{{ route('admin.cms.media.index') }}">
                 <i class="bi bi-music-note-list"></i> Media Library
             </a>

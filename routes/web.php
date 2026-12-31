@@ -11,9 +11,12 @@ use App\Http\Controllers\Cms\LegacyBookmarkController;
 use App\Http\Controllers\Cms\MajmuoController;
 use App\Http\Controllers\Cms\MediaController;
 use App\Http\Controllers\Cms\MetadataController;
+use App\Http\Controllers\Cms\PlaylistController;
 use App\Http\Controllers\Cms\QuranController;
 use App\Http\Controllers\Cms\QuranMenuController;
+use App\Http\Controllers\Cms\RecordingController;
 use App\Http\Controllers\Cms\ReviewController;
+use App\Http\Controllers\Cms\SlugController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\McpTokenController;
 use App\Http\Controllers\NotificationController;
@@ -105,6 +108,36 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         Route::post('/quran/{sura}/ayat', [QuranController::class, 'storeAyah'])->name('quran.ayat.store');
         Route::put('/quran/ayat/{ayatId}', [QuranController::class, 'updateAyah'])->name('quran.ayat.update');
         Route::delete('/quran/ayat/{ayatId}', [QuranController::class, 'destroyAyah'])->name('quran.ayat.destroy');
+
+        // Playlists
+        Route::prefix('playlists')->name('playlists.')->group(function () {
+            Route::get('/', [PlaylistController::class, 'index'])->name('index');
+            Route::post('/', [PlaylistController::class, 'store'])->name('store');
+            Route::post('/seed-starters', [PlaylistController::class, 'seedStarters'])->name('seed');
+            Route::get('/{playlist}', [PlaylistController::class, 'show'])->name('show');
+            Route::put('/{playlist}', [PlaylistController::class, 'update'])->name('update');
+            Route::delete('/{playlist}', [PlaylistController::class, 'destroy'])->name('destroy');
+            Route::post('/{playlist}/items', [PlaylistController::class, 'storeItem'])->name('items.store');
+            Route::put('/{playlist}/items/{item}', [PlaylistController::class, 'updateItem'])->name('items.update');
+            Route::delete('/{playlist}/items/{item}', [PlaylistController::class, 'destroyItem'])->name('items.destroy');
+            Route::post('/{playlist}/items/{item}/move', [PlaylistController::class, 'moveItem'])->name('items.move');
+        });
+
+        // Recordings (extra reciters per zikr)
+        Route::prefix('recordings')->name('recordings.')->group(function () {
+            Route::get('/', [RecordingController::class, 'index'])->name('index');
+            Route::post('/', [RecordingController::class, 'store'])->name('store');
+            Route::put('/{recording}', [RecordingController::class, 'update'])->name('update');
+            Route::delete('/{recording}', [RecordingController::class, 'destroy'])->name('destroy');
+        });
+
+        // Slugs and retired slugs
+        Route::prefix('slugs')->name('slugs.')->group(function () {
+            Route::get('/', [SlugController::class, 'index'])->name('index');
+            Route::put('/categories/{category}', [SlugController::class, 'update'])->name('update');
+            Route::post('/retired', [SlugController::class, 'startRetired'])->name('retired.store');
+            Route::delete('/retired/{slug}', [SlugController::class, 'destroyRetired'])->name('retired.destroy');
+        });
 
         // Media library
         Route::get('/media', [MediaController::class, 'index'])->name('media.index');
