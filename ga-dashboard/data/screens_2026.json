@@ -1,0 +1,540 @@
+{
+  "successful": true,
+  "data": {
+    "dimensionHeaders": [
+      {
+        "name": "unifiedScreenName"
+      }
+    ],
+    "kind": "analyticsData#runReport",
+    "metadata": {
+      "currencyCode": "USD",
+      "timeZone": "Etc/GMT-4"
+    },
+    "metricHeaders": [
+      {
+        "name": "screenPageViews",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "activeUsers",
+        "type": "TYPE_INTEGER"
+      }
+    ],
+    "rowCount": 34,
+    "rows": [
+      {
+        "dimensionValues": [
+          {
+            "value": "(not set)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "799884"
+          },
+          {
+            "value": "15469"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "/page"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "634323"
+          },
+          {
+            "value": "3623"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "subCategories"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "568194"
+          },
+          {
+            "value": "4052"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "unknown"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "202882"
+          },
+          {
+            "value": "3226"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "/home"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "157374"
+          },
+          {
+            "value": "3530"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "verses"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "143015"
+          },
+          {
+            "value": "1915"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "/quran"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "87293"
+          },
+          {
+            "value": "2377"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "/"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "82067"
+          },
+          {
+            "value": "2908"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "/favourites"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "25090"
+          },
+          {
+            "value": "720"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "/settings"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "24736"
+          },
+          {
+            "value": "992"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "watchTv"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "15148"
+          },
+          {
+            "value": "374"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "/tasbeeh"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "12936"
+          },
+          {
+            "value": "811"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "/calender"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "12281"
+          },
+          {
+            "value": "943"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "/fateha"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "10623"
+          },
+          {
+            "value": "932"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "/tv"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "7413"
+          },
+          {
+            "value": "560"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "/qiblah"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6428"
+          },
+          {
+            "value": "661"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "/aboutUs"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "4042"
+          },
+          {
+            "value": "498"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "form"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1550"
+          },
+          {
+            "value": "165"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": ""
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1115"
+          },
+          {
+            "value": "802"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "tvMode"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "212"
+          },
+          {
+            "value": "19"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "/notifications"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "192"
+          },
+          {
+            "value": "22"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Month"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "185"
+          },
+          {
+            "value": "19"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Splash"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "174"
+          },
+          {
+            "value": "20"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "DuaDetailed"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "160"
+          },
+          {
+            "value": "12"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Homepage"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "152"
+          },
+          {
+            "value": "13"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "listTv"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "50"
+          },
+          {
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "SelectDua"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "33"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Tasbeeh"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "8"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ અને આમાલ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "7"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "duas_and_aamal"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "4"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Duas & Aamal — Shia Companion"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Settings"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Qiblah"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "AboutUs"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      }
+    ]
+  },
+  "error": null,
+  "logId": "log_dlXJKKwVJgbm"
+}

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duas &amp; Aamaal — Growth Intelligence Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0a120e; --ink2:#0d1712; --panel:#111f18; --panel2:#15271e;
+  --line:rgba(212,175,55,.16); --line-soft:rgba(241,233,214,.07);
+  --gold:#d4af37; --gold-soft:#e8c56b; --gold-dim:#8a742f;
+  --cream:#f1e9d6; --muted:#8fa79a; --muted2:#5f7a6d;
+  --green:#4ade80; --red:#fb7185; --amber:#fbbf24; --teal:#2dd4bf; --sky:#7dd3fc;
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink); color:var(--cream);
+  font-family:'Archivo',sans-serif; font-size:15px; line-height:1.55;
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(212,175,55,.07), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(45,212,191,.05), transparent 55%),
+    radial-gradient(1000px 700px at 50% 110%, rgba(212,175,55,.05), transparent 60%);
+  background-attachment:fixed;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.35; z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.05'%3E%3Cpath d='M28 8 L38 18 L28 28 L18 18 Z'/%3E%3Cpath d='M28 28 L38 38 L28 48 L18 38 Z'/%3E%3Cpath d='M8 28 L18 18 L28 28 L18 38 Z'/%3E%3Cpath d='M28 28 L38 18 L48 28 L38 38 Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 28px 80px}
+::selection{background:rgba(212,175,55,.35)}
+
+/* ---------- header ---------- */
+header{padding:52px 0 30px;border-bottom:1px solid var(--line);position:relative}
+.brandrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.star{width:52px;height:52px;flex:none;filter:drop-shadow(0 0 14px rgba(212,175,55,.35))}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(30px,4.2vw,46px);letter-spacing:-.01em;line-height:1.05}
+h1 em{font-style:italic;color:var(--gold-soft)}
+.subtitle{color:var(--muted);margin-top:6px;font-size:14.5px;max-width:720px}
+.metachips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(17,31,24,.6)}
+.chip b{color:var(--gold-soft);font-weight:500}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(74,222,128,.5);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.45)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.reveal{animation:none;opacity:1;transform:none}}
+
+/* ---------- KPI band ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 10px}
+.kpi{background:linear-gradient(160deg,var(--panel) 0%,var(--ink2) 100%);border:1px solid var(--line-soft);
+  border-radius:var(--radius);padding:18px 18px 16px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
+.kpi:hover{border-color:var(--line);transform:translateY(-2px)}
+.kpi::after{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(212,175,55,.5),transparent)}
+.kpi .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kpi .value{font-family:'Fraunces',serif;font-size:34px;font-weight:600;margin:6px 0 2px;color:var(--cream);font-variant-numeric:tabular-nums}
+.kpi .value small{font-size:16px;color:var(--muted);font-weight:400}
+.kpi .delta{font-family:'Spline Sans Mono',monospace;font-size:11.5px;color:var(--muted)}
+.up{color:var(--green)} .down{color:var(--red)} .warn{color:var(--amber)}
+.strip{display:flex;gap:26px;flex-wrap:wrap;margin:14px 2px 0;padding:12px 16px;border:1px dashed var(--line);
+  border-radius:10px;font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--muted)}
+.strip b{color:var(--gold-soft);font-weight:500}
+
+/* ---------- sections ---------- */
+section{margin-top:58px}
+.sechead{display:flex;align-items:baseline;gap:16px;margin-bottom:6px}
+.secnum{font-family:'Spline Sans Mono',monospace;color:var(--gold-dim);font-size:13px;letter-spacing:.1em}
+h2{font-family:'Fraunces',serif;font-size:26px;font-weight:600;letter-spacing:-.01em}
+.seclede{color:var(--muted);font-size:14px;max-width:860px;margin-bottom:20px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.g23{grid-template-columns:1.6fr 1fr}
+.g32{grid-template-columns:1fr 1.6fr}
+.card{background:linear-gradient(165deg,var(--panel) 0%,var(--ink2) 100%);border:1px solid var(--line-soft);
+  border-radius:var(--radius);padding:20px;transition:border-color .25s}
+.card:hover{border-color:var(--line)}
+.card h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:14px}
+.card h3 .hint{float:right;text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted2);font-size:11.5px}
+.chartbox{position:relative;height:300px}
+.chartbox.tall{height:340px}
+.chartbox.short{height:240px}
+
+/* ---------- insight cards ---------- */
+.insights{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}
+.insight{background:linear-gradient(170deg,var(--panel2),var(--ink2));border:1px solid var(--line-soft);border-radius:var(--radius);
+  padding:20px 18px;position:relative;transition:transform .25s,border-color .25s}
+.insight:hover{transform:translateY(-3px);border-color:var(--line)}
+.insight .bignum{font-family:'Fraunces',serif;font-size:30px;font-weight:700;color:var(--gold-soft);line-height:1;margin-bottom:10px}
+.insight h4{font-family:'Fraunces',serif;font-size:16.5px;font-weight:600;margin-bottom:8px;line-height:1.25}
+.insight p{font-size:12.8px;color:var(--muted);line-height:1.5}
+.insight .tag{display:inline-block;margin-top:12px;font-family:'Spline Sans Mono',monospace;font-size:10.5px;
+  letter-spacing:.06em;color:var(--gold);border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:rgba(212,175,55,.06)}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid var(--line-soft);font-variant-numeric:tabular-nums}
+td.num,th.num{text-align:right;font-family:'Spline Sans Mono',monospace;font-size:12px}
+tr:hover td{background:rgba(212,175,55,.04)}
+.pill{display:inline-block;font-family:'Spline Sans Mono',monospace;font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid}
+.pill.good{color:var(--green);border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.07)}
+.pill.bad{color:var(--red);border-color:rgba(251,113,133,.35);background:rgba(251,113,133,.07)}
+.pill.mid{color:var(--amber);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.07)}
+.bar-cell{position:relative}
+.bar-cell .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgba(212,175,55,.22),rgba(212,175,55,.06));border-radius:4px}
+.bar-cell span{position:relative}
+/* ---------- top-10 lists ---------- */
+.top10grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:1080px){.top10grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.top10grid{grid-template-columns:1fr}}
+.subcard{background:rgba(255,255,255,.015);border:1px solid var(--line-soft);border-radius:10px;padding:14px}
+.subcard h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:10px}
+.subcard h4 .hint{float:right;text-transform:none;letter-spacing:0;color:var(--muted2);font-size:10.5px;font-weight:400}
+.rankrow{display:flex;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(241,233,214,.06)}
+.rankrow:last-child{border-bottom:none}
+.rankrow .rk{font-family:'Spline Sans Mono',monospace;color:var(--gold-dim);font-size:11px;min-width:18px}
+.rankrow .tt{flex:1;min-width:0}
+.rankrow .tt .gu{font-size:13px;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rankrow .tt .en{font-size:10.5px;color:var(--muted2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rankrow .tt .rb{height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(212,175,55,.55),rgba(212,175,55,.12));margin-top:4px}
+.rankrow .ct{font-family:'Spline Sans Mono',monospace;font-size:11px;color:var(--gold-soft)}
+.gapcard{border:1px dashed rgba(251,191,36,.35);background:rgba(251,191,36,.04)}
+.gapcard h4{color:var(--amber)}
+.gapcard p{font-size:12.5px;color:var(--muted);margin:8px 0}
+.gapcard code{font-family:'Spline Sans Mono',monospace;font-size:11px;color:var(--gold-soft);background:rgba(212,175,55,.08);padding:1px 6px;border-radius:4px}
+
+/* ---------- decision room ---------- */
+.decision td:first-child{font-family:'Fraunces',serif;font-size:18px;color:var(--gold-soft);font-weight:600;width:34px}
+.decision .action{font-weight:600;color:var(--cream)}
+.decision .evidence{color:var(--muted);font-size:12.3px;margin-top:3px}
+
+/* ---------- quality / footer ---------- */
+.quality li{margin:0 0 12px 18px;color:var(--muted);font-size:13.5px}
+.quality li b{color:var(--cream);font-weight:600}
+footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted2);
+  font-family:'Spline Sans Mono',monospace;font-size:11.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.note{font-size:12px;color:var(--muted2);margin-top:10px;font-style:italic}
+.toggle-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tbtn{font-family:'Spline Sans Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--muted);cursor:pointer;
+  border:1px solid var(--line-soft);background:transparent;border-radius:8px;padding:5px 12px;transition:all .2s}
+.tbtn:hover{color:var(--cream);border-color:var(--line)}
+.tbtn.on{color:var(--ink);background:var(--gold-soft);border-color:var(--gold-soft);font-weight:600}
+@media(max-width:1080px){.kpis{grid-template-columns:repeat(2,1fr)}.insights{grid-template-columns:repeat(2,1fr)}
+  .g2,.g3,.g23,.g32{grid-template-columns:1fr}}
+@media(max-width:640px){.kpis{grid-template-columns:1fr}.insights{grid-template-columns:1fr}.wrap{padding:0 16px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="reveal">
+  <div class="brandrow">
+    <svg class="star" viewBox="0 0 64 64" fill="none">
+      <path d="M32 4 L42 14 L52 4 L52 18 L62 28 L52 32 L62 42 L48 42 L48 56 L38 46 L32 60 L26 46 L16 56 L16 42 L2 42 L12 32 L2 22 L16 22 L16 8 L26 18 Z"
+            stroke="#d4af37" stroke-width="1.6" fill="rgba(212,175,55,0.08)"/>
+      <circle cx="32" cy="32" r="7" stroke="#e8c56b" stroke-width="1.4" fill="none"/>
+    </svg>
+    <div>
+      <h1>Duas <em>&amp;</em> Aamaal <span style="color:var(--muted2);font-weight:300">— Growth Intelligence</span></h1>
+      <div class="subtitle">Google Analytics 4 decoded into decisions: growth, retention, acquisition, content, reliability and audience — with a recommendation for every signal.</div>
+    </div>
+  </div>
+  <div class="metachips" id="metachips"></div>
+</header>
+
+<div class="kpis" id="kpis"></div>
+<div class="strip reveal" id="strip" style="animation-delay:.25s"></div>
+
+<div class="insights" id="insights"></div>
+
+<!-- 01 GROWTH -->
+<section id="growth">
+  <div class="sechead reveal"><span class="secnum">01</span><h2>Growth &amp; Momentum</h2></div>
+  <p class="seclede reveal">Thirty months of monthly activity and 365 days of daily detail. The shaded band marks Ramadan (Feb–Mar 2026) — your seasonal supercycle. Note the 2026 plateau after the February peak.</p>
+  <div class="grid g23">
+    <div class="card reveal">
+      <h3>Monthly active users, sessions &amp; new users <span class="hint">Jul 2024 → Dec 2026</span></h3>
+      <div class="chartbox tall"><canvas id="monthlyChart"></canvas></div>
+    </div>
+    <div class="card reveal">
+      <h3>What the curve says</h3>
+      <div id="growthNotes" style="font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:12px"></div>
+    </div>
+  </div>
+  <div class="card reveal" style="margin-top:14px">
+    <h3>Daily rhythm — 2026 <span class="hint">toggle range &amp; metric</span></h3>
+    <div class="toggle-row">
+      <button class="tbtn on" data-range="30">Last 30 days</button>
+      <button class="tbtn" data-range="90">Last 90 days</button>
+      <button class="tbtn" data-range="365">Full 2026</button>
+      <span style="width:18px"></span>
+      <button class="tbtn on" data-metric="au">Active users</button>
+      <button class="tbtn" data-metric="sessions">Sessions</button>
+      <button class="tbtn" data-metric="er">Engagement rate</button>
+      <button class="tbtn" data-metric="dur">Session minutes</button>
+    </div>
+    <div class="chartbox"><canvas id="dailyChart"></canvas></div>
+    <div class="note">Jan–Feb 2026 view/event counts are inflated by the v2.0.11 crash loop — treat Mar 2026 onward as the clean baseline for view-based metrics.</div>
+  </div>
+</section>
+
+<!-- 02 RETENTION -->
+<section id="retention">
+  <div class="sechead reveal"><span class="secnum">02</span><h2>Retention &amp; the Habit Core</h2></div>
+  <p class="seclede reveal">Cohort of users first seen Oct–Dec 2026, tracked daily for 28 days. The curve drops fast, then plateaus — the signature of a loyal habit core forming around daily worship routines.</p>
+  <div class="grid g23">
+    <div class="card reveal">
+      <h3>Daily retention curve <span class="hint">D0 → D27</span></h3>
+      <div class="chartbox tall"><canvas id="retentionChart"></canvas></div>
+    </div>
+    <div class="card reveal">
+      <h3>Cohort checkpoints</h3>
+      <div id="retentionStats" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 ACQUISITION -->
+<section id="acquisition">
+  <div class="sechead reveal"><span class="secnum">03</span><h2>Acquisition &amp; Lifecycle</h2></div>
+  <p class="seclede reveal">Where sessions come from, how installs compare with uninstalls, and the state of push. Google Play organic is your only real acquisition channel — everything else is app-open "direct" traffic.</p>
+  <div class="grid g3">
+    <div class="card reveal">
+      <h3>Sessions by channel <span class="hint">2026</span></h3>
+      <div class="chartbox short"><canvas id="channelChart"></canvas></div>
+      <div id="channelLegend" style="margin-top:12px"></div>
+    </div>
+    <div class="card reveal" style="grid-column:span 2">
+      <h3>Installs vs uninstalls <span class="hint">first_open vs app_remove, monthly</span></h3>
+      <div class="chartbox short"><canvas id="installChart"></canvas></div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card reveal">
+      <h3>Top sources &amp; mediums <span class="hint">2026 sessions</span></h3>
+      <table id="sourceTable"></table>
+    </div>
+    <div class="card reveal">
+      <h3>Push notification opens <span class="hint">monthly, all-time</span></h3>
+      <div class="chartbox short"><canvas id="notifChart"></canvas></div>
+      <div class="note" id="notifNote"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 CONTENT -->
+<section id="content">
+  <div class="sechead reveal"><span class="secnum">04</span><h2>Content Engagement</h2></div>
+  <p class="seclede reveal">What people actually use. Browsing duas by category and reading verses are the core loop; Quran is strong; TV mode is an emerging differentiator. Roughly a third of screen views are unattributed — a tracking debt to repay.</p>
+  <div class="grid g23">
+    <div class="card reveal">
+      <h3>Top screens by views <span class="hint">2026</span></h3>
+      <div class="chartbox tall"><canvas id="screenChart"></canvas></div>
+    </div>
+    <div class="card reveal">
+      <h3>Top events <span class="hint">2026</span></h3>
+      <div style="max-height:340px;overflow:auto"><table id="eventTable"></table></div>
+    </div>
+  </div>
+  <div class="card reveal" style="margin-top:14px">
+    <h3>Top 10 recited &amp; opened <span class="hint" id="top10Range"></span></h3>
+    <div class="top10grid" id="top10"></div>
+  </div>
+</section>
+
+<!-- 05 RELIABILITY -->
+<section id="reliability">
+  <div class="sechead reveal"><span class="secnum">05</span><h2>Reliability &amp; the January Storm</h2></div>
+  <p class="seclede reveal">Version 2.0.11 shipped a regression that produced 850,875 exceptions in January 2026 alone, touching 2,736 users (~18% of the base). It has been flushed out — today's run-rate is under 60/month. The lesson: gate releases on crash rate.</p>
+  <div class="grid g2">
+    <div class="card reveal">
+      <h3>app_exception events per month <span class="hint">log scale</span></h3>
+      <div class="chartbox"><canvas id="exceptionChart"></canvas></div>
+    </div>
+    <div class="card reveal">
+      <h3>2026 exceptions by app version</h3>
+      <div class="chartbox short"><canvas id="excVersionChart"></canvas></div>
+      <div class="note" id="excNote"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 AUDIENCE -->
+<section id="audience">
+  <div class="sechead reveal"><span class="secnum">06</span><h2>Audience &amp; Platform</h2></div>
+  <p class="seclede reveal">An Android-first app with a global Muslim audience anchored in India — and a striking concentration in one city worth verifying before you bet strategy on it.</p>
+  <div class="grid g3">
+    <div class="card reveal">
+      <h3>Top countries <span class="hint">2026 sessions</span></h3>
+      <div class="chartbox"><canvas id="countryChart"></canvas></div>
+    </div>
+    <div class="card reveal">
+      <h3>Top cities</h3>
+      <div class="chartbox"><canvas id="cityChart"></canvas></div>
+    </div>
+    <div class="card reveal">
+      <h3>Platform &amp; devices</h3>
+      <div class="chartbox short"><canvas id="platformChart"></canvas></div>
+      <div id="platformNotes" style="margin-top:12px;font-size:12.5px;color:var(--muted)"></div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card reveal">
+      <h3>App version adoption <span class="hint">2026 sessions</span></h3>
+      <div class="chartbox short"><canvas id="versionChart"></canvas></div>
+    </div>
+    <div class="card reveal">
+      <h3>Android OS versions <span class="hint">2026 sessions</span></h3>
+      <div class="chartbox short"><canvas id="osChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 DECISION ROOM -->
+<section id="decisions">
+  <div class="sechead reveal"><span class="secnum">07</span><h2>The Decision Room</h2></div>
+  <p class="seclede reveal">Every major signal, translated into an action with its evidence, expected impact and effort. Suggested order below.</p>
+  <div class="card reveal" style="padding:8px 12px">
+    <table class="decision" id="decisionTable"></table>
+  </div>
+</section>
+
+<!-- 08 QUALITY -->
+<section id="quality">
+  <div class="sechead reveal"><span class="secnum">08</span><h2>Data Quality &amp; Caveats</h2></div>
+  <div class="card reveal">
+    <ul class="quality" id="qualityList"></ul>
+  </div>
+</section>
+
+<footer>
+  <span>Source: Google Analytics 4 · properties/449144732 · retrieved via Composio CLI</span>
+  <span id="footGen"></span>
+</footer>
+</div>
+
+<script id="ga-data" type="application/json">{"meta":{"appName":"Duas & Aamaal","property":"duas-and-aamal","propertyId":"properties/449144732","timezone":"Asia/Dubai (UTC+4)","generatedAt":"2026-12-31 18:13 UTC","dataThrough":"2026-12-31","rangeLabel":"Jul 2024 – Dec 2026","realtimeActiveUsers":80},"kpis":{"dec2026":{"ym":"202612","label":"Dec 26","au":5008,"nu":483,"sessions":58712,"engSessions":55587,"views":70298,"events":1039294,"er":0.9468,"avgDur":830.3,"spu":11.73,"vps":1.197},"nov2026":{"ym":"202611","label":"Nov 26","au":4968,"nu":449,"sessions":55457,"engSessions":52211,"views":64944,"events":921427,"er":0.9415,"avgDur":830.7,"spu":11.16,"vps":1.171},"y2026":{"sessions":718671,"engSessions":681507,"newUsers":8427,"exceptions":908848,"avgEr":0.9476,"avgDur":1054.0},"retention":{"d1":33.6,"d2":24.1,"d3":20.7,"d7":18.7,"d14":16.1,"d21":14.8,"d27":14.6},"growth":{"mauStart":2415,"mauStartLabel":"Jul 24","mauNow":5008,"mauNowLabel":"Dec 26","cagrAnnual":0.3523,"peakMau":6218,"peakMauLabel":"Mar 25","peakSessions":82968,"peakSessionsLabel":"Mar 26"}},"monthly":[{"ym":"202407","label":"Jul 24","au":2415,"nu":536,"sessions":15600,"engSessions":14810,"views":181845,"events":308668,"er":0.9494,"avgDur":4797.2,"spu":6.46,"vps":11.657},{"ym":"202408","label":"Aug 24","au":3371,"nu":1257,"sessions":26085,"engSessions":24063,"views":284949,"events":753030,"er":0.9225,"avgDur":10547.8,"spu":7.74,"vps":10.924},{"ym":"202409","label":"Sep 24","au":2887,"nu":633,"sessions":20276,"engSessions":19567,"views":213105,"events":587747,"er":0.965,"avgDur":6944.8,"spu":7.02,"vps":10.51},{"ym":"202410","label":"Oct 24","au":2583,"nu":489,"sessions":18674,"engSessions":18020,"views":199524,"events":515838,"er":0.965,"avgDur":1579.7,"spu":7.23,"vps":10.685},{"ym":"202411","label":"Nov 24","au":2613,"nu":572,"sessions":17953,"engSessions":17521,"views":200520,"events":515274,"er":0.9759,"avgDur":1115.6,"spu":6.87,"vps":11.169},{"ym":"202412","label":"Dec 24","au":2744,"nu":636,"sessions":19143,"engSessions":18833,"views":216890,"events":557371,"er":0.9838,"avgDur":1064.9,"spu":6.98,"vps":11.33},{"ym":"202501","label":"Jan 25","au":3485,"nu":915,"sessions":26865,"engSessions":25904,"views":346734,"events":907555,"er":0.9642,"avgDur":4398.8,"spu":7.71,"vps":12.907},{"ym":"202502","label":"Feb 25","au":3551,"nu":912,"sessions":25574,"engSessions":25093,"views":321936,"events":835808,"er":0.9812,"avgDur":1034.8,"spu":7.2,"vps":12.588},{"ym":"202503","label":"Mar 25","au":6218,"nu":2372,"sessions":68244,"engSessions":67156,"views":1006114,"events":2484920,"er":0.9841,"avgDur":1594.2,"spu":10.98,"vps":14.743},{"ym":"202504","label":"Apr 25","au":3978,"nu":544,"sessions":31005,"engSessions":29651,"views":329381,"events":784399,"er":0.9563,"avgDur":3868.3,"spu":7.79,"vps":10.623},{"ym":"202505","label":"May 25","au":4136,"nu":746,"sessions":37845,"engSessions":37138,"views":442675,"events":1018116,"er":0.9813,"avgDur":1474.9,"spu":9.15,"vps":11.697},{"ym":"202506","label":"Jun 25","au":4614,"nu":769,"sessions":46318,"engSessions":45303,"views":546428,"events":1282713,"er":0.9781,"avgDur":1425.9,"spu":10.04,"vps":11.797},{"ym":"202507","label":"Jul 25","au":4892,"nu":767,"sessions":50798,"engSessions":49396,"views":548461,"events":1271294,"er":0.9724,"avgDur":1584.9,"spu":10.38,"vps":10.797},{"ym":"202508","label":"Aug 25","au":4898,"nu":741,"sessions":53194,"engSessions":52063,"views":592118,"events":1365021,"er":0.9787,"avgDur":1549.0,"spu":10.86,"vps":11.131},{"ym":"202509","label":"Sep 25","au":4685,"nu":621,"sessions":44562,"engSessions":43559,"views":468431,"events":1072239,"er":0.9775,"avgDur":972.1,"spu":9.51,"vps":10.512},{"ym":"202510","label":"Oct 25","au":4632,"nu":729,"sessions":45583,"engSessions":44950,"views":468147,"events":1085627,"er":0.9861,"avgDur":841.1,"spu":9.84,"vps":10.27},{"ym":"202511","label":"Nov 25","au":5350,"nu":1487,"sessions":57135,"engSessions":54664,"views":212801,"events":900895,"er":0.9568,"avgDur":936.6,"spu":10.68,"vps":3.725},{"ym":"202512","label":"Dec 25","au":4605,"nu":662,"sessions":49464,"engSessions":46703,"views":105504,"events":834186,"er":0.9442,"avgDur":938.9,"spu":10.74,"vps":2.133},{"ym":"202601","label":"Jan 26","au":5423,"nu":1362,"sessions":72734,"engSessions":70030,"views":1287227,"events":17131385,"er":0.9628,"avgDur":2185.5,"spu":13.41,"vps":17.698},{"ym":"202602","label":"Feb 26","au":6215,"nu":1555,"sessions":72625,"engSessions":69004,"views":707040,"events":8261120,"er":0.9501,"avgDur":1384.4,"spu":11.69,"vps":9.735},{"ym":"202603","label":"Mar 26","au":6009,"nu":1038,"sessions":82968,"engSessions":78726,"views":155714,"events":1586737,"er":0.9489,"avgDur":1083.7,"spu":13.81,"vps":1.877},{"ym":"202604","label":"Apr 26","au":4473,"nu":407,"sessions":44246,"engSessions":41677,"views":74966,"events":721755,"er":0.9419,"avgDur":883.4,"spu":9.89,"vps":1.694},{"ym":"202605","label":"May 26","au":4915,"nu":599,"sessions":50710,"engSessions":47458,"views":83992,"events":903537,"er":0.9359,"avgDur":941.6,"spu":10.32,"vps":1.656},{"ym":"202606","label":"Jun 26","au":5121,"nu":515,"sessions":54901,"engSessions":51997,"views":74591,"events":959715,"er":0.9471,"avgDur":994.2,"spu":10.72,"vps":1.359},{"ym":"202607","label":"Jul 26","au":4996,"nu":546,"sessions":54235,"engSessions":51704,"views":72604,"events":888357,"er":0.9533,"avgDur":968.9,"spu":10.86,"vps":1.339},{"ym":"202608","label":"Aug 26","au":5123,"nu":512,"sessions":59510,"engSessions":56482,"views":73333,"events":1018716,"er":0.9491,"avgDur":926.5,"spu":11.62,"vps":1.232},{"ym":"202609","label":"Sep 26","au":4764,"nu":424,"sessions":54618,"engSessions":51180,"views":64019,"events":879544,"er":0.9371,"avgDur":772.3,"spu":11.46,"vps":1.172},{"ym":"202610","label":"Oct 26","au":4843,"nu":537,"sessions":57955,"engSessions":55451,"views":68850,"events":901151,"er":0.9568,"avgDur":845.9,"spu":11.97,"vps":1.188},{"ym":"202611","label":"Nov 26","au":4968,"nu":449,"sessions":55457,"engSessions":52211,"views":64944,"events":921427,"er":0.9415,"avgDur":830.7,"spu":11.16,"vps":1.171},{"ym":"202612","label":"Dec 26","au":5008,"nu":483,"sessions":58712,"engSessions":55587,"views":70298,"events":1039294,"er":0.9468,"avgDur":830.3,"spu":11.73,"vps":1.197}],"daily2026":[{"d":"20260101","au":1177,"nu":28,"sessions":2214,"eng":2083,"views":4779,"events":54253,"er":0.9408,"dur":976.7},{"d":"20260102","au":1212,"nu":27,"sessions":2454,"eng":2259,"views":6020,"events":56351,"er":0.9205,"dur":768.3},{"d":"20260103","au":1244,"nu":20,"sessions":2460,"eng":2264,"views":7012,"events":61607,"er":0.9203,"dur":721.0},{"d":"20260104","au":1215,"nu":67,"sessions":2405,"eng":2217,"views":24610,"events":368537,"er":0.9218,"dur":905.1},{"d":"20260105","au":1374,"nu":75,"sessions":2924,"eng":2757,"views":50124,"events":943007,"er":0.9429,"dur":1896.1},{"d":"20260106","au":1174,"nu":39,"sessions":2258,"eng":2168,"views":36095,"events":608196,"er":0.9601,"dur":1837.6},{"d":"20260107","au":1051,"nu":36,"sessions":2050,"eng":1975,"views":42092,"events":588820,"er":0.9634,"dur":1304.4},{"d":"20260108","au":1211,"nu":54,"sessions":2360,"eng":2287,"views":47031,"events":744201,"er":0.9691,"dur":4506.2},{"d":"20260109","au":1220,"nu":44,"sessions":2404,"eng":2346,"views":51797,"events":781046,"er":0.9759,"dur":5600.0},{"d":"20260110","au":1088,"nu":41,"sessions":2145,"eng":2089,"views":42189,"events":725117,"er":0.9739,"dur":6874.2},{"d":"20260111","au":1107,"nu":30,"sessions":2122,"eng":2077,"views":42071,"events":605866,"er":0.9788,"dur":2728.6},{"d":"20260112","au":1080,"nu":54,"sessions":2146,"eng":2084,"views":39606,"events":668093,"er":0.9711,"dur":4375.4},{"d":"20260113","au":1105,"nu":39,"sessions":2116,"eng":2064,"views":39568,"events":662681,"er":0.9754,"dur":4185.1},{"d":"20260114","au":1091,"nu":30,"sessions":2171,"eng":2113,"views":41725,"events":636147,"er":0.9733,"dur":3560.3},{"d":"20260115","au":1242,"nu":44,"sessions":2505,"eng":2440,"views":46899,"events":797826,"er":0.9741,"dur":4717.1},{"d":"20260116","au":1458,"nu":65,"sessions":2949,"eng":2893,"views":68945,"events":1063994,"er":0.981,"dur":1882.2},{"d":"20260117","au":1298,"nu":62,"sessions":2702,"eng":2635,"views":56482,"events":602647,"er":0.9752,"dur":1373.8},{"d":"20260118","au":1200,"nu":62,"sessions":2388,"eng":2326,"views":48209,"events":436283,"er":0.974,"dur":1790.5},{"d":"20260119","au":1130,"nu":23,"sessions":2245,"eng":2168,"views":40681,"events":596362,"er":0.9657,"dur":1762.3},{"d":"20260120","au":1217,"nu":22,"sessions":2516,"eng":2443,"views":56350,"events":619854,"er":0.971,"dur":1554.1},{"d":"20260121","au":1185,"nu":29,"sessions":2498,"eng":2430,"views":50934,"events":490979,"er":0.9728,"dur":1344.2},{"d":"20260122","au":1297,"nu":37,"sessions":2696,"eng":2629,"views":50765,"events":592034,"er":0.9751,"dur":1433.1},{"d":"20260123","au":1320,"nu":37,"sessions":2664,"eng":2589,"views":53844,"events":599160,"er":0.9718,"dur":1187.3},{"d":"20260124","au":1105,"nu":32,"sessions":2234,"eng":2169,"views":36124,"events":367988,"er":0.9709,"dur":1107.4},{"d":"20260125","au":1054,"nu":25,"sessions":2171,"eng":2097,"views":34621,"events":355325,"er":0.9659,"dur":1639.4},{"d":"20260126","au":1085,"nu":33,"sessions":2287,"eng":2216,"views":39637,"events":414424,"er":0.969,"dur":1227.1},{"d":"20260127","au":1125,"nu":48,"sessions":2331,"eng":2253,"views":44220,"events":546471,"er":0.9665,"dur":1443.0},{"d":"20260128","au":1147,"nu":92,"sessions":2355,"eng":2281,"views":41545,"events":453275,"er":0.9686,"dur":1198.3},{"d":"20260129","au":1221,"nu":71,"sessions":2487,"eng":2426,"views":49847,"events":707590,"er":0.9755,"dur":1338.0},{"d":"20260130","au":1300,"nu":55,"sessions":2583,"eng":2548,"views":55787,"events":556151,"er":0.9864,"dur":1281.2},{"d":"20260131","au":1018,"nu":41,"sessions":2052,"eng":1997,"views":37618,"events":427100,"er":0.9732,"dur":1326.7},{"d":"20260201","au":1062,"nu":44,"sessions":2099,"eng":2043,"views":43626,"events":576583,"er":0.9733,"dur":1371.7},{"d":"20260202","au":1192,"nu":48,"sessions":2353,"eng":2296,"views":53916,"events":745964,"er":0.9758,"dur":1824.5},{"d":"20260203","au":2075,"nu":178,"sessions":4243,"eng":4181,"views":139803,"events":2069287,"er":0.9854,"dur":3381.7},{"d":"20260204","au":1606,"nu":84,"sessions":3164,"eng":3078,"views":91934,"events":1066384,"er":0.9728,"dur":1992.9},{"d":"20260205","au":1114,"nu":33,"sessions":2144,"eng":2090,"views":55552,"events":568709,"er":0.9748,"dur":1573.9},{"d":"20260206","au":1122,"nu":32,"sessions":2083,"eng":2048,"views":51618,"events":606768,"er":0.9832,"dur":1494.1},{"d":"20260207","au":906,"nu":22,"sessions":1723,"eng":1689,"views":37931,"events":452073,"er":0.9803,"dur":1490.6},{"d":"20260208","au":902,"nu":38,"sessions":1722,"eng":1683,"views":38787,"events":317373,"er":0.9774,"dur":1712.6},{"d":"20260209","au":936,"nu":51,"sessions":1770,"eng":1730,"views":38241,"events":344075,"er":0.9774,"dur":1757.7},{"d":"20260210","au":966,"nu":42,"sessions":1757,"eng":1695,"views":21681,"events":173092,"er":0.9647,"dur":1467.1},{"d":"20260211","au":894,"nu":24,"sessions":1680,"eng":1572,"views":7999,"events":79534,"er":0.9357,"dur":1206.1},{"d":"20260212","au":1079,"nu":28,"sessions":2040,"eng":1896,"views":8874,"events":78670,"er":0.9294,"dur":1189.1},{"d":"20260213","au":1097,"nu":32,"sessions":2010,"eng":1863,"views":7586,"events":73481,"er":0.9269,"dur":939.4},{"d":"20260214","au":869,"nu":24,"sessions":1582,"eng":1475,"views":4084,"events":38211,"er":0.9324,"dur":1014.5},{"d":"20260215","au":917,"nu":42,"sessions":1617,"eng":1483,"views":4276,"events":71043,"er":0.9171,"dur":2743.2},{"d":"20260216","au":983,"nu":42,"sessions":1779,"eng":1646,"views":4861,"events":36702,"er":0.9252,"dur":893.7},{"d":"20260217","au":1055,"nu":58,"sessions":1891,"eng":1765,"views":5169,"events":79774,"er":0.9334,"dur":1316.4},{"d":"20260218","au":1629,"nu":109,"sessions":3106,"eng":2959,"views":9565,"events":91168,"er":0.9527,"dur":958.1},{"d":"20260219","au":2162,"nu":150,"sessions":4539,"eng":4405,"views":12761,"events":114088,"er":0.9705,"dur":1081.5},{"d":"20260220","au":1967,"nu":75,"sessions":4046,"eng":3847,"views":9931,"events":102409,"er":0.9508,"dur":850.4},{"d":"20260221","au":1799,"nu":71,"sessions":3480,"eng":3289,"views":8019,"events":67127,"er":0.9451,"dur":909.4},{"d":"20260222","au":1747,"nu":54,"sessions":3395,"eng":3205,"views":7562,"events":71419,"er":0.944,"dur":942.9},{"d":"20260223","au":1639,"nu":55,"sessions":3182,"eng":3004,"views":9142,"events":104097,"er":0.9441,"dur":1341.4},{"d":"20260224","au":1658,"nu":46,"sessions":3179,"eng":3009,"views":7127,"events":55839,"er":0.9465,"dur":1115.7},{"d":"20260225","au":1773,"nu":47,"sessions":3405,"eng":3263,"views":7404,"events":81224,"er":0.9583,"dur":958.1},{"d":"20260226","au":1728,"nu":43,"sessions":3499,"eng":3312,"views":6833,"events":69863,"er":0.9466,"dur":943.3},{"d":"20260227","au":1706,"nu":47,"sessions":3403,"eng":3206,"views":6939,"events":65601,"er":0.9421,"dur":965.2},{"d":"20260228","au":1609,"nu":36,"sessions":3165,"eng":2969,"views":5819,"events":60562,"er":0.9381,"dur":1012.8},{"d":"20260301","au":1530,"nu":37,"sessions":2883,"eng":2733,"views":5504,"events":52778,"er":0.948,"dur":1004.7},{"d":"20260302","au":1685,"nu":38,"sessions":3221,"eng":3086,"views":6171,"events":54997,"er":0.9581,"dur":891.4},{"d":"20260303","au":1819,"nu":42,"sessions":3559,"eng":3378,"views":6368,"events":65427,"er":0.9491,"dur":1261.5},{"d":"20260304","au":1774,"nu":46,"sessions":3348,"eng":3179,"views":6643,"events":59251,"er":0.9495,"dur":1080.4},{"d":"20260305","au":1677,"nu":36,"sessions":3119,"eng":2971,"views":6096,"events":57286,"er":0.9525,"dur":968.7},{"d":"20260306","au":1609,"nu":23,"sessions":3080,"eng":2908,"views":5842,"events":56806,"er":0.9442,"dur":1088.0},{"d":"20260307","au":1532,"nu":43,"sessions":2906,"eng":2715,"views":5182,"events":50190,"er":0.9343,"dur":1055.0},{"d":"20260308","au":2341,"nu":108,"sessions":4756,"eng":4534,"views":9491,"events":121928,"er":0.9533,"dur":1064.8},{"d":"20260309","au":1999,"nu":53,"sessions":3856,"eng":3643,"views":7139,"events":78027,"er":0.9448,"dur":1260.7},{"d":"20260310","au":2301,"nu":68,"sessions":4359,"eng":4168,"views":8402,"events":98568,"er":0.9562,"dur":1191.0},{"d":"20260311","au":2179,"nu":55,"sessions":4313,"eng":4089,"views":7594,"events":81785,"er":0.9481,"dur":1124.1},{"d":"20260312","au":2310,"nu":74,"sessions":4554,"eng":4390,"views":8507,"events":90792,"er":0.964,"dur":1103.3},{"d":"20260313","au":2215,"nu":58,"sessions":4304,"eng":4091,"views":7911,"events":82599,"er":0.9505,"dur":1291.3},{"d":"20260314","au":1414,"nu":22,"sessions":2508,"eng":2370,"views":4141,"events":43140,"er":0.945,"dur":1080.4},{"d":"20260315","au":1411,"nu":34,"sessions":2514,"eng":2373,"views":4613,"events":62127,"er":0.9439,"dur":1214.2},{"d":"20260316","au":1495,"nu":33,"sessions":2767,"eng":2627,"views":4985,"events":50558,"er":0.9494,"dur":997.0},{"d":"20260317","au":1493,"nu":31,"sessions":2789,"eng":2630,"views":4894,"events":50890,"er":0.943,"dur":1043.6},{"d":"20260318","au":1438,"nu":24,"sessions":2691,"eng":2568,"views":4918,"events":52086,"er":0.9543,"dur":1097.0},{"d":"20260319","au":1508,"nu":17,"sessions":2813,"eng":2740,"views":5716,"events":56558,"er":0.974,"dur":1072.1},{"d":"20260320","au":1704,"nu":26,"sessions":3284,"eng":3146,"views":6574,"events":66220,"er":0.958,"dur":901.2},{"d":"20260321","au":1117,"nu":16,"sessions":1875,"eng":1753,"views":3280,"events":31003,"er":0.9349,"dur":842.4},{"d":"20260322","au":774,"nu":12,"sessions":1234,"eng":1151,"views":2569,"events":18933,"er":0.9327,"dur":964.2},{"d":"20260323","au":788,"nu":15,"sessions":1256,"eng":1176,"views":2192,"events":19031,"er":0.9363,"dur":1700.5},{"d":"20260324","au":831,"nu":11,"sessions":1343,"eng":1250,"views":2859,"events":22095,"er":0.9308,"dur":922.2},{"d":"20260325","au":767,"nu":8,"sessions":1239,"eng":1174,"views":2244,"events":20690,"er":0.9475,"dur":971.6},{"d":"20260326","au":973,"nu":25,"sessions":1579,"eng":1505,"views":3140,"events":34477,"er":0.9531,"dur":907.6},{"d":"20260327","au":980,"nu":15,"sessions":1648,"eng":1548,"views":2862,"events":25501,"er":0.9393,"dur":1166.1},{"d":"20260328","au":829,"nu":15,"sessions":1338,"eng":1252,"views":2326,"events":19964,"er":0.9357,"dur":926.0},{"d":"20260329","au":786,"nu":21,"sessions":1310,"eng":1205,"views":2468,"events":19728,"er":0.9198,"dur":968.6},{"d":"20260330","au":809,"nu":14,"sessions":1318,"eng":1231,"views":2373,"events":20726,"er":0.934,"dur":953.4},{"d":"20260331","au":892,"nu":18,"sessions":1430,"eng":1345,"views":2710,"events":22576,"er":0.9406,"dur":857.0},{"d":"20260401","au":931,"nu":24,"sessions":1532,"eng":1432,"views":2472,"events":22693,"er":0.9347,"dur":796.4},{"d":"20260402","au":1029,"nu":12,"sessions":1689,"eng":1610,"views":2920,"events":27231,"er":0.9532,"dur":872.2},{"d":"20260403","au":969,"nu":13,"sessions":1615,"eng":1504,"views":2671,"events":25093,"er":0.9313,"dur":834.5},{"d":"20260404","au":809,"nu":10,"sessions":1293,"eng":1216,"views":2060,"events":19406,"er":0.9404,"dur":909.8},{"d":"20260405","au":808,"nu":9,"sessions":1288,"eng":1219,"views":2467,"events":20103,"er":0.9464,"dur":1174.5},{"d":"20260406","au":852,"nu":15,"sessions":1378,"eng":1292,"views":2753,"events":21169,"er":0.9376,"dur":997.8},{"d":"20260407","au":1047,"nu":16,"sessions":1696,"eng":1601,"views":2772,"events":28962,"er":0.944,"dur":896.5},{"d":"20260408","au":971,"nu":19,"sessions":1562,"eng":1480,"views":2751,"events":25622,"er":0.9475,"dur":1087.6},{"d":"20260409","au":1129,"nu":24,"sessions":1877,"eng":1768,"views":3311,"events":37468,"er":0.9419,"dur":891.4},{"d":"20260410","au":956,"nu":11,"sessions":1604,"eng":1517,"views":2696,"events":28119,"er":0.9458,"dur":1036.3},{"d":"20260411","au":816,"nu":10,"sessions":1323,"eng":1229,"views":1941,"events":19480,"er":0.9289,"dur":1100.1},{"d":"20260412","au":801,"nu":8,"sessions":1250,"eng":1181,"views":2099,"events":19886,"er":0.9448,"dur":1052.6},{"d":"20260413","au":849,"nu":9,"sessions":1384,"eng":1289,"views":2407,"events":21014,"er":0.9314,"dur":828.7},{"d":"20260414","au":854,"nu":14,"sessions":1362,"eng":1276,"views":2238,"events":20967,"er":0.9369,"dur":806.8},{"d":"20260415","au":849,"nu":13,"sessions":1349,"eng":1259,"views":2544,"events":21734,"er":0.9333,"dur":768.2},{"d":"20260416","au":972,"nu":16,"sessions":1615,"eng":1518,"views":2611,"events":27844,"er":0.9399,"dur":1181.8},{"d":"20260417","au":950,"nu":20,"sessions":1554,"eng":1459,"views":2627,"events":24710,"er":0.9389,"dur":920.0},{"d":"20260418","au":968,"nu":10,"sessions":1524,"eng":1436,"views":2646,"events":39978,"er":0.9423,"dur":759.6},{"d":"20260419","au":989,"nu":17,"sessions":1573,"eng":1482,"views":2612,"events":28882,"er":0.9421,"dur":683.5},{"d":"20260420","au":821,"nu":11,"sessions":1336,"eng":1252,"views":1901,"events":20847,"er":0.9371,"dur":659.8},{"d":"20260421","au":830,"nu":9,"sessions":1318,"eng":1246,"views":2196,"events":20927,"er":0.9454,"dur":719.0},{"d":"20260422","au":843,"nu":16,"sessions":1349,"eng":1273,"views":2301,"events":20398,"er":0.9437,"dur":1003.5},{"d":"20260423","au":1003,"nu":19,"sessions":1660,"eng":1572,"views":3134,"events":26839,"er":0.947,"dur":798.3},{"d":"20260424","au":956,"nu":9,"sessions":1568,"eng":1480,"views":2581,"events":24926,"er":0.9439,"dur":898.2},{"d":"20260425","au":823,"nu":21,"sessions":1299,"eng":1227,"views":2036,"events":19073,"er":0.9446,"dur":897.2},{"d":"20260426","au":787,"nu":6,"sessions":1266,"eng":1179,"views":2286,"events":19054,"er":0.9313,"dur":1059.5},{"d":"20260427","au":823,"nu":10,"sessions":1292,"eng":1220,"views":2745,"events":20219,"er":0.9443,"dur":790.4},{"d":"20260428","au":859,"nu":13,"sessions":1381,"eng":1312,"views":2255,"events":21176,"er":0.95,"dur":733.3},{"d":"20260429","au":868,"nu":12,"sessions":1449,"eng":1352,"views":2291,"events":22888,"er":0.9331,"dur":794.5},{"d":"20260430","au":974,"nu":11,"sessions":1606,"eng":1517,"views":2642,"events":25047,"er":0.9446,"dur":744.6},{"d":"20260501","au":953,"nu":21,"sessions":1595,"eng":1490,"views":2491,"events":25074,"er":0.9342,"dur":807.0},{"d":"20260502","au":806,"nu":14,"sessions":1305,"eng":1236,"views":2330,"events":19999,"er":0.9471,"dur":819.6},{"d":"20260503","au":800,"nu":13,"sessions":1301,"eng":1233,"views":2135,"events":19180,"er":0.9477,"dur":680.9},{"d":"20260504","au":781,"nu":13,"sessions":1236,"eng":1143,"views":2246,"events":18497,"er":0.9248,"dur":745.7},{"d":"20260505","au":824,"nu":9,"sessions":1361,"eng":1271,"views":2219,"events":20656,"er":0.9339,"dur":693.0},{"d":"20260506","au":798,"nu":11,"sessions":1316,"eng":1236,"views":2289,"events":20464,"er":0.9392,"dur":996.7},{"d":"20260507","au":973,"nu":23,"sessions":1619,"eng":1532,"views":3160,"events":25681,"er":0.9463,"dur":989.4},{"d":"20260508","au":869,"nu":11,"sessions":1484,"eng":1403,"views":2786,"events":23691,"er":0.9454,"dur":892.6},{"d":"20260509","au":794,"nu":14,"sessions":1269,"eng":1207,"views":2341,"events":20266,"er":0.9511,"dur":803.6},{"d":"20260510","au":806,"nu":10,"sessions":1291,"eng":1210,"views":2069,"events":18902,"er":0.9373,"dur":760.9},{"d":"20260511","au":836,"nu":12,"sessions":1336,"eng":1261,"views":2349,"events":19622,"er":0.9439,"dur":865.5},{"d":"20260512","au":916,"nu":19,"sessions":1490,"eng":1411,"views":2508,"events":23329,"er":0.947,"dur":743.2},{"d":"20260513","au":973,"nu":20,"sessions":1642,"eng":1546,"views":3117,"events":26468,"er":0.9415,"dur":1184.3},{"d":"20260514","au":968,"nu":19,"sessions":1657,"eng":1566,"views":2902,"events":26029,"er":0.9451,"dur":906.4},{"d":"20260515","au":1009,"nu":17,"sessions":1722,"eng":1627,"views":2838,"events":26508,"er":0.9448,"dur":834.6},{"d":"20260516","au":883,"nu":18,"sessions":1485,"eng":1395,"views":2315,"events":22716,"er":0.9394,"dur":833.8},{"d":"20260517","au":940,"nu":20,"sessions":1593,"eng":1504,"views":2431,"events":24797,"er":0.9441,"dur":928.7},{"d":"20260518","au":951,"nu":18,"sessions":1609,"eng":1535,"views":2541,"events":29384,"er":0.954,"dur":884.9},{"d":"20260519","au":983,"nu":14,"sessions":1745,"eng":1653,"views":2886,"events":31973,"er":0.9473,"dur":962.8},{"d":"20260520","au":960,"nu":15,"sessions":1611,"eng":1540,"views":2745,"events":28912,"er":0.9559,"dur":924.3},{"d":"20260521","au":1065,"nu":18,"sessions":1848,"eng":1741,"views":3143,"events":32849,"er":0.9421,"dur":1013.3},{"d":"20260522","au":1032,"nu":14,"sessions":1802,"eng":1681,"views":2860,"events":31270,"er":0.9329,"dur":1082.2},{"d":"20260523","au":940,"nu":22,"sessions":1530,"eng":1444,"views":2284,"events":24844,"er":0.9438,"dur":823.6},{"d":"20260524","au":1022,"nu":42,"sessions":1716,"eng":1616,"views":2717,"events":29018,"er":0.9417,"dur":749.6},{"d":"20260525","au":1115,"nu":28,"sessions":1879,"eng":1777,"views":2721,"events":33888,"er":0.9457,"dur":797.5},{"d":"20260526","au":1291,"nu":37,"sessions":2540,"eng":2432,"views":3789,"events":54620,"er":0.9575,"dur":1107.2},{"d":"20260527","au":1954,"nu":63,"sessions":3903,"eng":3741,"views":6557,"events":96473,"er":0.9585,"dur":1222.1},{"d":"20260528","au":1151,"nu":22,"sessions":1961,"eng":1843,"views":2955,"events":32985,"er":0.9398,"dur":1141.3},{"d":"20260529","au":942,"nu":13,"sessions":1660,"eng":1559,"views":2439,"events":26510,"er":0.9392,"dur":1090.0},{"d":"20260530","au":1019,"nu":11,"sessions":1652,"eng":1558,"views":2032,"events":45838,"er":0.9431,"dur":713.6},{"d":"20260531","au":887,"nu":18,"sessions":1499,"eng":1389,"views":1797,"events":23094,"er":0.9266,"dur":844.3},{"d":"20260601","au":1016,"nu":6,"sessions":1658,"eng":1567,"views":2297,"events":40423,"er":0.9451,"dur":728.9},{"d":"20260602","au":945,"nu":16,"sessions":1541,"eng":1457,"views":2123,"events":26532,"er":0.9455,"dur":833.1},{"d":"20260603","au":904,"nu":13,"sessions":1461,"eng":1382,"views":1951,"events":23629,"er":0.9459,"dur":730.7},{"d":"20260604","au":1164,"nu":15,"sessions":2103,"eng":2007,"views":3099,"events":39203,"er":0.9544,"dur":955.9},{"d":"20260605","au":1319,"nu":15,"sessions":2427,"eng":2305,"views":3822,"events":48938,"er":0.9497,"dur":1038.2},{"d":"20260606","au":954,"nu":16,"sessions":1504,"eng":1411,"views":2136,"events":30433,"er":0.9382,"dur":959.5},{"d":"20260607","au":903,"nu":21,"sessions":1472,"eng":1394,"views":2013,"events":30239,"er":0.947,"dur":800.6},{"d":"20260608","au":863,"nu":9,"sessions":1386,"eng":1302,"views":1768,"events":20270,"er":0.9394,"dur":833.6},{"d":"20260609","au":979,"nu":12,"sessions":1609,"eng":1530,"views":2041,"events":31899,"er":0.9509,"dur":804.4},{"d":"20260610","au":1075,"nu":12,"sessions":1733,"eng":1653,"views":2305,"events":36123,"er":0.9538,"dur":802.3},{"d":"20260611","au":1164,"nu":10,"sessions":2005,"eng":1908,"views":2551,"events":40323,"er":0.9516,"dur":940.4},{"d":"20260612","au":994,"nu":10,"sessions":1665,"eng":1565,"views":2357,"events":27986,"er":0.9399,"dur":907.0},{"d":"20260613","au":825,"nu":13,"sessions":1347,"eng":1257,"views":1694,"events":19482,"er":0.9332,"dur":844.1},{"d":"20260614","au":850,"nu":14,"sessions":1387,"eng":1286,"views":1820,"events":21863,"er":0.9272,"dur":1038.8},{"d":"20260615","au":885,"nu":15,"sessions":1430,"eng":1350,"views":1896,"events":21055,"er":0.9441,"dur":887.5},{"d":"20260616","au":1068,"nu":22,"sessions":1825,"eng":1723,"views":2383,"events":29487,"er":0.9441,"dur":942.2},{"d":"20260617","au":1115,"nu":23,"sessions":1889,"eng":1803,"views":2514,"events":29559,"er":0.9545,"dur":1059.5},{"d":"20260618","au":1232,"nu":12,"sessions":2232,"eng":2125,"views":3021,"events":32537,"er":0.9521,"dur":929.0},{"d":"20260619","au":1219,"nu":13,"sessions":2119,"eng":2011,"views":2918,"events":32170,"er":0.949,"dur":1096.3},{"d":"20260620","au":1058,"nu":12,"sessions":1783,"eng":1689,"views":2231,"events":26564,"er":0.9473,"dur":929.5},{"d":"20260621","au":1072,"nu":24,"sessions":1761,"eng":1678,"views":2441,"events":28002,"er":0.9529,"dur":1042.5},{"d":"20260622","au":1047,"nu":18,"sessions":1725,"eng":1636,"views":2285,"events":25508,"er":0.9484,"dur":1188.7},{"d":"20260623","au":1030,"nu":14,"sessions":1733,"eng":1625,"views":2279,"events":25561,"er":0.9377,"dur":911.4},{"d":"20260624","au":1043,"nu":15,"sessions":1791,"eng":1691,"views":2493,"events":28159,"er":0.9442,"dur":1383.3},{"d":"20260625","au":1504,"nu":33,"sessions":2670,"eng":2549,"views":4137,"events":50336,"er":0.9547,"dur":953.2},{"d":"20260626","au":2250,"nu":74,"sessions":4845,"eng":4584,"views":6711,"events":104867,"er":0.9461,"dur":1256.1},{"d":"20260627","au":839,"nu":20,"sessions":1320,"eng":1262,"views":1708,"events":19263,"er":0.9561,"dur":1122.8},{"d":"20260628","au":913,"nu":11,"sessions":1464,"eng":1383,"views":1939,"events":23024,"er":0.9447,"dur":1144.1},{"d":"20260629","au":881,"nu":15,"sessions":1442,"eng":1353,"views":1796,"events":21926,"er":0.9383,"dur":1188.0},{"d":"20260630","au":895,"nu":12,"sessions":1500,"eng":1411,"views":1862,"events":24354,"er":0.9407,"dur":1046.9},{"d":"20260701","au":937,"nu":18,"sessions":1527,"eng":1450,"views":1994,"events":23635,"er":0.9496,"dur":1039.9},{"d":"20260702","au":1048,"nu":10,"sessions":1756,"eng":1667,"views":2295,"events":28184,"er":0.9493,"dur":952.2},{"d":"20260703","au":1055,"nu":18,"sessions":1781,"eng":1674,"views":2542,"events":27723,"er":0.9399,"dur":1133.1},{"d":"20260704","au":1009,"nu":15,"sessions":1599,"eng":1529,"views":2048,"events":30803,"er":0.9562,"dur":1102.5},{"d":"20260705","au":893,"nu":11,"sessions":1419,"eng":1347,"views":1926,"events":21321,"er":0.9493,"dur":855.7},{"d":"20260706","au":912,"nu":16,"sessions":1485,"eng":1402,"views":1898,"events":21313,"er":0.9441,"dur":1040.0},{"d":"20260707","au":981,"nu":15,"sessions":1563,"eng":1483,"views":1962,"events":23283,"er":0.9488,"dur":954.4},{"d":"20260708","au":1050,"nu":13,"sessions":1660,"eng":1586,"views":2185,"events":32446,"er":0.9554,"dur":1009.4},{"d":"20260709","au":1286,"nu":21,"sessions":2134,"eng":2041,"views":2922,"events":38989,"er":0.9564,"dur":884.4},{"d":"20260710","au":1240,"nu":20,"sessions":2115,"eng":2012,"views":2941,"events":40549,"er":0.9513,"dur":862.9},{"d":"20260711","au":1006,"nu":17,"sessions":1613,"eng":1515,"views":2106,"events":24275,"er":0.9392,"dur":858.6},{"d":"20260712","au":948,"nu":10,"sessions":1535,"eng":1446,"views":2024,"events":22724,"er":0.942,"dur":1063.4},{"d":"20260713","au":924,"nu":7,"sessions":1483,"eng":1408,"views":1978,"events":22207,"er":0.9494,"dur":848.4},{"d":"20260714","au":1018,"nu":17,"sessions":1631,"eng":1554,"views":2269,"events":24026,"er":0.9528,"dur":941.1},{"d":"20260715","au":1046,"nu":19,"sessions":1702,"eng":1620,"views":2206,"events":26052,"er":0.9518,"dur":845.9},{"d":"20260716","au":1273,"nu":16,"sessions":2200,"eng":2082,"views":3152,"events":34890,"er":0.9464,"dur":924.1},{"d":"20260717","au":1092,"nu":12,"sessions":1916,"eng":1827,"views":2607,"events":30232,"er":0.9535,"dur":863.2},{"d":"20260718","au":1083,"nu":17,"sessions":1782,"eng":1683,"views":2327,"events":26093,"er":0.9444,"dur":1175.2},{"d":"20260719","au":1036,"nu":19,"sessions":1738,"eng":1636,"views":2116,"events":25166,"er":0.9413,"dur":877.1},{"d":"20260720","au":1032,"nu":7,"sessions":1680,"eng":1579,"views":2186,"events":25667,"er":0.9399,"dur":997.1},{"d":"20260721","au":1044,"nu":15,"sessions":1736,"eng":1645,"views":2274,"events":25920,"er":0.9476,"dur":894.2},{"d":"20260722","au":1061,"nu":25,"sessions":1787,"eng":1695,"views":2331,"events":27388,"er":0.9485,"dur":840.8},{"d":"20260723","au":1219,"nu":16,"sessions":2035,"eng":1943,"views":2666,"events":38772,"er":0.9548,"dur":821.3},{"d":"20260724","au":1160,"nu":23,"sessions":2038,"eng":1926,"views":2599,"events":32225,"er":0.945,"dur":945.0},{"d":"20260725","au":1042,"nu":19,"sessions":1728,"eng":1635,"views":2323,"events":25445,"er":0.9462,"dur":924.5},{"d":"20260726","au":1065,"nu":29,"sessions":1816,"eng":1714,"views":2251,"events":28253,"er":0.9438,"dur":974.0},{"d":"20260727","au":1096,"nu":33,"sessions":1849,"eng":1754,"views":2226,"events":27862,"er":0.9486,"dur":908.2},{"d":"20260728","au":1123,"nu":18,"sessions":1973,"eng":1892,"views":2291,"events":31320,"er":0.9589,"dur":949.0},{"d":"20260729","au":1127,"nu":16,"sessions":1985,"eng":1875,"views":2461,"events":32517,"er":0.9446,"dur":999.9},{"d":"20260730","au":1246,"nu":27,"sessions":2206,"eng":2090,"views":2771,"events":35722,"er":0.9474,"dur":986.5},{"d":"20260731","au":1211,"nu":27,"sessions":2120,"eng":2016,"views":2727,"events":33355,"er":0.9509,"dur":899.2},{"d":"20260801","au":1039,"nu":14,"sessions":1708,"eng":1630,"views":2031,"events":26110,"er":0.9543,"dur":875.8},{"d":"20260802","au":1068,"nu":16,"sessions":1805,"eng":1720,"views":2130,"events":27011,"er":0.9529,"dur":888.8},{"d":"20260803","au":1184,"nu":16,"sessions":2006,"eng":1915,"views":2804,"events":33808,"er":0.9546,"dur":939.1},{"d":"20260804","au":1738,"nu":35,"sessions":3105,"eng":2971,"views":3935,"events":51235,"er":0.9568,"dur":789.5},{"d":"20260805","au":1083,"nu":44,"sessions":1893,"eng":1790,"views":2317,"events":35415,"er":0.9456,"dur":1232.9},{"d":"20260806","au":1366,"nu":22,"sessions":2459,"eng":2319,"views":3107,"events":49060,"er":0.9431,"dur":1017.9},{"d":"20260807","au":1346,"nu":18,"sessions":2468,"eng":2353,"views":3160,"events":44337,"er":0.9534,"dur":984.6},{"d":"20260808","au":1144,"nu":20,"sessions":2031,"eng":1946,"views":2391,"events":34241,"er":0.9581,"dur":1068.8},{"d":"20260809","au":1082,"nu":14,"sessions":1981,"eng":1889,"views":2273,"events":34078,"er":0.9536,"dur":1224.8},{"d":"20260810","au":1049,"nu":19,"sessions":1782,"eng":1688,"views":2133,"events":28242,"er":0.9473,"dur":1139.2},{"d":"20260811","au":1171,"nu":14,"sessions":1990,"eng":1889,"views":2481,"events":32369,"er":0.9492,"dur":1076.8},{"d":"20260812","au":1236,"nu":16,"sessions":2081,"eng":1986,"views":2669,"events":34567,"er":0.9543,"dur":849.1},{"d":"20260813","au":1210,"nu":23,"sessions":2007,"eng":1917,"views":2510,"events":33023,"er":0.9552,"dur":925.1},{"d":"20260814","au":1309,"nu":25,"sessions":2243,"eng":2142,"views":2753,"events":44579,"er":0.955,"dur":913.2},{"d":"20260815","au":1005,"nu":11,"sessions":1627,"eng":1546,"views":1937,"events":24779,"er":0.9502,"dur":869.5},{"d":"20260816","au":1046,"nu":14,"sessions":1725,"eng":1628,"views":2050,"events":26210,"er":0.9438,"dur":862.6},{"d":"20260817","au":1166,"nu":13,"sessions":1842,"eng":1746,"views":2228,"events":35000,"er":0.9479,"dur":823.2},{"d":"20260818","au":1233,"nu":15,"sessions":2010,"eng":1942,"views":2463,"events":52164,"er":0.9662,"dur":823.9},{"d":"20260819","au":1085,"nu":9,"sessions":1803,"eng":1699,"views":2089,"events":27786,"er":0.9423,"dur":820.6},{"d":"20260820","au":1231,"nu":16,"sessions":2106,"eng":2010,"views":2472,"events":32476,"er":0.9544,"dur":887.3},{"d":"20260821","au":1208,"nu":12,"sessions":2072,"eng":1945,"views":2578,"events":31780,"er":0.9387,"dur":940.5},{"d":"20260822","au":1052,"nu":11,"sessions":1709,"eng":1609,"views":1957,"events":24282,"er":0.9415,"dur":904.7},{"d":"20260823","au":958,"nu":12,"sessions":1527,"eng":1434,"views":1944,"events":23763,"er":0.9391,"dur":1017.8},{"d":"20260824","au":974,"nu":12,"sessions":1522,"eng":1435,"views":1933,"events":22965,"er":0.9428,"dur":807.1},{"d":"20260825","au":987,"nu":7,"sessions":1617,"eng":1521,"views":1864,"events":23905,"er":0.9406,"dur":801.2},{"d":"20260826","au":961,"nu":16,"sessions":1554,"eng":1483,"views":1859,"events":23650,"er":0.9543,"dur":763.5},{"d":"20260827","au":1142,"nu":16,"sessions":1963,"eng":1852,"views":2377,"events":30643,"er":0.9435,"dur":1000.4},{"d":"20260828","au":1110,"nu":12,"sessions":1918,"eng":1815,"views":2224,"events":29486,"er":0.9463,"dur":973.2},{"d":"20260829","au":976,"nu":13,"sessions":1588,"eng":1497,"views":2036,"events":23580,"er":0.9427,"dur":800.7},{"d":"20260830","au":1152,"nu":16,"sessions":1847,"eng":1767,"views":2245,"events":37439,"er":0.9567,"dur":719.5},{"d":"20260831","au":1192,"nu":11,"sessions":1957,"eng":1880,"views":2383,"events":40733,"er":0.9607,"dur":705.6},{"d":"20260901","au":1027,"nu":19,"sessions":1676,"eng":1588,"views":1957,"events":26321,"er":0.9475,"dur":892.8},{"d":"20260902","au":960,"nu":16,"sessions":1549,"eng":1475,"views":1799,"events":23983,"er":0.9522,"dur":734.6},{"d":"20260903","au":1126,"nu":18,"sessions":1958,"eng":1849,"views":2235,"events":29715,"er":0.9443,"dur":759.7},{"d":"20260904","au":1107,"nu":7,"sessions":1913,"eng":1807,"views":2471,"events":30082,"er":0.9446,"dur":906.6},{"d":"20260905","au":1024,"nu":18,"sessions":1671,"eng":1582,"views":2057,"events":32387,"er":0.9467,"dur":691.6},{"d":"20260906","au":979,"nu":9,"sessions":1561,"eng":1482,"views":1921,"events":23340,"er":0.9494,"dur":813.5},{"d":"20260907","au":1008,"nu":14,"sessions":1595,"eng":1490,"views":1861,"events":23452,"er":0.9342,"dur":739.1},{"d":"20260908","au":1072,"nu":14,"sessions":1762,"eng":1656,"views":2112,"events":26218,"er":0.9398,"dur":842.1},{"d":"20260909","au":999,"nu":9,"sessions":1699,"eng":1587,"views":2223,"events":25771,"er":0.9341,"dur":787.0},{"d":"20260910","au":1229,"nu":13,"sessions":2086,"eng":1980,"views":2402,"events":32091,"er":0.9492,"dur":840.8},{"d":"20260911","au":1165,"nu":18,"sessions":2018,"eng":1921,"views":2464,"events":32228,"er":0.9519,"dur":894.2},{"d":"20260912","au":962,"nu":15,"sessions":1565,"eng":1481,"views":1799,"events":23731,"er":0.9463,"dur":721.3},{"d":"20260913","au":1077,"nu":10,"sessions":1742,"eng":1657,"views":2076,"events":34165,"er":0.9512,"dur":699.4},{"d":"20260914","au":1023,"nu":12,"sessions":1683,"eng":1610,"views":2125,"events":26336,"er":0.9566,"dur":744.4},{"d":"20260915","au":1088,"nu":18,"sessions":1764,"eng":1683,"views":2301,"events":27030,"er":0.9541,"dur":842.2},{"d":"20260916","au":1107,"nu":21,"sessions":1786,"eng":1705,"views":2009,"events":35678,"er":0.9546,"dur":722.8},{"d":"20260917","au":1258,"nu":11,"sessions":2173,"eng":2083,"views":2477,"events":33583,"er":0.9586,"dur":811.7},{"d":"20260918","au":1256,"nu":25,"sessions":2098,"eng":2011,"views":2448,"events":41069,"er":0.9585,"dur":861.4},{"d":"20260919","au":1010,"nu":16,"sessions":1602,"eng":1529,"views":1866,"events":24614,"er":0.9544,"dur":725.7},{"d":"20260920","au":1003,"nu":8,"sessions":1626,"eng":1539,"views":1836,"events":28114,"er":0.9465,"dur":728.4},{"d":"20260921","au":1026,"nu":8,"sessions":1701,"eng":1622,"views":1880,"events":27947,"er":0.9536,"dur":761.5},{"d":"20260922","au":1077,"nu":17,"sessions":1774,"eng":1676,"views":2231,"events":26400,"er":0.9448,"dur":737.6},{"d":"20260923","au":1034,"nu":11,"sessions":1712,"eng":1638,"views":2093,"events":25083,"er":0.9568,"dur":756.9},{"d":"20260924","au":1262,"nu":16,"sessions":2169,"eng":2066,"views":2556,"events":40857,"er":0.9525,"dur":871.8},{"d":"20260925","au":1278,"nu":20,"sessions":2146,"eng":2050,"views":2548,"events":41848,"er":0.9553,"dur":794.8},{"d":"20260926","au":1025,"nu":11,"sessions":1681,"eng":1596,"views":2040,"events":25081,"er":0.9494,"dur":807.4},{"d":"20260927","au":1076,"nu":12,"sessions":1786,"eng":1674,"views":2183,"events":33829,"er":0.9373,"dur":704.0},{"d":"20260928","au":1014,"nu":13,"sessions":1701,"eng":1622,"views":1962,"events":25013,"er":0.9536,"dur":750.8},{"d":"20260929","au":1084,"nu":14,"sessions":1768,"eng":1698,"views":2043,"events":27086,"er":0.9604,"dur":761.8},{"d":"20260930","au":1042,"nu":11,"sessions":1749,"eng":1668,"views":2044,"events":26492,"er":0.9537,"dur":750.6},{"d":"20261001","au":1289,"nu":24,"sessions":2187,"eng":2092,"views":2627,"events":43025,"er":0.9566,"dur":851.1},{"d":"20261002","au":1188,"nu":13,"sessions":2042,"eng":1928,"views":2424,"events":32095,"er":0.9442,"dur":789.8},{"d":"20261003","au":960,"nu":13,"sessions":1599,"eng":1507,"views":1831,"events":23160,"er":0.9425,"dur":734.5},{"d":"20261004","au":999,"nu":15,"sessions":1622,"eng":1536,"views":1946,"events":24384,"er":0.947,"dur":740.5},{"d":"20261005","au":1005,"nu":14,"sessions":1627,"eng":1539,"views":2073,"events":25363,"er":0.9459,"dur":896.4},{"d":"20261006","au":1073,"nu":23,"sessions":1771,"eng":1689,"views":2102,"events":27658,"er":0.9537,"dur":770.9},{"d":"20261007","au":1078,"nu":32,"sessions":1743,"eng":1662,"views":2108,"events":26525,"er":0.9535,"dur":748.1},{"d":"20261008","au":1287,"nu":20,"sessions":2213,"eng":2098,"views":2702,"events":42927,"er":0.948,"dur":848.7},{"d":"20261009","au":1211,"nu":12,"sessions":2039,"eng":1956,"views":2411,"events":32179,"er":0.9593,"dur":853.9},{"d":"20261010","au":1017,"nu":12,"sessions":1644,"eng":1569,"views":1903,"events":24524,"er":0.9544,"dur":725.1},{"d":"20261011","au":957,"nu":15,"sessions":1597,"eng":1512,"views":1840,"events":24007,"er":0.9468,"dur":736.6},{"d":"20261012","au":1019,"nu":13,"sessions":1714,"eng":1613,"views":2059,"events":26411,"er":0.9411,"dur":816.1},{"d":"20261013","au":1040,"nu":15,"sessions":1822,"eng":1735,"views":2113,"events":27412,"er":0.9523,"dur":769.8},{"d":"20261014","au":1040,"nu":17,"sessions":1707,"eng":1629,"views":1996,"events":26479,"er":0.9543,"dur":790.8},{"d":"20261015","au":1355,"nu":71,"sessions":2385,"eng":2262,"views":3034,"events":36940,"er":0.9484,"dur":1069.8},{"d":"20261016","au":1223,"nu":22,"sessions":2115,"eng":2006,"views":2725,"events":32836,"er":0.9485,"dur":1002.8},{"d":"20261017","au":1022,"nu":15,"sessions":1739,"eng":1656,"views":2036,"events":24805,"er":0.9523,"dur":839.5},{"d":"20261018","au":967,"nu":11,"sessions":1651,"eng":1546,"views":1996,"events":24418,"er":0.9364,"dur":792.1},{"d":"20261019","au":1010,"nu":20,"sessions":1645,"eng":1552,"views":1919,"events":24791,"er":0.9435,"dur":950.0},{"d":"20261020","au":1057,"nu":11,"sessions":1769,"eng":1684,"views":1981,"events":26630,"er":0.952,"dur":769.3},{"d":"20261021","au":1078,"nu":21,"sessions":1785,"eng":1692,"views":2142,"events":26345,"er":0.9479,"dur":957.0},{"d":"20261022","au":1234,"nu":7,"sessions":2133,"eng":2007,"views":2523,"events":33197,"er":0.9409,"dur":1068.3},{"d":"20261023","au":1191,"nu":10,"sessions":2033,"eng":1922,"views":2426,"events":31246,"er":0.9454,"dur":794.2},{"d":"20261024","au":1033,"nu":12,"sessions":1691,"eng":1620,"views":2018,"events":24713,"er":0.958,"dur":857.1},{"d":"20261025","au":1202,"nu":11,"sessions":1981,"eng":1894,"views":2408,"events":29306,"er":0.9561,"dur":854.6},{"d":"20261026","au":1172,"nu":14,"sessions":2063,"eng":1942,"views":2423,"events":32222,"er":0.9413,"dur":863.2},{"d":"20261027","au":1167,"nu":11,"sessions":1971,"eng":1870,"views":2222,"events":29290,"er":0.9488,"dur":777.6},{"d":"20261028","au":1049,"nu":16,"sessions":1739,"eng":1644,"views":1945,"events":25591,"er":0.9454,"dur":766.1},{"d":"20261029","au":1287,"nu":12,"sessions":2210,"eng":2096,"views":2474,"events":33208,"er":0.9484,"dur":904.0},{"d":"20261030","au":1259,"nu":13,"sessions":2083,"eng":1969,"views":2286,"events":31827,"er":0.9453,"dur":816.0},{"d":"20261031","au":1117,"nu":22,"sessions":1873,"eng":1768,"views":2157,"events":27637,"er":0.9439,"dur":777.9},{"d":"20261101","au":1061,"nu":9,"sessions":1778,"eng":1682,"views":2006,"events":25800,"er":0.946,"dur":805.2},{"d":"20261102","au":1218,"nu":22,"sessions":1971,"eng":1868,"views":2136,"events":36935,"er":0.9477,"dur":800.6},{"d":"20261103","au":1146,"nu":9,"sessions":1930,"eng":1821,"views":2324,"events":28591,"er":0.9435,"dur":808.7},{"d":"20261104","au":1186,"nu":15,"sessions":1927,"eng":1835,"views":2188,"events":35223,"er":0.9523,"dur":910.5},{"d":"20261105","au":1252,"nu":14,"sessions":2122,"eng":2004,"views":2419,"events":31140,"er":0.9444,"dur":868.7},{"d":"20261106","au":1222,"nu":23,"sessions":2079,"eng":1976,"views":2430,"events":32301,"er":0.9505,"dur":889.9},{"d":"20261107","au":1086,"nu":16,"sessions":1798,"eng":1706,"views":2102,"events":26136,"er":0.9488,"dur":745.1},{"d":"20261108","au":1144,"nu":16,"sessions":1862,"eng":1764,"views":2231,"events":36022,"er":0.9474,"dur":757.7},{"d":"20261109","au":1100,"nu":20,"sessions":1845,"eng":1754,"views":2040,"events":27473,"er":0.9507,"dur":838.3},{"d":"20261110","au":1122,"nu":16,"sessions":1907,"eng":1798,"views":2149,"events":28517,"er":0.9428,"dur":966.8},{"d":"20261111","au":1125,"nu":16,"sessions":1849,"eng":1761,"views":2106,"events":37211,"er":0.9524,"dur":842.4},{"d":"20261112","au":1296,"nu":14,"sessions":2278,"eng":2159,"views":2734,"events":34006,"er":0.9478,"dur":821.9},{"d":"20261113","au":1418,"nu":11,"sessions":2441,"eng":2313,"views":2939,"events":43620,"er":0.9476,"dur":765.4},{"d":"20261114","au":1106,"nu":21,"sessions":1857,"eng":1752,"views":2130,"events":28315,"er":0.9435,"dur":770.2},{"d":"20261115","au":997,"nu":17,"sessions":1635,"eng":1515,"views":1921,"events":24613,"er":0.9266,"dur":899.7},{"d":"20261116","au":987,"nu":3,"sessions":1605,"eng":1520,"views":2189,"events":25839,"er":0.947,"dur":759.5},{"d":"20261117","au":1210,"nu":12,"sessions":1946,"eng":1859,"views":2311,"events":43261,"er":0.9553,"dur":805.6},{"d":"20261118","au":1124,"nu":19,"sessions":1807,"eng":1723,"views":2139,"events":34648,"er":0.9535,"dur":749.6},{"d":"20261119","au":1218,"nu":17,"sessions":2054,"eng":1937,"views":2546,"events":39574,"er":0.943,"dur":830.4},{"d":"20261120","au":1113,"nu":16,"sessions":1867,"eng":1759,"views":2156,"events":29488,"er":0.9422,"dur":857.9},{"d":"20261121","au":960,"nu":11,"sessions":1548,"eng":1457,"views":1835,"events":22341,"er":0.9412,"dur":850.3},{"d":"20261122","au":958,"nu":6,"sessions":1538,"eng":1452,"views":1795,"events":22156,"er":0.9441,"dur":769.4},{"d":"20261123","au":1054,"nu":12,"sessions":1722,"eng":1639,"views":1983,"events":34326,"er":0.9518,"dur":799.1},{"d":"20261124","au":1123,"nu":15,"sessions":1818,"eng":1729,"views":2062,"events":27263,"er":0.951,"dur":770.3},{"d":"20261125","au":1019,"nu":17,"sessions":1661,"eng":1573,"views":1923,"events":24533,"er":0.947,"dur":777.8},{"d":"20261126","au":1209,"nu":14,"sessions":2009,"eng":1916,"views":2226,"events":30839,"er":0.9537,"dur":990.2},{"d":"20261127","au":1188,"nu":13,"sessions":1978,"eng":1893,"views":2149,"events":38867,"er":0.957,"dur":926.2},{"d":"20261128","au":1033,"nu":17,"sessions":1666,"eng":1577,"views":1933,"events":24032,"er":0.9466,"dur":821.9},{"d":"20261129","au":994,"nu":29,"sessions":1582,"eng":1478,"views":1874,"events":23113,"er":0.9343,"dur":763.0},{"d":"20261130","au":1044,"nu":9,"sessions":1723,"eng":1626,"views":1968,"events":25244,"er":0.9437,"dur":750.1},{"d":"20261201","au":1150,"nu":15,"sessions":1935,"eng":1820,"views":2455,"events":28464,"er":0.9406,"dur":787.7},{"d":"20261202","au":1024,"nu":12,"sessions":1649,"eng":1558,"views":1971,"events":24512,"er":0.9448,"dur":800.2},{"d":"20261203","au":1219,"nu":12,"sessions":2055,"eng":1931,"views":2424,"events":30504,"er":0.9397,"dur":801.4},{"d":"20261204","au":1143,"nu":7,"sessions":1881,"eng":1787,"views":2172,"events":28358,"er":0.95,"dur":825.7},{"d":"20261205","au":988,"nu":19,"sessions":1555,"eng":1469,"views":1809,"events":22404,"er":0.9447,"dur":884.2},{"d":"20261206","au":939,"nu":11,"sessions":1552,"eng":1457,"views":1644,"events":22489,"er":0.9388,"dur":857.2},{"d":"20261207","au":1000,"nu":10,"sessions":1607,"eng":1528,"views":1950,"events":24159,"er":0.9508,"dur":735.0},{"d":"20261208","au":1033,"nu":11,"sessions":1695,"eng":1608,"views":1870,"events":25200,"er":0.9487,"dur":715.2},{"d":"20261209","au":1140,"nu":19,"sessions":1855,"eng":1775,"views":2184,"events":37471,"er":0.9569,"dur":768.0},{"d":"20261210","au":1472,"nu":26,"sessions":2684,"eng":2579,"views":3719,"events":53787,"er":0.9609,"dur":864.2},{"d":"20261211","au":1438,"nu":24,"sessions":2609,"eng":2485,"views":3480,"events":52970,"er":0.9525,"dur":867.0},{"d":"20261212","au":1208,"nu":20,"sessions":2012,"eng":1919,"views":2333,"events":42970,"er":0.9538,"dur":742.1},{"d":"20261213","au":1054,"nu":18,"sessions":1781,"eng":1682,"views":2140,"events":30433,"er":0.9444,"dur":942.8},{"d":"20261214","au":1055,"nu":11,"sessions":1773,"eng":1668,"views":2090,"events":28303,"er":0.9408,"dur":703.3},{"d":"20261215","au":1059,"nu":16,"sessions":1761,"eng":1676,"views":2113,"events":28530,"er":0.9517,"dur":827.1},{"d":"20261216","au":1124,"nu":20,"sessions":1831,"eng":1752,"views":2209,"events":30804,"er":0.9569,"dur":877.5},{"d":"20261217","au":1253,"nu":12,"sessions":2204,"eng":2088,"views":2591,"events":35623,"er":0.9474,"dur":804.7},{"d":"20261218","au":1178,"nu":18,"sessions":2073,"eng":1952,"views":2648,"events":34550,"er":0.9416,"dur":790.2},{"d":"20261219","au":1026,"nu":20,"sessions":1743,"eng":1624,"views":1890,"events":27952,"er":0.9317,"dur":705.7},{"d":"20261220","au":1034,"nu":24,"sessions":1728,"eng":1623,"views":1933,"events":26858,"er":0.9392,"dur":787.0},{"d":"20261221","au":1083,"nu":11,"sessions":1817,"eng":1712,"views":2182,"events":36700,"er":0.9422,"dur":754.7},{"d":"20261222","au":1336,"nu":19,"sessions":2213,"eng":2101,"views":2545,"events":62247,"er":0.9494,"dur":772.5},{"d":"20261223","au":1246,"nu":12,"sessions":2200,"eng":2075,"views":2466,"events":37616,"er":0.9432,"dur":792.5},{"d":"20261224","au":1329,"nu":12,"sessions":2393,"eng":2273,"views":2761,"events":40688,"er":0.9499,"dur":855.8},{"d":"20261225","au":1488,"nu":28,"sessions":2910,"eng":2734,"views":3678,"events":53290,"er":0.9395,"dur":1270.5},{"d":"20261226","au":1099,"nu":14,"sessions":1762,"eng":1651,"views":2150,"events":35817,"er":0.937,"dur":705.3},{"d":"20261227","au":1078,"nu":10,"sessions":1683,"eng":1571,"views":2022,"events":34990,"er":0.9335,"dur":844.7},{"d":"20261228","au":1005,"nu":14,"sessions":1604,"eng":1499,"views":1880,"events":24832,"er":0.9345,"dur":720.0},{"d":"20261229","au":1007,"nu":12,"sessions":1648,"eng":1543,"views":1850,"events":25678,"er":0.9363,"dur":729.1},{"d":"20261230","au":1006,"nu":17,"sessions":1754,"eng":1643,"views":1976,"events":25752,"er":0.9367,"dur":740.4},{"d":"20261231","au":768,"nu":9,"sessions":1110,"eng":1044,"views":1143,"events":25238,"er":0.9405,"dur":1103.5}],"retentionCurve":[{"day":0,"users":1026,"pct":100.0},{"day":1,"users":345,"pct":33.6},{"day":2,"users":247,"pct":24.1},{"day":3,"users":212,"pct":20.7},{"day":4,"users":206,"pct":20.1},{"day":5,"users":196,"pct":19.1},{"day":6,"users":182,"pct":17.7},{"day":7,"users":192,"pct":18.7},{"day":8,"users":200,"pct":19.5},{"day":9,"users":174,"pct":17.0},{"day":10,"users":174,"pct":17.0},{"day":11,"users":167,"pct":16.3},{"day":12,"users":165,"pct":16.1},{"day":13,"users":152,"pct":14.8},{"day":14,"users":165,"pct":16.1},{"day":15,"users":145,"pct":14.1},{"day":16,"users":157,"pct":15.3},{"day":17,"users":133,"pct":13.0},{"day":18,"users":155,"pct":15.1},{"day":19,"users":151,"pct":14.7},{"day":20,"users":142,"pct":13.8},{"day":21,"users":152,"pct":14.8},{"day":22,"users":129,"pct":12.6},{"day":23,"users":141,"pct":13.7},{"day":24,"users":148,"pct":14.4},{"day":25,"users":129,"pct":12.6},{"day":26,"users":143,"pct":13.9},{"day":27,"users":150,"pct":14.6}],"channels":[{"name":"Direct","sessions":534937,"users":10973,"newUsers":1815,"engSessions":510368,"er":0.9541,"avgDur":1038.0},{"name":"Organic Search","sessions":152070,"users":7527,"newUsers":6503,"engSessions":144109,"er":0.9476,"avgDur":1124.8},{"name":"Mobile Push Notifications","sessions":19933,"users":734,"newUsers":0,"engSessions":19245,"er":0.9655,"avgDur":891.3},{"name":"Unassigned","sessions":782,"users":10146,"newUsers":109,"engSessions":2,"er":0.0026,"avgDur":51730.1}],"sources":[{"name":"(direct) / (none)","sessions":534937,"users":10973,"newUsers":1815,"er":0.9541},{"name":"google-play / organic","sessions":150225,"users":7396,"newUsers":6387,"er":0.9476},{"name":"Firebase / notification","sessions":19933,"users":734,"newUsers":0,"er":0.9655},{"name":"google / organic","sessions":2384,"users":128,"newUsers":116,"er":0.9618},{"name":"(not set)","sessions":782,"users":10146,"newUsers":109,"er":0.0026}],"campaigns":[{"name":"(direct)","sessions":541983,"newUsers":1815},{"name":"(not set)","sessions":152540,"newUsers":6607},{"name":"8418648701449792005","sessions":11823,"newUsers":0},{"name":"2554417598782768806","sessions":3835,"newUsers":0},{"name":"1134674345783694828","sessions":2603,"newUsers":0},{"name":"6220287395369838683","sessions":660,"newUsers":0},{"name":"3747722363533705105","sessions":620,"newUsers":0},{"name":"8420188946914418720","sessions":551,"newUsers":0},{"name":"","sessions":148,"newUsers":5}],"countries":[{"name":"India","sessions":619470,"users":13788,"er":0.949},{"name":"Iraq","sessions":13960,"users":937,"er":0.9566},{"name":"United Arab Emirates","sessions":9075,"users":411,"er":0.936},{"name":"Australia","sessions":8326,"users":173,"er":0.9473},{"name":"United States","sessions":6430,"users":317,"er":0.9605},{"name":"Saudi Arabia","sessions":5837,"users":292,"er":0.9592},{"name":"United Kingdom","sessions":5710,"users":135,"er":0.9187},{"name":"Congo - Kinshasa","sessions":5556,"users":200,"er":0.9651},{"name":"Iran","sessions":4809,"users":218,"er":0.9468},{"name":"Oman","sessions":4797,"users":84,"er":0.9479},{"name":"Tanzania","sessions":4313,"users":117,"er":0.9597},{"name":"Pakistan","sessions":3853,"users":103,"er":0.9011},{"name":"Madagascar","sessions":3389,"users":89,"er":0.9667},{"name":"Angola","sessions":2539,"users":83,"er":0.9319},{"name":"Réunion","sessions":2294,"users":61,"er":0.925}],"cities":[{"name":"Ahmedabad","sessions":283094,"users":9450},{"name":"Rajkot","sessions":74276,"users":4029},{"name":"Mumbai","sessions":47092,"users":1285},{"name":"Vadodara","sessions":42857,"users":3085},{"name":"Surat","sessions":41753,"users":4419},{"name":"(not set)","sessions":32853,"users":3840},{"name":"Bhavnagar","sessions":28733,"users":1496},{"name":"Jamnagar","sessions":15107,"users":1759},{"name":"Pune","sessions":10180,"users":489},{"name":"Talaja","sessions":6885,"users":241},{"name":"Dubai","sessions":6340,"users":304},{"name":"Bengaluru","sessions":5435,"users":220}],"platforms":[{"name":"Android","sessions":699864,"users":15341,"newUsers":8407,"er":0.9497},{"name":"iOS","sessions":3393,"users":94,"newUsers":16,"er":0.9505},{"name":"web","sessions":8,"users":4,"newUsers":4,"er":0.75}],"devices":[{"name":"mobile","sessions":700611,"users":15315,"er":0.9499,"avgDur":1113.9},{"name":"tablet","sessions":3243,"users":128,"er":0.9285,"avgDur":1274.0},{"name":"desktop","sessions":8,"users":4,"er":0.75,"avgDur":295.5}],"osVersions":[{"name":"Android 15","sessions":184056,"users":4487},{"name":"Android 16","sessions":179300,"users":4604},{"name":"Android 13","sessions":97849,"users":1822},{"name":"Android 14","sessions":92959,"users":2065},{"name":"Android 12","sessions":53764,"users":1217},{"name":"Android 11","sessions":45359,"users":1139},{"name":"Android 10","sessions":30205,"users":588},{"name":"Android 17","sessions":10179,"users":790},{"name":"Android 9","sessions":7852,"users":234},{"name":"Android 8.1.0","sessions":5040,"users":157}],"appVersions":[{"name":"2.0.16","sessions":522500,"users":11856,"events":8810113},{"name":"2.0.11","sessions":58716,"users":4063,"events":14812661},{"name":"2.0.13","sessions":30066,"users":3701,"events":9711793},{"name":"2.0.14","sessions":27887,"users":2487,"events":405348},{"name":"2.0.8","sessions":21603,"users":1106,"events":620040},{"name":"2.0.15","sessions":19652,"users":2472,"events":313340},{"name":"2.0.10","sessions":17734,"users":1192,"events":350151},{"name":"2.0.9","sessions":1575,"users":41,"events":19548},{"name":"2.0.5","sessions":1439,"users":54,"events":53569},{"name":"2.0.7","sessions":972,"users":24,"events":35769},{"name":"2.0.6","sessions":841,"users":71,"events":32064},{"name":"2.0.4","sessions":703,"users":24,"events":25743},{"name":"1.0.0","sessions":486,"users":74,"events":17250},{"name":"2.0.3","sessions":46,"users":1,"events":1165},{"name":"2.0.12","sessions":41,"users":18,"events":2580},{"name":"2.2.1","sessions":32,"users":5,"events":264},{"name":"2.0.2","sessions":15,"users":6,"events":608},{"name":"2.3.0","sessions":15,"users":5,"events":266},{"name":"2.1.2","sessions":13,"users":3,"events":162},{"name":"2.2.0","sessions":10,"users":4,"events":139},{"name":"(not set)","sessions":8,"users":4,"events":33},{"name":"2.1.1","sessions":8,"users":3,"events":125},{"name":"1.2.0","sessions":1,"users":1,"events":7}],"screens":[{"name":"(not set)","views":799884,"users":15469},{"name":"/page","views":634323,"users":3623},{"name":"subCategories","views":568194,"users":4052},{"name":"unknown","views":202882,"users":3226},{"name":"/home","views":157374,"users":3530},{"name":"verses","views":143015,"users":1915},{"name":"/quran","views":87293,"users":2377},{"name":"/","views":82067,"users":2908},{"name":"/favourites","views":25090,"users":720},{"name":"/settings","views":24736,"users":992},{"name":"watchTv","views":15148,"users":374},{"name":"/tasbeeh","views":12936,"users":811},{"name":"/calender","views":12281,"users":943},{"name":"/fateha","views":10623,"users":932},{"name":"/tv","views":7413,"users":560},{"name":"/qiblah","views":6428,"users":661},{"name":"/aboutUs","views":4042,"users":498},{"name":"form","views":1550,"users":165},{"name":"","views":1115,"users":802},{"name":"tvMode","views":212,"users":19},{"name":"/notifications","views":192,"users":22},{"name":"Month","views":185,"users":19},{"name":"Splash","views":174,"users":20},{"name":"DuaDetailed","views":160,"users":12},{"name":"Homepage","views":152,"users":13},{"name":"listTv","views":50,"users":8},{"name":"SelectDua","views":33,"users":7},{"name":"Tasbeeh","views":8,"users":4},{"name":"દુઆ અને આમાલ","views":7,"users":3},{"name":"duas_and_aamal","views":4,"users":3},{"name":"Duas & Aamal — Shia Companion","views":3,"users":1},{"name":"Settings","views":3,"users":1},{"name":"Qiblah","views":2,"users":2},{"name":"AboutUs","views":1,"users":1}],"events":[{"name":"app_lifecycle","count":7363722,"users":5041},{"name":"user_engagement","count":5170885,"users":15193},{"name":"level_navigation","count":4219321,"users":13042},{"name":"background_availability_check","count":3066957,"users":4614},{"name":"screen_view","count":2797564,"users":15354},{"name":"app_session_end","count":2197632,"users":4324},{"name":"select_content","count":1474428,"users":11932},{"name":"user_session_start","count":1327024,"users":3558},{"name":"session_end","count":1256197,"users":2176},{"name":"title_consumed","count":1067493,"users":11724},{"name":"app_exception","count":908848,"users":3529},{"name":"app_session_start","count":876767,"users":2526},{"name":"performance_metric","count":804421,"users":3740},{"name":"session_start","count":719610,"users":15403},{"name":"notification_receive","count":524554,"users":9382},{"name":"navigation","count":417032,"users":4518},{"name":"notification_dismiss","count":311605,"users":6730},{"name":"fiam_impression","count":277021,"users":13912},{"name":"fiam_dismiss","count":256585,"users":13463},{"name":"service_initialization","count":81215,"users":4290},{"name":"V2_content_consumption","count":37265,"users":738},{"name":"tab_navigation","count":17651,"users":1568},{"name":"share_button_clicked","count":8717,"users":3263},{"name":"first_open","count":8423,"users":8492},{"name":"notification_open","count":6604,"users":3000},{"name":"app_remove","count":5088,"users":2801},{"name":"os_update","count":3134,"users":987},{"name":"app_open","count":3064,"users":184},{"name":"notification_foreground","count":1803,"users":737},{"name":"content_consumption","count":623,"users":66},{"name":"whatsapp_channel_button_clicked","count":337,"users":232},{"name":"tv_screen_clicked","count":292,"users":122},{"name":"app_update","count":283,"users":89},{"name":"app_clear_data","count":214,"users":117},{"name":"push_notification","count":179,"users":19},{"name":"gujarati_font","count":48,"users":1},{"name":"arabic_font","count":34,"users":1},{"name":"firebase_in_app_message_impression","count":30,"users":24},{"name":"check_last_update","count":19,"users":7},{"name":"firebase_in_app_message_dismiss","count":19,"users":19},{"name":"page_view","count":14,"users":4},{"name":"API","count":8,"users":2},{"name":"first_visit","count":4,"users":4},{"name":"added_favourites","count":2,"users":2},{"name":"removed_favourites","count":2,"users":2},{"name":"","count":0,"users":6},{"name":"(not set)","count":0,"users":8504}],"exceptions":{"monthly":[{"ym":"202407","label":"Jul 24","count":10630},{"ym":"202408","label":"Aug 24","count":1213},{"ym":"202409","label":"Sep 24","count":297},{"ym":"202410","label":"Oct 24","count":298},{"ym":"202411","label":"Nov 24","count":235},{"ym":"202412","label":"Dec 24","count":153},{"ym":"202501","label":"Jan 25","count":122},{"ym":"202502","label":"Feb 25","count":116},{"ym":"202503","label":"Mar 25","count":306},{"ym":"202504","label":"Apr 25","count":112},{"ym":"202505","label":"May 25","count":99},{"ym":"202506","label":"Jun 25","count":116},{"ym":"202507","label":"Jul 25","count":123},{"ym":"202508","label":"Aug 25","count":85},{"ym":"202509","label":"Sep 25","count":82},{"ym":"202510","label":"Oct 25","count":113},{"ym":"202511","label":"Nov 25","count":1210},{"ym":"202512","label":"Dec 25","count":1682},{"ym":"202601","label":"Jan 26","count":850875},{"ym":"202602","label":"Feb 26","count":46352},{"ym":"202603","label":"Mar 26","count":7191},{"ym":"202604","label":"Apr 26","count":1770},{"ym":"202605","label":"May 26","count":988},{"ym":"202606","label":"Jun 26","count":465},{"ym":"202607","label":"Jul 26","count":374},{"ym":"202608","label":"Aug 26","count":138},{"ym":"202609","label":"Sep 26","count":581},{"ym":"202610","label":"Oct 26","count":22},{"ym":"202611","label":"Nov 26","count":37},{"ym":"202612","label":"Dec 26","count":55}],"byVersion":[{"name":"2.0.11","count":898685,"users":2736},{"name":"2.0.13","count":8961,"users":1214},{"name":"2.0.10","count":557,"users":149},{"name":"2.0.16","count":304,"users":142},{"name":"2.0.14","count":138,"users":26},{"name":"1.0.0","count":78,"users":16},{"name":"2.0.15","count":33,"users":12},{"name":"2.0.9","count":30,"users":8}],"byOs":[{"name":"Android 15","count":303959},{"name":"Android 14","count":241081},{"name":"Android 13","count":206205},{"name":"Android 16","count":125409},{"name":"Android 12","count":10555},{"name":"Android 11","count":10549}]},"eventTrends":{"first_open":[{"ym":"202407","label":"Jul 24","count":531},{"ym":"202408","label":"Aug 24","count":1254},{"ym":"202409","label":"Sep 24","count":624},{"ym":"202410","label":"Oct 24","count":489},{"ym":"202411","label":"Nov 24","count":572},{"ym":"202412","label":"Dec 24","count":636},{"ym":"202501","label":"Jan 25","count":914},{"ym":"202502","label":"Feb 25","count":911},{"ym":"202503","label":"Mar 25","count":2372},{"ym":"202504","label":"Apr 25","count":544},{"ym":"202505","label":"May 25","count":745},{"ym":"202506","label":"Jun 25","count":767},{"ym":"202507","label":"Jul 25","count":766},{"ym":"202508","label":"Aug 25","count":741},{"ym":"202509","label":"Sep 25","count":619},{"ym":"202510","label":"Oct 25","count":727},{"ym":"202511","label":"Nov 25","count":1487},{"ym":"202512","label":"Dec 25","count":662},{"ym":"202601","label":"Jan 26","count":1362},{"ym":"202602","label":"Feb 26","count":1552},{"ym":"202603","label":"Mar 26","count":1038},{"ym":"202604","label":"Apr 26","count":407},{"ym":"202605","label":"May 26","count":599},{"ym":"202606","label":"Jun 26","count":515},{"ym":"202607","label":"Jul 26","count":546},{"ym":"202608","label":"Aug 26","count":512},{"ym":"202609","label":"Sep 26","count":424},{"ym":"202610","label":"Oct 26","count":537},{"ym":"202611","label":"Nov 26","count":448},{"ym":"202612","label":"Dec 26","count":483}],"app_remove":[{"ym":"202407","label":"Jul 24","count":247},{"ym":"202408","label":"Aug 24","count":410},{"ym":"202409","label":"Sep 24","count":323},{"ym":"202410","label":"Oct 24","count":304},{"ym":"202411","label":"Nov 24","count":218},{"ym":"202412","label":"Dec 24","count":274},{"ym":"202501","label":"Jan 25","count":372},{"ym":"202502","label":"Feb 25","count":361},{"ym":"202503","label":"Mar 25","count":849},{"ym":"202504","label":"Apr 25","count":437},{"ym":"202505","label":"May 25","count":343},{"ym":"202506","label":"Jun 25","count":308},{"ym":"202507","label":"Jul 25","count":348},{"ym":"202508","label":"Aug 25","count":275},{"ym":"202509","label":"Sep 25","count":420},{"ym":"202510","label":"Oct 25","count":409},{"ym":"202511","label":"Nov 25","count":426},{"ym":"202512","label":"Dec 25","count":349},{"ym":"202601","label":"Jan 26","count":1167},{"ym":"202602","label":"Feb 26","count":919},{"ym":"202603","label":"Mar 26","count":498},{"ym":"202604","label":"Apr 26","count":299},{"ym":"202605","label":"May 26","count":356},{"ym":"202606","label":"Jun 26","count":321},{"ym":"202607","label":"Jul 26","count":311},{"ym":"202608","label":"Aug 26","count":230},{"ym":"202609","label":"Sep 26","count":237},{"ym":"202610","label":"Oct 26","count":260},{"ym":"202611","label":"Nov 26","count":239},{"ym":"202612","label":"Dec 26","count":251}],"notification_open":[{"ym":"202407","label":"Jul 24","count":303},{"ym":"202408","label":"Aug 24","count":560},{"ym":"202409","label":"Sep 24","count":404},{"ym":"202410","label":"Oct 24","count":157},{"ym":"202411","label":"Nov 24","count":1},{"ym":"202501","label":"Jan 25","count":444},{"ym":"202502","label":"Feb 25","count":1},{"ym":"202503","label":"Mar 25","count":446},{"ym":"202504","label":"Apr 25","count":493},{"ym":"202505","label":"May 25","count":144},{"ym":"202506","label":"Jun 25","count":146},{"ym":"202507","label":"Jul 25","count":211},{"ym":"202508","label":"Aug 25","count":195},{"ym":"202509","label":"Sep 25","count":173},{"ym":"202510","label":"Oct 25","count":75},{"ym":"202511","label":"Nov 25","count":447},{"ym":"202512","label":"Dec 25","count":318},{"ym":"202601","label":"Jan 26","count":789},{"ym":"202602","label":"Feb 26","count":1009},{"ym":"202603","label":"Mar 26","count":165},{"ym":"202604","label":"Apr 26","count":278},{"ym":"202605","label":"May 26","count":241},{"ym":"202606","label":"Jun 26","count":642},{"ym":"202607","label":"Jul 26","count":597},{"ym":"202608","label":"Aug 26","count":668},{"ym":"202609","label":"Sep 26","count":549},{"ym":"202610","label":"Oct 26","count":181},{"ym":"202611","label":"Nov 26","count":963},{"ym":"202612","label":"Dec 26","count":522}],"share":[{"ym":"202408","label":"Aug 24","count":439},{"ym":"202409","label":"Sep 24","count":371},{"ym":"202410","label":"Oct 24","count":246},{"ym":"202411","label":"Nov 24","count":245},{"ym":"202412","label":"Dec 24","count":310},{"ym":"202501","label":"Jan 25","count":464},{"ym":"202502","label":"Feb 25","count":525},{"ym":"202503","label":"Mar 25","count":1337},{"ym":"202504","label":"Apr 25","count":470},{"ym":"202505","label":"May 25","count":584},{"ym":"202506","label":"Jun 25","count":502},{"ym":"202507","label":"Jul 25","count":561},{"ym":"202508","label":"Aug 25","count":708},{"ym":"202509","label":"Sep 25","count":560},{"ym":"202510","label":"Oct 25","count":631},{"ym":"202511","label":"Nov 25","count":1076},{"ym":"202512","label":"Dec 25","count":712},{"ym":"202601","label":"Jan 26","count":1017},{"ym":"202602","label":"Feb 26","count":1217},{"ym":"202603","label":"Mar 26","count":1047},{"ym":"202604","label":"Apr 26","count":490},{"ym":"202605","label":"May 26","count":677},{"ym":"202606","label":"Jun 26","count":613},{"ym":"202607","label":"Jul 26","count":662},{"ym":"202608","label":"Aug 26","count":698},{"ym":"202609","label":"Sep 26","count":568},{"ym":"202610","label":"Oct 26","count":655},{"ym":"202611","label":"Nov 26","count":525},{"ym":"202612","label":"Dec 26","count":548}]},"notifications":{"received":524554,"opened":6604,"dismissed":311605,"fiam_impressions":277021,"fiam_dismissals":256585,"share_events":8717,"share_users":3263,"first_open":8423,"app_remove":5088,"openRate":0.0126,"fiamDismissRate":0.9262},"quality":{"totalScreenViews":2797580,"unattributedScreenViews":1003881,"unattributedShare":0.3588},"top_content":{"lists":{"ziyarat":[{"t":"ઝિયારતે આશુરા / અલકમા","en":"","v":162857,"u":5000},{"t":"ઝિયારતે વારેસા","en":"","v":100516,"u":4476},{"t":"ઝિયારતે અમીનુલ્લાહ (હ. અલી અ. સ.)","en":"","v":51525,"u":2744},{"t":"ઝિયારતે આલે યાસીન","en":"Ziyarat Aale Yasin","v":51254,"u":3243},{"t":"ઝિયારતે જ.ફાતેમા ઝહેરા (સ.અ.) (ઇતવાર)","en":"Ziyarat Fatima Zahra (Sunday)","v":17707,"u":1596},{"t":"ઝિયારતે ઇમામે ઝમાના (અ.ત.ફ.સ.)","en":"","v":16401,"u":1351},{"t":"ઝિયારતે ચહારદા માઅસુમીન (અ.સ.)","en":"Ziyarat of the Fourteen Masumeen (a.s.)","v":14086,"u":1408},{"t":"ઝિયારત વારેસા","en":"Ziarate Warisa","v":13935,"u":1153},{"t":"ઝિયારતે રસુલે ખુદા (સ.અ.) (શનીચર)","en":"Ziyarat Rasool-E-Khuda (Saturday)","v":12169,"u":1598},{"t":"ઝિયારતે ઇમામે ઝમાના (અ.ત.ફ.સ.) (ફજરની નમાજ પછી)","en":"Ziyarat Imam E Zamana (After Fajr)","v":10013,"u":679}],"duas":[{"t":"દુઆ એ અહદ","en":"Dua E Ahad","v":66381,"u":3175},{"t":"દુઆ એ તવસ્સુલ","en":"Dua E Tawassul","v":50328,"u":4204},{"t":"દુઆ એ સનમય કુરયશ","en":"Dua E Sanmay Kuraish","v":24714,"u":2269},{"t":"દુઆ એ કુમૈલ","en":"Dua E Kumail","v":23498,"u":3587},{"t":"દુઆ એ અલકમા","en":"Dua E Alqamah","v":16246,"u":1879},{"t":"દુઆ એ નુદબા","en":"Dua e Nudbah","v":15302,"u":2576},{"t":"દુઆ એ હુબ્બી","en":"Dua e Hubbi","v":15297,"u":1378},{"t":"દુઆ એ મુજીર","en":"Dua E Mujeer","v":14916,"u":2257},{"t":"દુઆ : હર મુશ્કિલાત વકત કી..","en":"Dua at Times of Difficulty","v":14782,"u":2201},{"t":"કબ્રસ્તાન ની દુઆઓ","en":"Cemetery Duas (Visiting the graves)","v":13553,"u":1671}],"namaz":[{"t":"નમાઝે શબ","en":"Namaz E Shab","v":53711,"u":3069},{"t":"નમાઝે ગોફયલા","en":"Namaz E Ghofayla","v":39461,"u":2612},{"t":"ફજરની નમાઝ પછી","en":"After Fajr Prayer","v":22099,"u":1457},{"t":"ઇશાની નમાઝ પછી","en":"After Isha Prayer","v":21082,"u":990},{"t":"મગરીબની નમાઝ પછી","en":"After Maghrib Prayer","v":20669,"u":1013},{"t":"ઝોહરની નમાઝ પછી","en":"After Zuhr Prayer","v":19865,"u":1249},{"t":"અસરની નમાઝ પછી","en":"After Asr Prayer","v":17432,"u":847},{"t":"નમાઝે હદીય એ વાલેદયન","en":"Namaz e Hadiya e Waledain (Parents)","v":15597,"u":1759},{"t":"નમાઝે જાઅફરે તૈયાર","en":"","v":6595,"u":1758},{"t":"નમાઝે જાઅફરે તૈયાર (અ. સ.)","en":"","v":5460,"u":1243}],"surahs":[{"t":"સૂરએ યાસીન","en":"","v":43066,"u":3399},{"t":"સૂરએ વાકેઆહ","en":"","v":26888,"u":2092},{"t":"સૂરએ મુલ્ક","en":"","v":15946,"u":1612},{"t":"સુરએ બકરહ","en":"","v":15070,"u":3176},{"t":"સૂરએ રહેમાન","en":"","v":13234,"u":1462},{"t":"આયએ મુલ્ક","en":"Ayat al Mulk","v":12627,"u":870},{"t":"આયએ શહાદત","en":"Ayat al Shahadat","v":12349,"u":727},{"t":"આયએ આમનર રસુલો","en":"Ayat e Balligh (Amanar Rasool)","v":12088,"u":715},{"t":"સૂર-એ-ફાતેહા","en":"","v":11710,"u":4124},{"t":"આયતુલ કુરશી","en":"Ayat al Kursi","v":10318,"u":942}]},"fav":{"events":24,"screenViews":25090,"screenUsers":720},"audio":{"playlistItems":25,"recordings":5},"rangeLabel":"Jul 2024 – Dec 2026"}}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('ga-data').textContent);
+const M = DATA.meta, K = DATA.kpis;
+const fmt = n => n==null?'—':n.toLocaleString('en-US');
+const pct = (n,d=1) => n==null?'—':(n*100).toFixed(d)+'%';
+const el = (tag,cls,html) => {const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;};
+
+/* meta chips */
+const chips = [
+  `Property <b>${M.property}</b>`, `Timezone <b>${M.timezone}</b>`,
+  `Range <b>${M.rangeLabel}</b>`, `Through <b>${M.dataThrough}</b>`,
+  `Generated <b>${M.generatedAt}</b>`
+];
+const mc = document.getElementById('metachips');
+chips.forEach(c=>mc.appendChild(el('span','chip',c)));
+const liveChip = el('span','chip live',`<span class="dot"></span> <b>${fmt(M.realtimeActiveUsers)}</b> users right now`);
+mc.appendChild(liveChip);
+
+/* ---------- KPI cards ---------- */
+const dec = K.dec2026, nov = K.nov2026, y = K.y2026, r = K.retention, g = K.growth;
+const TOTAL_SESS_2026 = y.sessions;
+const TOTAL_USERS_2026 = DATA.platforms.reduce((s,p)=>s+p.users,0) || 15469;
+const decUninstall = (DATA.eventTrends.app_remove.find(x=>x.ym==='202612')||{}).count || 0;
+const decExceptions = (DATA.exceptions.monthly.find(x=>x.ym==='202612')||{}).count || 0;
+const janExceptions = (DATA.exceptions.monthly.find(x=>x.ym==='202601')||{}).count || 0;
+const mom = (a,b)=> b? ((a-b)/b) : 0;
+const kpiDefs = [
+  {label:'Monthly active users · Dec', value:fmt(dec.au), delta:`<span class="${mom(dec.au,nov.au)>=0?'up':'down'}">${mom(dec.au,nov.au)>=0?'▲':'▼'} ${Math.abs(mom(dec.au,nov.au)*100).toFixed(1)}% MoM</span> · <span class="down">${((dec.au-g.peakMau)/g.peakMau*100).toFixed(0)}% vs all-time peak (${g.peakMauLabel})</span>`},
+  {label:'Sessions · Dec', value:fmt(dec.sessions), delta:`<span class="${mom(dec.sessions,nov.sessions)>=0?'up':'down'}">${mom(dec.sessions,nov.sessions)>=0?'▲':'▼'} ${Math.abs(mom(dec.sessions,nov.sessions)*100).toFixed(1)}% MoM</span> · ${fmt(y.sessions)} in 2026`},
+  {label:'Engagement rate · Dec', value:pct(dec.er), delta:`2026 avg ${pct(y.avgEr)} · engaged sessions ${fmt(dec.engSessions)}`},
+  {label:'Avg session · Dec', value:(dec.avgDur/60).toFixed(1)+'<small> min</small>', delta:`${dec.spu} sessions / user / month`},
+  {label:'New users · Dec', value:fmt(dec.nu), delta:`<span class="down">▼ ${(((dec.nu-1555)/1555)*100).toFixed(0)}% vs Feb 2026 peak</span> · ${fmt(y.newUsers)} in 2026`},
+  {label:'Retention D1 / D7 / D27', value:`${r.d1}<small>%</small>`, delta:`D7 ${r.d7}% · D27 ${r.d27}%`},
+  {label:'Install : uninstall · Dec', value:`${fmt(dec.nu)} : ${fmt(decUninstall)}`, delta:`<span class="warn">ratio ${(decUninstall/dec.nu).toFixed(2)} — churn leak</span>`},
+  {label:'Crash exceptions · Dec', value:fmt(decExceptions), delta:`<span class="up">▼ ${((1-decExceptions/janExceptions)*100).toFixed(2)}% from Jan 2026 (${fmt(janExceptions)})</span>`},
+];
+
+const kp = document.getElementById('kpis');
+kpiDefs.forEach((k,i)=>{
+  const c = el('div','kpi reveal',`<div class="label">${k.label}</div><div class="value">${k.value}</div><div class="delta">${k.delta}</div>`);
+  c.style.animationDelay = (0.05+i*0.06)+'s';
+  kp.appendChild(c);
+});
+
+/* strip */
+document.getElementById('strip').innerHTML =
+  `<span>Since launch (${g.mauStartLabel}): MAU <b>${fmt(g.mauStart)}</b> → <b>${fmt(g.mauNow)}</b> · CAGR <b>${(g.cagrAnnual*100).toFixed(1)}%</b></span>`+
+  `<span>2026 sessions <b>${fmt(y.sessions)}</b> · engaged <b>${fmt(y.engSessions)}</b></span>`+
+  `<span>2026 new users <b>${fmt(y.newUsers)}</b> · exceptions <b>${fmt(y.exceptions)}</b></span>`+
+  `<span>Peak MAU <b>${fmt(g.peakMau)}</b> (${g.peakMauLabel}) · peak sessions <b>${fmt(g.peakSessions)}</b> (${g.peakSessionsLabel})</span>`;
+
+/* ---------- insight cards ---------- */
+const insights = [
+  {n:'5.0K', t:'Growth has plateaued', p:'MAU has been flat at ~4,800–5,100 since Apr 2026. Installs fell 69% from the Feb peak (1,555 → 483/mo). The 35% CAGR since launch is over; the engine needs restarting.', tag:'RESTART ACQUISITION'},
+  {n:'Feb–Mar', t:'Ramadan is your supercycle', p:'The 2026 peaks landed inside Ramadan (MAU 6,215; 83K sessions in Mar). Ramadan 1448 starts ≈ Feb 2027 — feature slots, content drops and a push series should be planned now.', tag:'PLAN RAMADAN 1448'},
+  {n:'13.8m', t:'A loyal habit core', p:'94.7% engagement rate, 13.8-min sessions, 11.7 sessions/user/month. D27 retention plateaus at 14.6% — a committed daily-worship audience worth deepening, not just widening.', tag:'DEEPEN THE CORE'},
+  {n:'850K', t:'January storm — contained', p:'v2.0.11 caused 850,875 exceptions in one month (2,736 users affected). Run-rate is now <60/mo, but 25% of sessions still ride old builds. Install crash-rate gates.', tag:'SHIP WITH GUARDS'},
+  {n:'1.26%', t:'Notifications are asleep', p:'524K pushes delivered in 2026, only 6,604 opened. FIAM messages: 92.6% dismissed. Yet Nov\'s campaign spike (963 opens) proves the upside — segment, personalize, relaunch.', tag:'RELAUNCH PUSH'},
+];
+const ins = document.getElementById('insights');
+insights.forEach((x,i)=>{
+  const c = el('div','insight reveal',`<div class="bignum">${x.n}</div><h4>${x.t}</h4><p>${x.p}</p><span class="tag">${x.tag}</span>`);
+  c.style.animationDelay = (0.3+i*0.08)+'s';
+  ins.appendChild(c);
+});
+
+/* ---------- chart defaults ---------- */
+Chart.defaults.color = '#8fa79a';
+Chart.defaults.borderColor = 'rgba(241,233,214,.06)';
+Chart.defaults.font.family = "'Archivo', sans-serif";
+Chart.defaults.font.size = 11;
+Chart.defaults.plugins.legend.labels.boxWidth = 10;
+Chart.defaults.plugins.legend.labels.boxHeight = 10;
+Chart.defaults.plugins.legend.labels.padding = 14;
+Chart.defaults.plugins.tooltip.backgroundColor = '#15271e';
+Chart.defaults.plugins.tooltip.borderColor = 'rgba(212,175,55,.35)';
+Chart.defaults.plugins.tooltip.borderWidth = 1;
+Chart.defaults.plugins.tooltip.titleColor = '#e8c56b';
+Chart.defaults.plugins.tooltip.bodyColor = '#f1e9d6';
+Chart.defaults.plugins.tooltip.padding = 10;
+const GOLD='#d4af37', GOLDS='#e8c56b', TEAL='#2dd4bf', CREAM='#f1e9d6', ROSE='#fb7185', AMBER='#fbbf24', SAGE='#86efac', SKY='#7dd3fc';
+const gridCfg = {color:'rgba(241,233,214,.05)'};
+
+/* Ramadan band plugin */
+const ramadanBand = {
+  id:'ramadanBand',
+  afterDraw(chart, args, opts){
+    if(!opts || !opts.labels) return;
+    const {ctx, chartArea:{top,bottom}, scales:{x}} = chart;
+    opts.labels.forEach(([from,to,label])=>{
+      const i1 = chart.data.labels.indexOf(from), i2 = chart.data.labels.indexOf(to);
+      if(i1<0||i2<0) return;
+      const x1 = x.getPixelForValue(i1), x2 = x.getPixelForValue(i2);
+      ctx.save();
+      ctx.fillStyle = 'rgba(212,175,55,.07)';
+      ctx.fillRect(x1-8, top, x2-x1+16, bottom-top);
+      ctx.strokeStyle='rgba(212,175,55,.3)'; ctx.setLineDash([4,4]);
+      ctx.strokeRect(x1-8, top, x2-x1+16, bottom-top);
+      ctx.setLineDash([]);
+      ctx.fillStyle='rgba(232,197,107,.8)'; ctx.font='10px "Spline Sans Mono", monospace';
+      ctx.textAlign='center'; ctx.fillText(label,(x1+x2)/2, top+14);
+      ctx.restore();
+    });
+  }
+};
+
+/* ---------- 01 monthly chart ---------- */
+const months = DATA.monthly;
+new Chart(document.getElementById('monthlyChart'), {
+  data:{
+    labels: months.map(m=>m.label),
+    datasets:[
+      {type:'bar', label:'Sessions', data:months.map(m=>m.sessions), backgroundColor:'rgba(45,212,191,.35)', borderColor:'rgba(45,212,191,.7)', borderWidth:1, borderRadius:3, yAxisID:'y', order:3},
+      {type:'line', label:'Active users', data:months.map(m=>m.au), borderColor:GOLDS, backgroundColor:'rgba(212,175,55,.12)', fill:true, tension:.35, pointRadius:2, pointHoverRadius:5, borderWidth:2, yAxisID:'y1', order:1},
+      {type:'line', label:'New users', data:months.map(m=>m.nu), borderColor:ROSE, borderDash:[5,4], tension:.35, pointRadius:0, pointHoverRadius:4, borderWidth:1.6, yAxisID:'y1', order:2},
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+    scales:{
+      y:{position:'left', grid:gridCfg, ticks:{callback:v=>v>=1000?(v/1000)+'K':v}, title:{display:true,text:'Sessions'}},
+      y1:{position:'right', grid:{display:false}, ticks:{callback:v=>v>=1000?(v/1000)+'K':v}, title:{display:true,text:'Users'}},
+      x:{grid:{display:false}, ticks:{maxRotation:60, autoSkip:true, maxTicksLimit:16}}
+    },
+    plugins:{
+      ramadanBand:{labels:[['Feb 26','Mar 26','Ramadan 1447']]},
+      tooltip:{callbacks:{afterBody:(items)=>{
+        const m = months[items[0].dataIndex];
+        return [`ER ${(m.er*100).toFixed(1)}% · avg ${(m.avgDur/60).toFixed(1)} min`, `${m.spu} sessions/user · ${m.vps} views/session`];
+      }}}
+    }
+  },
+  plugins:[ramadanBand]
+});
+
+/* growth notes */
+const notes = [
+  `<b style="color:var(--cream)">Launch → plateau.</b> MAU grew from ${fmt(g.mauStart)} (${g.mauStartLabel}) to ${fmt(g.mauNow)} (${g.mauNowLabel}) — a ${(g.cagrAnnual*100).toFixed(0)}%/yr CAGR — but 2026 is flat: Feb peaked at ${fmt(g.peakMau)} and Dec sits ${((g.peakMau-dec.au)/g.peakMau*100).toFixed(0)}% below it.`,
+  `<b style="color:var(--cream)">Seasonality is real.</b> Feb–Mar 2026 (Ramadan) delivered the year's highest MAU and sessions. The Mar 2026 session peak (${fmt(g.peakSessions)}) is the number to beat next Ramadan.`,
+  `<b style="color:var(--cream)">Install drought.</b> New users: 1,362 (Jan) → 1,555 (Feb) → 400–600/mo since Apr. With ~52% uninstall:install ratio in Dec, the base is treading water.`,
+  `<b style="color:var(--cream)">Depth is compensating.</b> Sessions/user climbed to ~11.7/mo and engagement holds at ~95% — existing users use the app more, even as acquisition cools.`
+];
+document.getElementById('growthNotes').innerHTML = notes.map(n=>`<div>${n}</div>`).join('');
+
+/* ---------- 01b daily chart ---------- */
+const daily = DATA.daily2026;
+let dailyRange = 30, dailyMetric = 'au';
+const dailyChart = new Chart(document.getElementById('dailyChart'), {
+  type:'line',
+  data:{labels:[], datasets:[{label:'', data:[], borderColor:GOLDS, backgroundColor:'rgba(212,175,55,.12)', fill:true, tension:.3, pointRadius:0, pointHoverRadius:4, borderWidth:2}]},
+  options:{
+    responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+    scales:{y:{grid:gridCfg}, x:{grid:{display:false}, ticks:{maxRotation:0, autoSkip:true, maxTicksLimit:12}}},
+    plugins:{tooltip:{callbacks:{label:(c)=>{
+      const v=c.parsed.y;
+      return dailyMetric==='er' ? ` Engagement rate ${(v*100).toFixed(1)}%` :
+             dailyMetric==='dur' ? ` ${(v/60).toFixed(1)} min avg session` :
+             ` ${c.dataset.label}: ${fmt(Math.round(v))}`;
+    }}}}
+  }
+});
+function refreshDaily(){
+  const slice = daily.slice(-dailyRange);
+  const m = dailyMetric;
+  dailyChart.data.labels = slice.map(d=>d.d.slice(5));
+  const ds = dailyChart.data.datasets[0];
+  ds.label = m==='au'?'Active users':m==='sessions'?'Sessions':m==='er'?'Engagement rate':'Avg session (min)';
+  ds.data = slice.map(d=> m==='er'? d.er : m==='dur'? d.dur : d[m]);
+  dailyChart.options.scales.y.beginAtZero = (m!=='er');
+  dailyChart.update();
+}
+refreshDaily();
+document.querySelectorAll('[data-range]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-range]').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); dailyRange=+b.dataset.range; refreshDaily();
+}));
+document.querySelectorAll('[data-metric]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-metric]').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); dailyMetric=b.dataset.metric; refreshDaily();
+}));
+
+/* ---------- 02 retention ---------- */
+const rc = DATA.retentionCurve;
+new Chart(document.getElementById('retentionChart'), {
+  type:'line',
+  data:{labels:rc.map(x=>'D'+x.day), datasets:[{
+    label:'% of cohort active', data:rc.map(x=>x.pct),
+    borderColor:GOLDS, backgroundColor:(ctx)=>{
+      const g=ctx.chart.ctx.createLinearGradient(0,0,0,320);
+      g.addColorStop(0,'rgba(212,175,55,.30)'); g.addColorStop(1,'rgba(212,175,55,0)');
+      return g;},
+    fill:true, tension:.3, pointRadius:2.5, pointHoverRadius:5, borderWidth:2}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    scales:{y:{grid:gridCfg, ticks:{callback:v=>v+'%'}, suggestedMax:40}, x:{grid:{display:false}}},
+    plugins:{tooltip:{callbacks:{label:(c)=>` ${c.parsed.y}% · ${fmt(rc[c.dataIndex].users)} users`}}}}
+});
+const rstats = [
+  ['D1', r.d1, 'Day-1 return rate — healthy for a utility app; the daily-prayer hook works.'],
+  ['D7', r.d7, 'Week-1: about half of D1 returners stick. A streak/reminder nudge here is the cheapest win.'],
+  ['D14', r.d14, 'Curve is flattening — the remaining users are the habit core.'],
+  ['D27', r.d27, 'Month-long retention plateau ≈ 15%: roughly 1 in 7 new users becomes a durable daily user.'],
+];
+document.getElementById('retentionStats').innerHTML = rstats.map(([k,v,note])=>
+  `<div style="display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--line-soft);padding-bottom:10px">
+     <span style="font-family:'Spline Sans Mono',monospace;color:var(--gold);min-width:38px">${k}</span>
+     <span style="font-family:'Fraunces',serif;font-size:26px;font-weight:600;min-width:74px">${v}%</span>
+     <span style="font-size:12.3px;color:var(--muted)">${note}</span>
+   </div>`).join('');
+
+/* ---------- 03 channels ---------- */
+const chanOrder = ['Direct','Organic Search','Mobile Push Notifications','Unassigned'];
+const chans = chanOrder.map(n=>DATA.channels.find(c=>c.name===n)).filter(Boolean);
+const chanColors = [GOLDS, TEAL, ROSE, 'rgba(143,167,154,.4)'];
+new Chart(document.getElementById('channelChart'), {
+  type:'doughnut',
+  data:{labels:chans.map(c=>c.name), datasets:[{data:chans.map(c=>c.sessions), backgroundColor:chanColors, borderColor:'#0a120e', borderWidth:2, hoverOffset:6}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+    plugins:{legend:{display:false}, tooltip:{callbacks:{label:(c)=>{
+      const ch=chans[c.dataIndex];
+      return ` ${fmt(ch.sessions)} sessions (${(ch.sessions/TOTAL_SESS_2026*100).toFixed(1)}%) · ER ${(ch.er*100).toFixed(1)}%`;
+    }}}}}
+});
+document.getElementById('channelLegend').innerHTML = chans.map((c,i)=>
+  `<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px solid var(--line-soft)">
+     <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${chanColors[i]};margin-right:8px"></span>${c.name}</span>
+     <span style="font-family:'Spline Sans Mono',monospace;color:var(--muted)">${fmt(c.sessions)} · ${(c.sessions/TOTAL_SESS_2026*100).toFixed(1)}%</span>
+   </div>`).join('') +
+  `<div class="note">"Unassigned" is an attribution artifact (see Data Quality) — its session metrics are not meaningful.</div>`;
+
+/* installs vs uninstalls */
+const et = DATA.eventTrends;
+new Chart(document.getElementById('installChart'), {
+  type:'bar',
+  data:{labels:et.first_open.map(x=>x.label), datasets:[
+    {label:'Installs (first_open)', data:et.first_open.map(x=>x.count), backgroundColor:'rgba(134,239,172,.55)', borderRadius:3},
+    {label:'Uninstalls (app_remove)', data:et.app_remove.map(x=>x.count), backgroundColor:'rgba(251,113,133,.55)', borderRadius:3},
+  ]},
+  options:{responsive:true,maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+    scales:{y:{grid:gridCfg}, x:{grid:{display:false},ticks:{maxRotation:60,autoSkip:true,maxTicksLimit:16}}},
+    plugins:{tooltip:{callbacks:{afterBody:(items)=>{
+      const i=items[0].dataIndex;
+      const net=et.first_open[i].count-et.app_remove[i].count;
+      return [`Net: ${net>=0?'+':''}${fmt(net)}`];
+    }}}}
+  }
+});
+
+/* sources table */
+const st = document.getElementById('sourceTable');
+st.innerHTML = `<tr><th>Source / medium</th><th class="num">Sessions</th><th class="num">Users</th><th class="num">New users</th><th class="num">ER</th></tr>` +
+  DATA.sources.map(s=>`<tr><td>${s.name}</td><td class="num">${fmt(s.sessions)}</td><td class="num">${fmt(s.users)}</td><td class="num">${fmt(s.newUsers)}</td><td class="num">${pct(s.er)}</td></tr>`).join('');
+
+/* notif chart */
+new Chart(document.getElementById('notifChart'), {
+  type:'line',
+  data:{labels:et.notification_open.map(x=>x.label), datasets:[{
+    label:'notification_open', data:et.notification_open.map(x=>x.count),
+    borderColor:SKY, backgroundColor:'rgba(125,211,252,.10)', fill:true, tension:.35, pointRadius:1.5, borderWidth:1.8}]},
+  options:{responsive:true,maintainAspectRatio:false, scales:{y:{grid:gridCfg,beginAtZero:true}, x:{grid:{display:false},ticks:{maxRotation:60,autoSkip:true,maxTicksLimit:12}}}}
+});
+const N = DATA.notifications;
+document.getElementById('notifNote').innerHTML =
+  `2026: <b style="color:var(--cream)">${fmt(N.received)}</b> delivered → <b style="color:var(--cream)">${fmt(N.opened)}</b> opened (<span class="warn">${pct(N.openRate,2)}</span>). Nov 2026 spike: ${fmt(et.notification_open.find(x=>x.ym==='202611')?.count||0)} opens — campaign upside is proven.`;
+
+/* ---------- 04 screens & events ---------- */
+const topScreens = DATA.screens.filter(s=>s.name!=='(not set)').slice(0,12);
+new Chart(document.getElementById('screenChart'), {
+  type:'bar',
+  data:{labels:topScreens.map(s=>s.name), datasets:[
+    {label:'Screen views', data:topScreens.map(s=>s.views), backgroundColor:'rgba(212,175,55,.55)', borderRadius:3},
+    {label:'Users', data:topScreens.map(s=>s.users), backgroundColor:'rgba(45,212,191,.45)', borderRadius:3},
+  ]},
+  options:{indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{grid:gridCfg, ticks:{callback:v=>v>=1000?(v/1000)+'K':v}}, y:{grid:{display:false}}},
+    plugins:{tooltip:{callbacks:{afterBody:(items)=>{
+      const s=topScreens[items[0].dataIndex];
+      return [`${(s.views/DATA.quality.totalScreenViews*100).toFixed(1)}% of all attributed views`];
+    }}}}}
+});
+const etab = document.getElementById('eventTable');
+const evIcons = {app_lifecycle:'⚙', user_engagement:'⚙', level_navigation:'⚙', screen_view:'⚙', select_content:'◆', title_consumed:'◆',
+  app_exception:'▲', notification_receive:'✉', notification_open:'✉', notification_dismiss:'✉', fiam_impression:'◈', fiam_dismiss:'◈',
+  first_open:'⊕', app_remove:'⊖', share_button_clicked:'↗', app_session_start:'⚙', session_start:'⚙', app_session_end:'⚙'};
+etab.innerHTML = `<tr><th>Event</th><th class="num">Count</th><th class="num">Users</th><th class="num">% users</th></tr>` +
+  DATA.events.slice(0,18).map(e=>{
+    const auto = ['app_lifecycle','user_engagement','level_navigation','screen_view','background_availability_check','app_session_end','user_session_start','session_end','app_session_start','session_start','performance_metric','navigation','service_initialization','os_update','app_update','notification_foreground','push_notification','app_clear_data'].includes(e.name);
+    const cls = e.name==='app_exception'?'bad':(e.name.startsWith('fiam')||e.name==='notification_dismiss')?'mid':'';
+    return `<tr><td>${evIcons[e.name]||'·'} ${e.name} ${auto?'<span style="color:var(--muted2);font-size:10px">auto</span>':''}</td>
+      <td class="num">${fmt(e.count)}</td><td class="num">${fmt(e.users)}</td>
+      <td class="num">${cls?`<span class="pill ${cls}">${(e.users/TOTAL_USERS_2026*100).toFixed(1)}%</span>`:(e.users/TOTAL_USERS_2026*100).toFixed(1)+'%'}</td></tr>`;
+  }).join('');
+
+/* ---------- 05 exceptions ---------- */
+const exc = DATA.exceptions.monthly;
+new Chart(document.getElementById('exceptionChart'), {
+  type:'line',
+  data:{labels:exc.map(x=>x.label), datasets:[{
+    label:'app_exception events', data:exc.map(x=>x.count),
+    borderColor:ROSE, backgroundColor:'rgba(251,113,133,.12)', fill:true, tension:.3, pointRadius:2, borderWidth:2}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    scales:{y:{type:'logarithmic', grid:gridCfg, ticks:{callback:v=>{const l=Math.log10(v); return Number.isInteger(l)? (v>=1e6?(v/1e6)+'M':v>=1e3?(v/1e3)+'K':v):''}}}, x:{grid:{display:false},ticks:{maxRotation:60,autoSkip:true,maxTicksLimit:16}}},
+    plugins:{tooltip:{callbacks:{label:(c)=>` ${fmt(c.parsed.y)} exceptions`}}}}
+});
+new Chart(document.getElementById('excVersionChart'), {
+  type:'bar',
+  data:{labels:DATA.exceptions.byVersion.map(v=>v.name), datasets:[{
+    label:'2026 exceptions', data:DATA.exceptions.byVersion.map(v=>v.count),
+    backgroundColor:DATA.exceptions.byVersion.map(v=>v.count>100000?'rgba(251,113,133,.6)':'rgba(212,175,55,.5)'), borderRadius:3}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    scales:{x:{type:'logarithmic',grid:gridCfg},y:{grid:{display:false}}},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:(c)=>` ${fmt(c.parsed.x)} exceptions · ${fmt(DATA.exceptions.byVersion[c.dataIndex].users)} users`}}}}
+});
+document.getElementById('excNote').innerHTML =
+  `98.9% of 2026 exceptions came from <b style="color:var(--cream)">v2.0.11</b> (${fmt(DATA.exceptions.byVersion[0].count)}). Current builds (2.0.15/2.0.16) run clean. Worst OS surfaces: Android 13–16.`;
+
+/* ---------- 06 audience ---------- */
+new Chart(document.getElementById('countryChart'), {
+  type:'bar',
+  data:{labels:DATA.countries.slice(0,10).map(c=>c.name), datasets:[{
+    data:DATA.countries.slice(0,10).map(c=>c.sessions),
+    backgroundColor:'rgba(212,175,55,.55)', borderRadius:3}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    scales:{x:{grid:gridCfg,ticks:{callback:v=>v>=1000?(v/1000)+'K':v}},y:{grid:{display:false}}},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:(c)=>{
+      const co=DATA.countries[c.dataIndex];
+      return ` ${fmt(co.sessions)} sessions · ${(co.sessions/TOTAL_SESS_2026*100).toFixed(1)}% · ER ${(co.er*100).toFixed(1)}%`;
+    }}}}}
+});
+new Chart(document.getElementById('cityChart'), {
+  type:'bar',
+  data:{labels:DATA.cities.slice(0,10).map(c=>c.name), datasets:[{
+    data:DATA.cities.slice(0,10).map(c=>c.sessions),
+    backgroundColor:'rgba(45,212,191,.5)', borderRadius:3}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    scales:{x:{grid:gridCfg,ticks:{callback:v=>v>=1000?(v/1000)+'K':v}},y:{grid:{display:false}}},
+    plugins:{legend:{display:false}}}
+});
+const plats = DATA.platforms;
+new Chart(document.getElementById('platformChart'), {
+  type:'doughnut',
+  data:{labels:plats.map(p=>p.name), datasets:[{data:plats.map(p=>p.sessions),
+    backgroundColor:[SAGE, ROSE, SKY], borderColor:'#0a120e', borderWidth:2}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'58%',
+    plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:(c)=>` ${fmt(c.parsed)} sessions (${(c.parsed/TOTAL_SESS_2026*100).toFixed(2)}%)`}}}}
+});
+document.getElementById('platformNotes').innerHTML =
+  `Android carries <b style="color:var(--cream)">99.5%</b> of sessions. iOS is effectively invisible (${fmt(plats.find(p=>p.name==='iOS')?.sessions||0)} sessions, 94 users) — treat it as a strategic decision, not a metric. Tablets (${fmt(DATA.devices.find(d=>d.name==='tablet')?.sessions||0)} sessions) align with the TV-mode feature.`;
+
+new Chart(document.getElementById('versionChart'), {
+  type:'bar',
+  data:{labels:DATA.appVersions.slice(0,9).map(v=>v.name), datasets:[{
+    data:DATA.appVersions.slice(0,9).map(v=>v.sessions),
+    backgroundColor:DATA.appVersions.slice(0,9).map((v,i)=>i===0?'rgba(134,239,172,.6)':'rgba(212,175,55,.45)'), borderRadius:3}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    scales:{x:{grid:gridCfg,ticks:{callback:v=>v>=1000?(v/1000)+'K':v}},y:{grid:{display:false}}},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:(c)=>{
+      const v=DATA.appVersions[c.dataIndex];
+      return ` ${fmt(v.sessions)} sessions (${(v.sessions/TOTAL_SESS_2026*100).toFixed(1)}%) · ${fmt(v.users)} users`;
+    }}}}}
+});
+new Chart(document.getElementById('osChart'), {
+  type:'bar',
+  data:{labels:DATA.osVersions.slice(0,9).map(v=>v.name), datasets:[{
+    data:DATA.osVersions.slice(0,9).map(v=>v.sessions),
+    backgroundColor:'rgba(125,211,252,.45)', borderRadius:3}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    scales:{x:{grid:gridCfg,ticks:{callback:v=>v>=1000?(v/1000)+'K':v}},y:{grid:{display:false}}},
+    plugins:{legend:{display:false}}}
+});
+
+/* ---------- 07 decision room ---------- */
+const decisions = [
+  ['Restart the acquisition engine','Installs −69% from Feb peak; google-play/organic is the only real channel (150K sessions, 6.4K new users in 2026).','ASO refresh (keywords: duas, aamaal, quran, tasbeeh), store screenshots/feature graphic, rating prompt after positive engagement moments.','High','Medium'],
+  ['Plan Ramadan 1448 now (≈ Feb 2027)','Ramadan 1447 drove the 2026 peaks: MAU 6,215, 83K sessions. Seasonality is your biggest lever.','Content drops (30-dua series), home-screen widget push, notification series, store feature request — all timed to the crescent.','High','Medium'],
+  ['Relaunch push, kill FIAM','1.26% push open rate on 524K sends; FIAM 92.6% dismissed; yet a Nov campaign hit 963 opens. Notification-channel sessions convert at 96.5% ER.','Segment by usage (active/lapsed), personalize by liked categories, frequency-cap, A/B send times. Retire or rebuild FIAM templates.','High','Low'],
+  ['Convert D1 → D7 with habit mechanics','D1 33.6% → D7 18.7%: half of day-1 returners vanish in week one.','Streaks, daily-dua widget, tasbeeh reminder, "continue where you left off" — the plateau at D27 (14.6%) shows the core is there.','High','Medium'],
+  ['Stop the churn leak','Dec uninstall:install ratio ≈ 0.52; 11.8K uninstalls over 30 months.','Lapsed-user win-back push (7/30 days), uninstall-survey insight, review-response program on Play Store.','Medium','Low'],
+  ['Repay the tracking debt','36% of screen views are "(not set)"/"unknown"; /page (634K views) is a WebView black box.','Instrument screen_class on every screen incl. WebView; validate before scaling content decisions on this data.','High (indirect)','Medium'],
+  ['Ship with crash guards','Jan 2026: v2.0.11 → 850K exceptions, 2,736 users affected; took ~9 months to flush. 25% of sessions still on old builds.','Staged rollouts with auto-halt on crash-rate spikes; force-update path for builds older than N versions; regression tests on Android 13–16.','Medium','Low'],
+  ['Decide on iOS','iOS = 0.5% of sessions (94 users). Either it\'s a bug/tracking gap or the iOS audience is genuinely absent.','Verify Firebase iOS setup first; if real, weigh App Store investment vs Android+Web focus. Don\'t leave it ambiguous.','Medium','Unknown'],
+  ['Expand beyond the India anchor','India = 88% of sessions; Ahmedabad alone = 40% (verify it isn\'t test traffic). Iraq, UAE, KSA, Australia form the next tier.','Arabic/Urdu localization, country-specific Ramadan campaigns, Play Store country listings. Confirm Ahmedabad data first.','Medium','Medium'],
+  ['Double down on the proven core loop','subCategories (568K views, 4K users) + verses (143K) + Quran (87K) are the habit; TV mode (374 users) is an emerging differentiator.','Deepen category content, cross-link Quran↔duas, market TV mode to the tablet/Android-TV niche.','Medium','Low'],
+];
+const dt = document.getElementById('decisionTable');
+dt.innerHTML = `<tr><th>#</th><th>Action &amp; evidence</th><th style="width:34%">How</th><th>Impact</th><th>Effort</th></tr>` +
+  decisions.map((d,i)=>`<tr>
+    <td>${String(i+1).padStart(2,'0')}</td>
+    <td><div class="action">${d[0]}</div><div class="evidence">${d[1]}</div></td>
+    <td style="color:var(--muted);font-size:12.5px">${d[2]}</td>
+    <td>${d[3].startsWith('High')?'<span class="pill good">High</span>':d[3].startsWith('Medium')?'<span class="pill mid">Medium</span>':`<span class="pill">${d[3]}</span>`}</td>
+    <td>${d[4].startsWith('Low')?'<span class="pill good">Low</span>':d[4].startsWith('Medium')?'<span class="pill mid">Medium</span>':`<span class="pill">${d[4]}</span>`}</td>
+  </tr>`).join('');
+
+/* ---------- 08 quality ---------- */
+const q = DATA.quality;
+document.getElementById('qualityList').innerHTML = [
+  `<b>Unattributed screens.</b> ${fmt(q.unattributedScreenViews)} of ${fmt(q.totalScreenViews)} screen views (${pct(q.unattributedShare,0)}) carry no screen name — mostly "(not set)" and "unknown". Content conclusions rest on the attributed ~64%.`,
+  `<b>"Unassigned" channel artifact.</b> 10,146 users, 782 sessions, 0.26% engagement rate and 14.4-hour "sessions" — an attribution gap at app start, not real behavior. Excluded from insights.`,
+  `<b>City concentration.</b> Ahmedabad = 40.4% of all 2026 sessions. Verify whether this reflects real user concentration, heavy personal/testing usage, or a device-farm artifact before making geo bets.`,
+  `<b>Jan–Feb 2026 inflation.</b> Screen views (1.29M / 0.71M) and events (17.1M / 8.3M) that month are crash-loop artifacts of v2.0.11. Use Mar 2026+ as the clean baseline for view/event metrics; sessions and users are unaffected.`,
+  `<b>MAU is not additive.</b> Active users are de-duplicated per period; monthly figures cannot be summed. 2026 totals above sum sessions/users-installs, not MAU.`,
+  `<b>Freshness.</b> Data through ${M.dataThrough} (generated ${M.generatedAt}); GA4 Standard processing can lag a few hours for same-day data. Realtime figure (${fmt(M.realtimeActiveUsers)} users) was captured at generation time.`,
+].map(x=>`<li>${x}</li>`).join('');
+
+/* ---------- top-10 recited & opened ---------- */
+const TC = DATA.top_content;
+document.getElementById('top10Range').textContent = TC.rangeLabel;
+const T10_LABELS = {ziyarat:'Ziyarat', duas:'Duas', namaz:'Namaz & prayers', surahs:'Surahs & ayat'};
+const rankRows = (arr)=>{
+  const max = arr[0] ? arr[0].v : 1;
+  return arr.map((x,i)=>`<div class="rankrow">
+    <span class="rk">${i+1}</span>
+    <div class="tt">
+      <div class="gu" title="${x.t}">${x.t}</div>
+      ${x.en?`<div class="en" title="${x.en}">${x.en}</div>`:''}
+      <div class="rb" style="width:${Math.max(6,Math.round(x.v/max*100))}%"></div>
+    </div>
+    <span class="ct">${fmt(x.v)}</span>
+  </div>`).join('');
+};
+document.getElementById('top10').innerHTML =
+  Object.entries(T10_LABELS).map(([k,label])=>`<div class="subcard"><h4>${label}<span class="hint">opens</span></h4>${rankRows(TC.lists[k])}</div>`).join('')+
+  `<div class="subcard gapcard"><h4>Favourites — not instrumented</h4>
+    <p>Only <b>${fmt(TC.fav.events)}</b> favourite events in the app's entire history (<code>added_favourites</code>), with no item parameters — yet <b>${fmt(TC.fav.screenUsers)}</b> users opened the /favourites screen in 2026. Favourites are stored device-locally; nothing syncs to GA4.</p>
+    <p><b>Fix:</b> log <code>added_favourites</code> with <code>title</code> + <code>type</code> params (both already-registered custom dimensions) on every save/unsave.</p>
+  </div>
+  <div class="subcard gapcard"><h4>Audio plays — not instrumented</h4>
+    <p>The CMS catalogue holds <b>${TC.audio.playlistItems}</b> playlist recitations + <b>${TC.audio.recordings}</b> category recordings, but GA4 has no audio event or type — recitation listens are indistinguishable from text opens.</p>
+    <p><b>Fix:</b> log <code>audio_play</code> / <code>audio_complete</code> with <code>title</code>, <code>reciter</code> and <code>type=audio</code>.</p>
+  </div>`;
+
+document.getElementById('footGen').textContent = `Generated ${M.generatedAt} · property ${M.propertyId}`;
+</script>
+</body>
+</html>

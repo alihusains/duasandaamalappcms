@@ -1,0 +1,255 @@
+{
+  "successful": true,
+  "data": {
+    "dimensionHeaders": [
+      {
+        "name": "appVersion"
+      }
+    ],
+    "kind": "analyticsData#runReport",
+    "metadata": {
+      "currencyCode": "USD",
+      "timeZone": "Etc/GMT-4"
+    },
+    "metricHeaders": [
+      {
+        "name": "eventCount",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "activeUsers",
+        "type": "TYPE_INTEGER"
+      }
+    ],
+    "rowCount": 15,
+    "rows": [
+      {
+        "dimensionValues": [
+          {
+            "value": "2.0.11"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "898685"
+          },
+          {
+            "value": "2736"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "2.0.13"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "8961"
+          },
+          {
+            "value": "1214"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "2.0.10"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "557"
+          },
+          {
+            "value": "149"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "2.0.16"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "304"
+          },
+          {
+            "value": "142"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "2.0.14"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "138"
+          },
+          {
+            "value": "26"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "1.0.0"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "78"
+          },
+          {
+            "value": "16"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "2.0.15"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "33"
+          },
+          {
+            "value": "12"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "2.0.9"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "30"
+          },
+          {
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "2.0.8"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "28"
+          },
+          {
+            "value": "12"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "2.0.12"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "21"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "2.0.7"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "4"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "2.2.1"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "4"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "2.0.5"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "2.2.0"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "2.0.6"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      }
+    ]
+  },
+  "error": null,
+  "logId": "log_yBAm9uTFv1Hb"
+}

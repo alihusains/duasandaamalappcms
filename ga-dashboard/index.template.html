@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duas &amp; Aamaal — Growth Intelligence Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0a120e; --ink2:#0d1712; --panel:#111f18; --panel2:#15271e;
+  --line:rgba(212,175,55,.16); --line-soft:rgba(241,233,214,.07);
+  --gold:#d4af37; --gold-soft:#e8c56b; --gold-dim:#8a742f;
+  --cream:#f1e9d6; --muted:#8fa79a; --muted2:#5f7a6d;
+  --green:#4ade80; --red:#fb7185; --amber:#fbbf24; --teal:#2dd4bf; --sky:#7dd3fc;
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink); color:var(--cream);
+  font-family:'Archivo',sans-serif; font-size:15px; line-height:1.55;
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(212,175,55,.07), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(45,212,191,.05), transparent 55%),
+    radial-gradient(1000px 700px at 50% 110%, rgba(212,175,55,.05), transparent 60%);
+  background-attachment:fixed;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.35; z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.05'%3E%3Cpath d='M28 8 L38 18 L28 28 L18 18 Z'/%3E%3Cpath d='M28 28 L38 38 L28 48 L18 38 Z'/%3E%3Cpath d='M8 28 L18 18 L28 28 L18 38 Z'/%3E%3Cpath d='M28 28 L38 18 L48 28 L38 38 Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 28px 80px}
+::selection{background:rgba(212,175,55,.35)}
+
+/* ---------- header ---------- */
+header{padding:52px 0 30px;border-bottom:1px solid var(--line);position:relative}
+.brandrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.star{width:52px;height:52px;flex:none;filter:drop-shadow(0 0 14px rgba(212,175,55,.35))}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(30px,4.2vw,46px);letter-spacing:-.01em;line-height:1.05}
+h1 em{font-style:italic;color:var(--gold-soft)}
+.subtitle{color:var(--muted);margin-top:6px;font-size:14.5px;max-width:720px}
+.metachips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(17,31,24,.6)}
+.chip b{color:var(--gold-soft);font-weight:500}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(74,222,128,.5);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.45)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.reveal{animation:none;opacity:1;transform:none}}
+
+/* ---------- KPI band ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 10px}
+.kpi{background:linear-gradient(160deg,var(--panel) 0%,var(--ink2) 100%);border:1px solid var(--line-soft);
+  border-radius:var(--radius);padding:18px 18px 16px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
+.kpi:hover{border-color:var(--line);transform:translateY(-2px)}
+.kpi::after{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(212,175,55,.5),transparent)}
+.kpi .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kpi .value{font-family:'Fraunces',serif;font-size:34px;font-weight:600;margin:6px 0 2px;color:var(--cream);font-variant-numeric:tabular-nums}
+.kpi .value small{font-size:16px;color:var(--muted);font-weight:400}
+.kpi .delta{font-family:'Spline Sans Mono',monospace;font-size:11.5px;color:var(--muted)}
+.up{color:var(--green)} .down{color:var(--red)} .warn{color:var(--amber)}
+.strip{display:flex;gap:26px;flex-wrap:wrap;margin:14px 2px 0;padding:12px 16px;border:1px dashed var(--line);
+  border-radius:10px;font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--muted)}
+.strip b{color:var(--gold-soft);font-weight:500}
+
+/* ---------- sections ---------- */
+section{margin-top:58px}
+.sechead{display:flex;align-items:baseline;gap:16px;margin-bottom:6px}
+.secnum{font-family:'Spline Sans Mono',monospace;color:var(--gold-dim);font-size:13px;letter-spacing:.1em}
+h2{font-family:'Fraunces',serif;font-size:26px;font-weight:600;letter-spacing:-.01em}
+.seclede{color:var(--muted);font-size:14px;max-width:860px;margin-bottom:20px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.g23{grid-template-columns:1.6fr 1fr}
+.g32{grid-template-columns:1fr 1.6fr}
+.card{background:linear-gradient(165deg,var(--panel) 0%,var(--ink2) 100%);border:1px solid var(--line-soft);
+  border-radius:var(--radius);padding:20px;transition:border-color .25s}
+.card:hover{border-color:var(--line)}
+.card h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:14px}
+.card h3 .hint{float:right;text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted2);font-size:11.5px}
+.chartbox{position:relative;height:300px}
+.chartbox.tall{height:340px}
+.chartbox.short{height:240px}
+
+/* ---------- insight cards ---------- */
+.insights{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}
+.insight{background:linear-gradient(170deg,var(--panel2),var(--ink2));border:1px solid var(--line-soft);border-radius:var(--radius);
+  padding:20px 18px;position:relative;transition:transform .25s,border-color .25s}
+.insight:hover{transform:translateY(-3px);border-color:var(--line)}
+.insight .bignum{font-family:'Fraunces',serif;font-size:30px;font-weight:700;color:var(--gold-soft);line-height:1;margin-bottom:10px}
+.insight h4{font-family:'Fraunces',serif;font-size:16.5px;font-weight:600;margin-bottom:8px;line-height:1.25}
+.insight p{font-size:12.8px;color:var(--muted);line-height:1.5}
+.insight .tag{display:inline-block;margin-top:12px;font-family:'Spline Sans Mono',monospace;font-size:10.5px;
+  letter-spacing:.06em;color:var(--gold);border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:rgba(212,175,55,.06)}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid var(--line-soft);font-variant-numeric:tabular-nums}
+td.num,th.num{text-align:right;font-family:'Spline Sans Mono',monospace;font-size:12px}
+tr:hover td{background:rgba(212,175,55,.04)}
+.pill{display:inline-block;font-family:'Spline Sans Mono',monospace;font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid}
+.pill.good{color:var(--green);border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.07)}
+.pill.bad{color:var(--red);border-color:rgba(251,113,133,.35);background:rgba(251,113,133,.07)}
+.pill.mid{color:var(--amber);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.07)}
+.bar-cell{position:relative}
+.bar-cell .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgba(212,175,55,.22),rgba(212,175,55,.06));border-radius:4px}
+.bar-cell span{position:relative}
+/* ---------- top-10 lists ---------- */
+.top10grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:1080px){.top10grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.top10grid{grid-template-columns:1fr}}
+.subcard{background:rgba(255,255,255,.015);border:1px solid var(--line-soft);border-radius:10px;padding:14px}
+.subcard h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:10px}
+.subcard h4 .hint{float:right;text-transform:none;letter-spacing:0;color:var(--muted2);font-size:10.5px;font-weight:400}
+.rankrow{display:flex;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(241,233,214,.06)}
+.rankrow:last-child{border-bottom:none}
+.rankrow .rk{font-family:'Spline Sans Mono',monospace;color:var(--gold-dim);font-size:11px;min-width:18px}
+.rankrow .tt{flex:1;min-width:0}
+.rankrow .tt .gu{font-size:13px;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rankrow .tt .en{font-size:10.5px;color:var(--muted2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rankrow .tt .rb{height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(212,175,55,.55),rgba(212,175,55,.12));margin-top:4px}
+.rankrow .ct{font-family:'Spline Sans Mono',monospace;font-size:11px;color:var(--gold-soft)}
+.gapcard{border:1px dashed rgba(251,191,36,.35);background:rgba(251,191,36,.04)}
+.gapcard h4{color:var(--amber)}
+.gapcard p{font-size:12.5px;color:var(--muted);margin:8px 0}
+.gapcard code{font-family:'Spline Sans Mono',monospace;font-size:11px;color:var(--gold-soft);background:rgba(212,175,55,.08);padding:1px 6px;border-radius:4px}
+
+/* ---------- decision room ---------- */
+.decision td:first-child{font-family:'Fraunces',serif;font-size:18px;color:var(--gold-soft);font-weight:600;width:34px}
+.decision .action{font-weight:600;color:var(--cream)}
+.decision .evidence{color:var(--muted);font-size:12.3px;margin-top:3px}
+
+/* ---------- quality / footer ---------- */
+.quality li{margin:0 0 12px 18px;color:var(--muted);font-size:13.5px}
+.quality li b{color:var(--cream);font-weight:600}
+footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted2);
+  font-family:'Spline Sans Mono',monospace;font-size:11.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.note{font-size:12px;color:var(--muted2);margin-top:10px;font-style:italic}
+.toggle-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tbtn{font-family:'Spline Sans Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--muted);cursor:pointer;
+  border:1px solid var(--line-soft);background:transparent;border-radius:8px;padding:5px 12px;transition:all .2s}
+.tbtn:hover{color:var(--cream);border-color:var(--line)}
+.tbtn.on{color:var(--ink);background:var(--gold-soft);border-color:var(--gold-soft);font-weight:600}
+@media(max-width:1080px){.kpis{grid-template-columns:repeat(2,1fr)}.insights{grid-template-columns:repeat(2,1fr)}
+  .g2,.g3,.g23,.g32{grid-template-columns:1fr}}
+@media(max-width:640px){.kpis{grid-template-columns:1fr}.insights{grid-template-columns:1fr}.wrap{padding:0 16px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="reveal">
+  <div class="brandrow">
+    <svg class="star" viewBox="0 0 64 64" fill="none">
+      <path d="M32 4 L42 14 L52 4 L52 18 L62 28 L52 32 L62 42 L48 42 L48 56 L38 46 L32 60 L26 46 L16 56 L16 42 L2 42 L12 32 L2 22 L16 22 L16 8 L26 18 Z"
+            stroke="#d4af37" stroke-width="1.6" fill="rgba(212,175,55,0.08)"/>
+      <circle cx="32" cy="32" r="7" stroke="#e8c56b" stroke-width="1.4" fill="none"/>
+    </svg>
+    <div>
+      <h1>Duas <em>&amp;</em> Aamaal <span style="color:var(--muted2);font-weight:300">— Growth Intelligence</span></h1>
+      <div class="subtitle">Google Analytics 4 decoded into decisions: growth, retention, acquisition, content, reliability and audience — with a recommendation for every signal.</div>
+    </div>
+  </div>
+  <div class="metachips" id="metachips"></div>
+</header>
+
+<div class="kpis" id="kpis"></div>
+<div class="strip reveal" id="strip" style="animation-delay:.25s"></div>
+
+<div class="insights" id="insights"></div>
+
+<!-- 01 GROWTH -->
+<section id="growth">
+  <div class="sechead reveal"><span class="secnum">01</span><h2>Growth &amp; Momentum</h2></div>
+  <p class="seclede reveal">Thirty months of monthly activity and 365 days of daily detail. The shaded band marks Ramadan (Feb–Mar 2026) — your seasonal supercycle. Note the 2026 plateau after the February peak.</p>
+  <div class="grid g23">
+    <div class="card reveal">
+      <h3>Monthly active users, sessions &amp; new users <span class="hint">Jul 2024 → Dec 2026</span></h3>
+      <div class="chartbox tall"><canvas id="monthlyChart"></canvas></div>
+    </div>
+    <div class="card reveal">
+      <h3>What the curve says</h3>
+      <div id="growthNotes" style="font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:12px"></div>
+    </div>
+  </div>
+  <div class="card reveal" style="margin-top:14px">
+    <h3>Daily rhythm — 2026 <span class="hint">toggle range &amp; metric</span></h3>
+    <div class="toggle-row">
+      <button class="tbtn on" data-range="30">Last 30 days</button>
+      <button class="tbtn" data-range="90">Last 90 days</button>
+      <button class="tbtn" data-range="365">Full 2026</button>
+      <span style="width:18px"></span>
+      <button class="tbtn on" data-metric="au">Active users</button>
+      <button class="tbtn" data-metric="sessions">Sessions</button>
+      <button class="tbtn" data-metric="er">Engagement rate</button>
+      <button class="tbtn" data-metric="dur">Session minutes</button>
+    </div>
+    <div class="chartbox"><canvas id="dailyChart"></canvas></div>
+    <div class="note">Jan–Feb 2026 view/event counts are inflated by the v2.0.11 crash loop — treat Mar 2026 onward as the clean baseline for view-based metrics.</div>
+  </div>
+</section>
+
+<!-- 02 RETENTION -->
+<section id="retention">
+  <div class="sechead reveal"><span class="secnum">02</span><h2>Retention &amp; the Habit Core</h2></div>
+  <p class="seclede reveal">Cohort of users first seen Oct–Dec 2026, tracked daily for 28 days. The curve drops fast, then plateaus — the signature of a loyal habit core forming around daily worship routines.</p>
+  <div class="grid g23">
+    <div class="card reveal">
+      <h3>Daily retention curve <span class="hint">D0 → D27</span></h3>
+      <div class="chartbox tall"><canvas id="retentionChart"></canvas></div>
+    </div>
+    <div class="card reveal">
+      <h3>Cohort checkpoints</h3>
+      <div id="retentionStats" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 ACQUISITION -->
+<section id="acquisition">
+  <div class="sechead reveal"><span class="secnum">03</span><h2>Acquisition &amp; Lifecycle</h2></div>
+  <p class="seclede reveal">Where sessions come from, how installs compare with uninstalls, and the state of push. Google Play organic is your only real acquisition channel — everything else is app-open "direct" traffic.</p>
+  <div class="grid g3">
+    <div class="card reveal">
+      <h3>Sessions by channel <span class="hint">2026</span></h3>
+      <div class="chartbox short"><canvas id="channelChart"></canvas></div>
+      <div id="channelLegend" style="margin-top:12px"></div>
+    </div>
+    <div class="card reveal" style="grid-column:span 2">
+      <h3>Installs vs uninstalls <span class="hint">first_open vs app_remove, monthly</span></h3>
+      <div class="chartbox short"><canvas id="installChart"></canvas></div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card reveal">
+      <h3>Top sources &amp; mediums <span class="hint">2026 sessions</span></h3>
+      <table id="sourceTable"></table>
+    </div>
+    <div class="card reveal">
+      <h3>Push notification opens <span class="hint">monthly, all-time</span></h3>
+      <div class="chartbox short"><canvas id="notifChart"></canvas></div>
+      <div class="note" id="notifNote"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 CONTENT -->
+<section id="content">
+  <div class="sechead reveal"><span class="secnum">04</span><h2>Content Engagement</h2></div>
+  <p class="seclede reveal">What people actually use. Browsing duas by category and reading verses are the core loop; Quran is strong; TV mode is an emerging differentiator. Roughly a third of screen views are unattributed — a tracking debt to repay.</p>
+  <div class="grid g23">
+    <div class="card reveal">
+      <h3>Top screens by views <span class="hint">2026</span></h3>
+      <div class="chartbox tall"><canvas id="screenChart"></canvas></div>
+    </div>
+    <div class="card reveal">
+      <h3>Top events <span class="hint">2026</span></h3>
+      <div style="max-height:340px;overflow:auto"><table id="eventTable"></table></div>
+    </div>
+  </div>
+  <div class="card reveal" style="margin-top:14px">
+    <h3>Top 10 recited &amp; opened <span class="hint" id="top10Range"></span></h3>
+    <div class="top10grid" id="top10"></div>
+  </div>
+</section>
+
+<!-- 05 RELIABILITY -->
+<section id="reliability">
+  <div class="sechead reveal"><span class="secnum">05</span><h2>Reliability &amp; the January Storm</h2></div>
+  <p class="seclede reveal">Version 2.0.11 shipped a regression that produced 850,875 exceptions in January 2026 alone, touching 2,736 users (~18% of the base). It has been flushed out — today's run-rate is under 60/month. The lesson: gate releases on crash rate.</p>
+  <div class="grid g2">
+    <div class="card reveal">
+      <h3>app_exception events per month <span class="hint">log scale</span></h3>
+      <div class="chartbox"><canvas id="exceptionChart"></canvas></div>
+    </div>
+    <div class="card reveal">
+      <h3>2026 exceptions by app version</h3>
+      <div class="chartbox short"><canvas id="excVersionChart"></canvas></div>
+      <div class="note" id="excNote"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 AUDIENCE -->
+<section id="audience">
+  <div class="sechead reveal"><span class="secnum">06</span><h2>Audience &amp; Platform</h2></div>
+  <p class="seclede reveal">An Android-first app with a global Muslim audience anchored in India — and a striking concentration in one city worth verifying before you bet strategy on it.</p>
+  <div class="grid g3">
+    <div class="card reveal">
+      <h3>Top countries <span class="hint">2026 sessions</span></h3>
+      <div class="chartbox"><canvas id="countryChart"></canvas></div>
+    </div>
+    <div class="card reveal">
+      <h3>Top cities</h3>
+      <div class="chartbox"><canvas id="cityChart"></canvas></div>
+    </div>
+    <div class="card reveal">
+      <h3>Platform &amp; devices</h3>
+      <div class="chartbox short"><canvas id="platformChart"></canvas></div>
+      <div id="platformNotes" style="margin-top:12px;font-size:12.5px;color:var(--muted)"></div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card reveal">
+      <h3>App version adoption <span class="hint">2026 sessions</span></h3>
+      <div class="chartbox short"><canvas id="versionChart"></canvas></div>
+    </div>
+    <div class="card reveal">
+      <h3>Android OS versions <span class="hint">2026 sessions</span></h3>
+      <div class="chartbox short"><canvas id="osChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 DECISION ROOM -->
+<section id="decisions">
+  <div class="sechead reveal"><span class="secnum">07</span><h2>The Decision Room</h2></div>
+  <p class="seclede reveal">Every major signal, translated into an action with its evidence, expected impact and effort. Suggested order below.</p>
+  <div class="card reveal" style="padding:8px 12px">
+    <table class="decision" id="decisionTable"></table>
+  </div>
+</section>
+
+<!-- 08 QUALITY -->
+<section id="quality">
+  <div class="sechead reveal"><span class="secnum">08</span><h2>Data Quality &amp; Caveats</h2></div>
+  <div class="card reveal">
+    <ul class="quality" id="qualityList"></ul>
+  </div>
+</section>
+
+<footer>
+  <span>Source: Google Analytics 4 · properties/449144732 · retrieved via Composio CLI</span>
+  <span id="footGen"></span>
+</footer>
+</div>
+
+<script id="ga-data" type="application/json">__GA_DATA_JSON__</script>
+<script>
+const DATA = JSON.parse(document.getElementById('ga-data').textContent);
+const M = DATA.meta, K = DATA.kpis;
+const fmt = n => n==null?'—':n.toLocaleString('en-US');
+const pct = (n,d=1) => n==null?'—':(n*100).toFixed(d)+'%';
+const el = (tag,cls,html) => {const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;};
+
+/* meta chips */
+const chips = [
+  `Property <b>${M.property}</b>`, `Timezone <b>${M.timezone}</b>`,
+  `Range <b>${M.rangeLabel}</b>`, `Through <b>${M.dataThrough}</b>`,
+  `Generated <b>${M.generatedAt}</b>`
+];
+const mc = document.getElementById('metachips');
+chips.forEach(c=>mc.appendChild(el('span','chip',c)));
+const liveChip = el('span','chip live',`<span class="dot"></span> <b>${fmt(M.realtimeActiveUsers)}</b> users right now`);
+mc.appendChild(liveChip);
+
+/* ---------- KPI cards ---------- */
+const dec = K.dec2026, nov = K.nov2026, y = K.y2026, r = K.retention, g = K.growth;
+const TOTAL_SESS_2026 = y.sessions;
+const TOTAL_USERS_2026 = DATA.platforms.reduce((s,p)=>s+p.users,0) || 15469;
+const decUninstall = (DATA.eventTrends.app_remove.find(x=>x.ym==='202612')||{}).count || 0;
+const decExceptions = (DATA.exceptions.monthly.find(x=>x.ym==='202612')||{}).count || 0;
+const janExceptions = (DATA.exceptions.monthly.find(x=>x.ym==='202601')||{}).count || 0;
+const mom = (a,b)=> b? ((a-b)/b) : 0;
+const kpiDefs = [
+  {label:'Monthly active users · Dec', value:fmt(dec.au), delta:`<span class="${mom(dec.au,nov.au)>=0?'up':'down'}">${mom(dec.au,nov.au)>=0?'▲':'▼'} ${Math.abs(mom(dec.au,nov.au)*100).toFixed(1)}% MoM</span> · <span class="down">${((dec.au-g.peakMau)/g.peakMau*100).toFixed(0)}% vs all-time peak (${g.peakMauLabel})</span>`},
+  {label:'Sessions · Dec', value:fmt(dec.sessions), delta:`<span class="${mom(dec.sessions,nov.sessions)>=0?'up':'down'}">${mom(dec.sessions,nov.sessions)>=0?'▲':'▼'} ${Math.abs(mom(dec.sessions,nov.sessions)*100).toFixed(1)}% MoM</span> · ${fmt(y.sessions)} in 2026`},
+  {label:'Engagement rate · Dec', value:pct(dec.er), delta:`2026 avg ${pct(y.avgEr)} · engaged sessions ${fmt(dec.engSessions)}`},
+  {label:'Avg session · Dec', value:(dec.avgDur/60).toFixed(1)+'<small> min</small>', delta:`${dec.spu} sessions / user / month`},
+  {label:'New users · Dec', value:fmt(dec.nu), delta:`<span class="down">▼ ${(((dec.nu-1555)/1555)*100).toFixed(0)}% vs Feb 2026 peak</span> · ${fmt(y.newUsers)} in 2026`},
+  {label:'Retention D1 / D7 / D27', value:`${r.d1}<small>%</small>`, delta:`D7 ${r.d7}% · D27 ${r.d27}%`},
+  {label:'Install : uninstall · Dec', value:`${fmt(dec.nu)} : ${fmt(decUninstall)}`, delta:`<span class="warn">ratio ${(decUninstall/dec.nu).toFixed(2)} — churn leak</span>`},
+  {label:'Crash exceptions · Dec', value:fmt(decExceptions), delta:`<span class="up">▼ ${((1-decExceptions/janExceptions)*100).toFixed(2)}% from Jan 2026 (${fmt(janExceptions)})</span>`},
+];
+
+const kp = document.getElementById('kpis');
+kpiDefs.forEach((k,i)=>{
+  const c = el('div','kpi reveal',`<div class="label">${k.label}</div><div class="value">${k.value}</div><div class="delta">${k.delta}</div>`);
+  c.style.animationDelay = (0.05+i*0.06)+'s';
+  kp.appendChild(c);
+});
+
+/* strip */
+document.getElementById('strip').innerHTML =
+  `<span>Since launch (${g.mauStartLabel}): MAU <b>${fmt(g.mauStart)}</b> → <b>${fmt(g.mauNow)}</b> · CAGR <b>${(g.cagrAnnual*100).toFixed(1)}%</b></span>`+
+  `<span>2026 sessions <b>${fmt(y.sessions)}</b> · engaged <b>${fmt(y.engSessions)}</b></span>`+
+  `<span>2026 new users <b>${fmt(y.newUsers)}</b> · exceptions <b>${fmt(y.exceptions)}</b></span>`+
+  `<span>Peak MAU <b>${fmt(g.peakMau)}</b> (${g.peakMauLabel}) · peak sessions <b>${fmt(g.peakSessions)}</b> (${g.peakSessionsLabel})</span>`;
+
+/* ---------- insight cards ---------- */
+const insights = [
+  {n:'5.0K', t:'Growth has plateaued', p:'MAU has been flat at ~4,800–5,100 since Apr 2026. Installs fell 69% from the Feb peak (1,555 → 483/mo). The 35% CAGR since launch is over; the engine needs restarting.', tag:'RESTART ACQUISITION'},
+  {n:'Feb–Mar', t:'Ramadan is your supercycle', p:'The 2026 peaks landed inside Ramadan (MAU 6,215; 83K sessions in Mar). Ramadan 1448 starts ≈ Feb 2027 — feature slots, content drops and a push series should be planned now.', tag:'PLAN RAMADAN 1448'},
+  {n:'13.8m', t:'A loyal habit core', p:'94.7% engagement rate, 13.8-min sessions, 11.7 sessions/user/month. D27 retention plateaus at 14.6% — a committed daily-worship audience worth deepening, not just widening.', tag:'DEEPEN THE CORE'},
+  {n:'850K', t:'January storm — contained', p:'v2.0.11 caused 850,875 exceptions in one month (2,736 users affected). Run-rate is now <60/mo, but 25% of sessions still ride old builds. Install crash-rate gates.', tag:'SHIP WITH GUARDS'},
+  {n:'1.26%', t:'Notifications are asleep', p:'524K pushes delivered in 2026, only 6,604 opened. FIAM messages: 92.6% dismissed. Yet Nov\'s campaign spike (963 opens) proves the upside — segment, personalize, relaunch.', tag:'RELAUNCH PUSH'},
+];
+const ins = document.getElementById('insights');
+insights.forEach((x,i)=>{
+  const c = el('div','insight reveal',`<div class="bignum">${x.n}</div><h4>${x.t}</h4><p>${x.p}</p><span class="tag">${x.tag}</span>`);
+  c.style.animationDelay = (0.3+i*0.08)+'s';
+  ins.appendChild(c);
+});
+
+/* ---------- chart defaults ---------- */
+Chart.defaults.color = '#8fa79a';
+Chart.defaults.borderColor = 'rgba(241,233,214,.06)';
+Chart.defaults.font.family = "'Archivo', sans-serif";
+Chart.defaults.font.size = 11;
+Chart.defaults.plugins.legend.labels.boxWidth = 10;
+Chart.defaults.plugins.legend.labels.boxHeight = 10;
+Chart.defaults.plugins.legend.labels.padding = 14;
+Chart.defaults.plugins.tooltip.backgroundColor = '#15271e';
+Chart.defaults.plugins.tooltip.borderColor = 'rgba(212,175,55,.35)';
+Chart.defaults.plugins.tooltip.borderWidth = 1;
+Chart.defaults.plugins.tooltip.titleColor = '#e8c56b';
+Chart.defaults.plugins.tooltip.bodyColor = '#f1e9d6';
+Chart.defaults.plugins.tooltip.padding = 10;
+const GOLD='#d4af37', GOLDS='#e8c56b', TEAL='#2dd4bf', CREAM='#f1e9d6', ROSE='#fb7185', AMBER='#fbbf24', SAGE='#86efac', SKY='#7dd3fc';
+const gridCfg = {color:'rgba(241,233,214,.05)'};
+
+/* Ramadan band plugin */
+const ramadanBand = {
+  id:'ramadanBand',
+  afterDraw(chart, args, opts){
+    if(!opts || !opts.labels) return;
+    const {ctx, chartArea:{top,bottom}, scales:{x}} = chart;
+    opts.labels.forEach(([from,to,label])=>{
+      const i1 = chart.data.labels.indexOf(from), i2 = chart.data.labels.indexOf(to);
+      if(i1<0||i2<0) return;
+      const x1 = x.getPixelForValue(i1), x2 = x.getPixelForValue(i2);
+      ctx.save();
+      ctx.fillStyle = 'rgba(212,175,55,.07)';
+      ctx.fillRect(x1-8, top, x2-x1+16, bottom-top);
+      ctx.strokeStyle='rgba(212,175,55,.3)'; ctx.setLineDash([4,4]);
+      ctx.strokeRect(x1-8, top, x2-x1+16, bottom-top);
+      ctx.setLineDash([]);
+      ctx.fillStyle='rgba(232,197,107,.8)'; ctx.font='10px "Spline Sans Mono", monospace';
+      ctx.textAlign='center'; ctx.fillText(label,(x1+x2)/2, top+14);
+      ctx.restore();
+    });
+  }
+};
+
+/* ---------- 01 monthly chart ---------- */
+const months = DATA.monthly;
+new Chart(document.getElementById('monthlyChart'), {
+  data:{
+    labels: months.map(m=>m.label),
+    datasets:[
+      {type:'bar', label:'Sessions', data:months.map(m=>m.sessions), backgroundColor:'rgba(45,212,191,.35)', borderColor:'rgba(45,212,191,.7)', borderWidth:1, borderRadius:3, yAxisID:'y', order:3},
+      {type:'line', label:'Active users', data:months.map(m=>m.au), borderColor:GOLDS, backgroundColor:'rgba(212,175,55,.12)', fill:true, tension:.35, pointRadius:2, pointHoverRadius:5, borderWidth:2, yAxisID:'y1', order:1},
+      {type:'line', label:'New users', data:months.map(m=>m.nu), borderColor:ROSE, borderDash:[5,4], tension:.35, pointRadius:0, pointHoverRadius:4, borderWidth:1.6, yAxisID:'y1', order:2},
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+    scales:{
+      y:{position:'left', grid:gridCfg, ticks:{callback:v=>v>=1000?(v/1000)+'K':v}, title:{display:true,text:'Sessions'}},
+      y1:{position:'right', grid:{display:false}, ticks:{callback:v=>v>=1000?(v/1000)+'K':v}, title:{display:true,text:'Users'}},
+      x:{grid:{display:false}, ticks:{maxRotation:60, autoSkip:true, maxTicksLimit:16}}
+    },
+    plugins:{
+      ramadanBand:{labels:[['Feb 26','Mar 26','Ramadan 1447']]},
+      tooltip:{callbacks:{afterBody:(items)=>{
+        const m = months[items[0].dataIndex];
+        return [`ER ${(m.er*100).toFixed(1)}% · avg ${(m.avgDur/60).toFixed(1)} min`, `${m.spu} sessions/user · ${m.vps} views/session`];
+      }}}
+    }
+  },
+  plugins:[ramadanBand]
+});
+
+/* growth notes */
+const notes = [
+  `<b style="color:var(--cream)">Launch → plateau.</b> MAU grew from ${fmt(g.mauStart)} (${g.mauStartLabel}) to ${fmt(g.mauNow)} (${g.mauNowLabel}) — a ${(g.cagrAnnual*100).toFixed(0)}%/yr CAGR — but 2026 is flat: Feb peaked at ${fmt(g.peakMau)} and Dec sits ${((g.peakMau-dec.au)/g.peakMau*100).toFixed(0)}% below it.`,
+  `<b style="color:var(--cream)">Seasonality is real.</b> Feb–Mar 2026 (Ramadan) delivered the year's highest MAU and sessions. The Mar 2026 session peak (${fmt(g.peakSessions)}) is the number to beat next Ramadan.`,
+  `<b style="color:var(--cream)">Install drought.</b> New users: 1,362 (Jan) → 1,555 (Feb) → 400–600/mo since Apr. With ~52% uninstall:install ratio in Dec, the base is treading water.`,
+  `<b style="color:var(--cream)">Depth is compensating.</b> Sessions/user climbed to ~11.7/mo and engagement holds at ~95% — existing users use the app more, even as acquisition cools.`
+];
+document.getElementById('growthNotes').innerHTML = notes.map(n=>`<div>${n}</div>`).join('');
+
+/* ---------- 01b daily chart ---------- */
+const daily = DATA.daily2026;
+let dailyRange = 30, dailyMetric = 'au';
+const dailyChart = new Chart(document.getElementById('dailyChart'), {
+  type:'line',
+  data:{labels:[], datasets:[{label:'', data:[], borderColor:GOLDS, backgroundColor:'rgba(212,175,55,.12)', fill:true, tension:.3, pointRadius:0, pointHoverRadius:4, borderWidth:2}]},
+  options:{
+    responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+    scales:{y:{grid:gridCfg}, x:{grid:{display:false}, ticks:{maxRotation:0, autoSkip:true, maxTicksLimit:12}}},
+    plugins:{tooltip:{callbacks:{label:(c)=>{
+      const v=c.parsed.y;
+      return dailyMetric==='er' ? ` Engagement rate ${(v*100).toFixed(1)}%` :
+             dailyMetric==='dur' ? ` ${(v/60).toFixed(1)} min avg session` :
+             ` ${c.dataset.label}: ${fmt(Math.round(v))}`;
+    }}}}
+  }
+});
+function refreshDaily(){
+  const slice = daily.slice(-dailyRange);
+  const m = dailyMetric;
+  dailyChart.data.labels = slice.map(d=>d.d.slice(5));
+  const ds = dailyChart.data.datasets[0];
+  ds.label = m==='au'?'Active users':m==='sessions'?'Sessions':m==='er'?'Engagement rate':'Avg session (min)';
+  ds.data = slice.map(d=> m==='er'? d.er : m==='dur'? d.dur : d[m]);
+  dailyChart.options.scales.y.beginAtZero = (m!=='er');
+  dailyChart.update();
+}
+refreshDaily();
+document.querySelectorAll('[data-range]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-range]').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); dailyRange=+b.dataset.range; refreshDaily();
+}));
+document.querySelectorAll('[data-metric]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-metric]').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); dailyMetric=b.dataset.metric; refreshDaily();
+}));
+
+/* ---------- 02 retention ---------- */
+const rc = DATA.retentionCurve;
+new Chart(document.getElementById('retentionChart'), {
+  type:'line',
+  data:{labels:rc.map(x=>'D'+x.day), datasets:[{
+    label:'% of cohort active', data:rc.map(x=>x.pct),
+    borderColor:GOLDS, backgroundColor:(ctx)=>{
+      const g=ctx.chart.ctx.createLinearGradient(0,0,0,320);
+      g.addColorStop(0,'rgba(212,175,55,.30)'); g.addColorStop(1,'rgba(212,175,55,0)');
+      return g;},
+    fill:true, tension:.3, pointRadius:2.5, pointHoverRadius:5, borderWidth:2}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    scales:{y:{grid:gridCfg, ticks:{callback:v=>v+'%'}, suggestedMax:40}, x:{grid:{display:false}}},
+    plugins:{tooltip:{callbacks:{label:(c)=>` ${c.parsed.y}% · ${fmt(rc[c.dataIndex].users)} users`}}}}
+});
+const rstats = [
+  ['D1', r.d1, 'Day-1 return rate — healthy for a utility app; the daily-prayer hook works.'],
+  ['D7', r.d7, 'Week-1: about half of D1 returners stick. A streak/reminder nudge here is the cheapest win.'],
+  ['D14', r.d14, 'Curve is flattening — the remaining users are the habit core.'],
+  ['D27', r.d27, 'Month-long retention plateau ≈ 15%: roughly 1 in 7 new users becomes a durable daily user.'],
+];
+document.getElementById('retentionStats').innerHTML = rstats.map(([k,v,note])=>
+  `<div style="display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--line-soft);padding-bottom:10px">
+     <span style="font-family:'Spline Sans Mono',monospace;color:var(--gold);min-width:38px">${k}</span>
+     <span style="font-family:'Fraunces',serif;font-size:26px;font-weight:600;min-width:74px">${v}%</span>
+     <span style="font-size:12.3px;color:var(--muted)">${note}</span>
+   </div>`).join('');
+
+/* ---------- 03 channels ---------- */
+const chanOrder = ['Direct','Organic Search','Mobile Push Notifications','Unassigned'];
+const chans = chanOrder.map(n=>DATA.channels.find(c=>c.name===n)).filter(Boolean);
+const chanColors = [GOLDS, TEAL, ROSE, 'rgba(143,167,154,.4)'];
+new Chart(document.getElementById('channelChart'), {
+  type:'doughnut',
+  data:{labels:chans.map(c=>c.name), datasets:[{data:chans.map(c=>c.sessions), backgroundColor:chanColors, borderColor:'#0a120e', borderWidth:2, hoverOffset:6}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+    plugins:{legend:{display:false}, tooltip:{callbacks:{label:(c)=>{
+      const ch=chans[c.dataIndex];
+      return ` ${fmt(ch.sessions)} sessions (${(ch.sessions/TOTAL_SESS_2026*100).toFixed(1)}%) · ER ${(ch.er*100).toFixed(1)}%`;
+    }}}}}
+});
+document.getElementById('channelLegend').innerHTML = chans.map((c,i)=>
+  `<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px solid var(--line-soft)">
+     <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${chanColors[i]};margin-right:8px"></span>${c.name}</span>
+     <span style="font-family:'Spline Sans Mono',monospace;color:var(--muted)">${fmt(c.sessions)} · ${(c.sessions/TOTAL_SESS_2026*100).toFixed(1)}%</span>
+   </div>`).join('') +
+  `<div class="note">"Unassigned" is an attribution artifact (see Data Quality) — its session metrics are not meaningful.</div>`;
+
+/* installs vs uninstalls */
+const et = DATA.eventTrends;
+new Chart(document.getElementById('installChart'), {
+  type:'bar',
+  data:{labels:et.first_open.map(x=>x.label), datasets:[
+    {label:'Installs (first_open)', data:et.first_open.map(x=>x.count), backgroundColor:'rgba(134,239,172,.55)', borderRadius:3},
+    {label:'Uninstalls (app_remove)', data:et.app_remove.map(x=>x.count), backgroundColor:'rgba(251,113,133,.55)', borderRadius:3},
+  ]},
+  options:{responsive:true,maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+    scales:{y:{grid:gridCfg}, x:{grid:{display:false},ticks:{maxRotation:60,autoSkip:true,maxTicksLimit:16}}},
+    plugins:{tooltip:{callbacks:{afterBody:(items)=>{
+      const i=items[0].dataIndex;
+      const net=et.first_open[i].count-et.app_remove[i].count;
+      return [`Net: ${net>=0?'+':''}${fmt(net)}`];
+    }}}}
+  }
+});
+
+/* sources table */
+const st = document.getElementById('sourceTable');
+st.innerHTML = `<tr><th>Source / medium</th><th class="num">Sessions</th><th class="num">Users</th><th class="num">New users</th><th class="num">ER</th></tr>` +
+  DATA.sources.map(s=>`<tr><td>${s.name}</td><td class="num">${fmt(s.sessions)}</td><td class="num">${fmt(s.users)}</td><td class="num">${fmt(s.newUsers)}</td><td class="num">${pct(s.er)}</td></tr>`).join('');
+
+/* notif chart */
+new Chart(document.getElementById('notifChart'), {
+  type:'line',
+  data:{labels:et.notification_open.map(x=>x.label), datasets:[{
+    label:'notification_open', data:et.notification_open.map(x=>x.count),
+    borderColor:SKY, backgroundColor:'rgba(125,211,252,.10)', fill:true, tension:.35, pointRadius:1.5, borderWidth:1.8}]},
+  options:{responsive:true,maintainAspectRatio:false, scales:{y:{grid:gridCfg,beginAtZero:true}, x:{grid:{display:false},ticks:{maxRotation:60,autoSkip:true,maxTicksLimit:12}}}}
+});
+const N = DATA.notifications;
+document.getElementById('notifNote').innerHTML =
+  `2026: <b style="color:var(--cream)">${fmt(N.received)}</b> delivered → <b style="color:var(--cream)">${fmt(N.opened)}</b> opened (<span class="warn">${pct(N.openRate,2)}</span>). Nov 2026 spike: ${fmt(et.notification_open.find(x=>x.ym==='202611')?.count||0)} opens — campaign upside is proven.`;
+
+/* ---------- 04 screens & events ---------- */
+const topScreens = DATA.screens.filter(s=>s.name!=='(not set)').slice(0,12);
+new Chart(document.getElementById('screenChart'), {
+  type:'bar',
+  data:{labels:topScreens.map(s=>s.name), datasets:[
+    {label:'Screen views', data:topScreens.map(s=>s.views), backgroundColor:'rgba(212,175,55,.55)', borderRadius:3},
+    {label:'Users', data:topScreens.map(s=>s.users), backgroundColor:'rgba(45,212,191,.45)', borderRadius:3},
+  ]},
+  options:{indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{grid:gridCfg, ticks:{callback:v=>v>=1000?(v/1000)+'K':v}}, y:{grid:{display:false}}},
+    plugins:{tooltip:{callbacks:{afterBody:(items)=>{
+      const s=topScreens[items[0].dataIndex];
+      return [`${(s.views/DATA.quality.totalScreenViews*100).toFixed(1)}% of all attributed views`];
+    }}}}}
+});
+const etab = document.getElementById('eventTable');
+const evIcons = {app_lifecycle:'⚙', user_engagement:'⚙', level_navigation:'⚙', screen_view:'⚙', select_content:'◆', title_consumed:'◆',
+  app_exception:'▲', notification_receive:'✉', notification_open:'✉', notification_dismiss:'✉', fiam_impression:'◈', fiam_dismiss:'◈',
+  first_open:'⊕', app_remove:'⊖', share_button_clicked:'↗', app_session_start:'⚙', session_start:'⚙', app_session_end:'⚙'};
+etab.innerHTML = `<tr><th>Event</th><th class="num">Count</th><th class="num">Users</th><th class="num">% users</th></tr>` +
+  DATA.events.slice(0,18).map(e=>{
+    const auto = ['app_lifecycle','user_engagement','level_navigation','screen_view','background_availability_check','app_session_end','user_session_start','session_end','app_session_start','session_start','performance_metric','navigation','service_initialization','os_update','app_update','notification_foreground','push_notification','app_clear_data'].includes(e.name);
+    const cls = e.name==='app_exception'?'bad':(e.name.startsWith('fiam')||e.name==='notification_dismiss')?'mid':'';
+    return `<tr><td>${evIcons[e.name]||'·'} ${e.name} ${auto?'<span style="color:var(--muted2);font-size:10px">auto</span>':''}</td>
+      <td class="num">${fmt(e.count)}</td><td class="num">${fmt(e.users)}</td>
+      <td class="num">${cls?`<span class="pill ${cls}">${(e.users/TOTAL_USERS_2026*100).toFixed(1)}%</span>`:(e.users/TOTAL_USERS_2026*100).toFixed(1)+'%'}</td></tr>`;
+  }).join('');
+
+/* ---------- 05 exceptions ---------- */
+const exc = DATA.exceptions.monthly;
+new Chart(document.getElementById('exceptionChart'), {
+  type:'line',
+  data:{labels:exc.map(x=>x.label), datasets:[{
+    label:'app_exception events', data:exc.map(x=>x.count),
+    borderColor:ROSE, backgroundColor:'rgba(251,113,133,.12)', fill:true, tension:.3, pointRadius:2, borderWidth:2}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    scales:{y:{type:'logarithmic', grid:gridCfg, ticks:{callback:v=>{const l=Math.log10(v); return Number.isInteger(l)? (v>=1e6?(v/1e6)+'M':v>=1e3?(v/1e3)+'K':v):''}}}, x:{grid:{display:false},ticks:{maxRotation:60,autoSkip:true,maxTicksLimit:16}}},
+    plugins:{tooltip:{callbacks:{label:(c)=>` ${fmt(c.parsed.y)} exceptions`}}}}
+});
+new Chart(document.getElementById('excVersionChart'), {
+  type:'bar',
+  data:{labels:DATA.exceptions.byVersion.map(v=>v.name), datasets:[{
+    label:'2026 exceptions', data:DATA.exceptions.byVersion.map(v=>v.count),
+    backgroundColor:DATA.exceptions.byVersion.map(v=>v.count>100000?'rgba(251,113,133,.6)':'rgba(212,175,55,.5)'), borderRadius:3}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    scales:{x:{type:'logarithmic',grid:gridCfg},y:{grid:{display:false}}},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:(c)=>` ${fmt(c.parsed.x)} exceptions · ${fmt(DATA.exceptions.byVersion[c.dataIndex].users)} users`}}}}
+});
+document.getElementById('excNote').innerHTML =
+  `98.9% of 2026 exceptions came from <b style="color:var(--cream)">v2.0.11</b> (${fmt(DATA.exceptions.byVersion[0].count)}). Current builds (2.0.15/2.0.16) run clean. Worst OS surfaces: Android 13–16.`;
+
+/* ---------- 06 audience ---------- */
+new Chart(document.getElementById('countryChart'), {
+  type:'bar',
+  data:{labels:DATA.countries.slice(0,10).map(c=>c.name), datasets:[{
+    data:DATA.countries.slice(0,10).map(c=>c.sessions),
+    backgroundColor:'rgba(212,175,55,.55)', borderRadius:3}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    scales:{x:{grid:gridCfg,ticks:{callback:v=>v>=1000?(v/1000)+'K':v}},y:{grid:{display:false}}},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:(c)=>{
+      const co=DATA.countries[c.dataIndex];
+      return ` ${fmt(co.sessions)} sessions · ${(co.sessions/TOTAL_SESS_2026*100).toFixed(1)}% · ER ${(co.er*100).toFixed(1)}%`;
+    }}}}}
+});
+new Chart(document.getElementById('cityChart'), {
+  type:'bar',
+  data:{labels:DATA.cities.slice(0,10).map(c=>c.name), datasets:[{
+    data:DATA.cities.slice(0,10).map(c=>c.sessions),
+    backgroundColor:'rgba(45,212,191,.5)', borderRadius:3}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    scales:{x:{grid:gridCfg,ticks:{callback:v=>v>=1000?(v/1000)+'K':v}},y:{grid:{display:false}}},
+    plugins:{legend:{display:false}}}
+});
+const plats = DATA.platforms;
+new Chart(document.getElementById('platformChart'), {
+  type:'doughnut',
+  data:{labels:plats.map(p=>p.name), datasets:[{data:plats.map(p=>p.sessions),
+    backgroundColor:[SAGE, ROSE, SKY], borderColor:'#0a120e', borderWidth:2}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'58%',
+    plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:(c)=>` ${fmt(c.parsed)} sessions (${(c.parsed/TOTAL_SESS_2026*100).toFixed(2)}%)`}}}}
+});
+document.getElementById('platformNotes').innerHTML =
+  `Android carries <b style="color:var(--cream)">99.5%</b> of sessions. iOS is effectively invisible (${fmt(plats.find(p=>p.name==='iOS')?.sessions||0)} sessions, 94 users) — treat it as a strategic decision, not a metric. Tablets (${fmt(DATA.devices.find(d=>d.name==='tablet')?.sessions||0)} sessions) align with the TV-mode feature.`;
+
+new Chart(document.getElementById('versionChart'), {
+  type:'bar',
+  data:{labels:DATA.appVersions.slice(0,9).map(v=>v.name), datasets:[{
+    data:DATA.appVersions.slice(0,9).map(v=>v.sessions),
+    backgroundColor:DATA.appVersions.slice(0,9).map((v,i)=>i===0?'rgba(134,239,172,.6)':'rgba(212,175,55,.45)'), borderRadius:3}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    scales:{x:{grid:gridCfg,ticks:{callback:v=>v>=1000?(v/1000)+'K':v}},y:{grid:{display:false}}},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:(c)=>{
+      const v=DATA.appVersions[c.dataIndex];
+      return ` ${fmt(v.sessions)} sessions (${(v.sessions/TOTAL_SESS_2026*100).toFixed(1)}%) · ${fmt(v.users)} users`;
+    }}}}}
+});
+new Chart(document.getElementById('osChart'), {
+  type:'bar',
+  data:{labels:DATA.osVersions.slice(0,9).map(v=>v.name), datasets:[{
+    data:DATA.osVersions.slice(0,9).map(v=>v.sessions),
+    backgroundColor:'rgba(125,211,252,.45)', borderRadius:3}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    scales:{x:{grid:gridCfg,ticks:{callback:v=>v>=1000?(v/1000)+'K':v}},y:{grid:{display:false}}},
+    plugins:{legend:{display:false}}}
+});
+
+/* ---------- 07 decision room ---------- */
+const decisions = [
+  ['Restart the acquisition engine','Installs −69% from Feb peak; google-play/organic is the only real channel (150K sessions, 6.4K new users in 2026).','ASO refresh (keywords: duas, aamaal, quran, tasbeeh), store screenshots/feature graphic, rating prompt after positive engagement moments.','High','Medium'],
+  ['Plan Ramadan 1448 now (≈ Feb 2027)','Ramadan 1447 drove the 2026 peaks: MAU 6,215, 83K sessions. Seasonality is your biggest lever.','Content drops (30-dua series), home-screen widget push, notification series, store feature request — all timed to the crescent.','High','Medium'],
+  ['Relaunch push, kill FIAM','1.26% push open rate on 524K sends; FIAM 92.6% dismissed; yet a Nov campaign hit 963 opens. Notification-channel sessions convert at 96.5% ER.','Segment by usage (active/lapsed), personalize by liked categories, frequency-cap, A/B send times. Retire or rebuild FIAM templates.','High','Low'],
+  ['Convert D1 → D7 with habit mechanics','D1 33.6% → D7 18.7%: half of day-1 returners vanish in week one.','Streaks, daily-dua widget, tasbeeh reminder, "continue where you left off" — the plateau at D27 (14.6%) shows the core is there.','High','Medium'],
+  ['Stop the churn leak','Dec uninstall:install ratio ≈ 0.52; 11.8K uninstalls over 30 months.','Lapsed-user win-back push (7/30 days), uninstall-survey insight, review-response program on Play Store.','Medium','Low'],
+  ['Repay the tracking debt','36% of screen views are "(not set)"/"unknown"; /page (634K views) is a WebView black box.','Instrument screen_class on every screen incl. WebView; validate before scaling content decisions on this data.','High (indirect)','Medium'],
+  ['Ship with crash guards','Jan 2026: v2.0.11 → 850K exceptions, 2,736 users affected; took ~9 months to flush. 25% of sessions still on old builds.','Staged rollouts with auto-halt on crash-rate spikes; force-update path for builds older than N versions; regression tests on Android 13–16.','Medium','Low'],
+  ['Decide on iOS','iOS = 0.5% of sessions (94 users). Either it\'s a bug/tracking gap or the iOS audience is genuinely absent.','Verify Firebase iOS setup first; if real, weigh App Store investment vs Android+Web focus. Don\'t leave it ambiguous.','Medium','Unknown'],
+  ['Expand beyond the India anchor','India = 88% of sessions; Ahmedabad alone = 40% (verify it isn\'t test traffic). Iraq, UAE, KSA, Australia form the next tier.','Arabic/Urdu localization, country-specific Ramadan campaigns, Play Store country listings. Confirm Ahmedabad data first.','Medium','Medium'],
+  ['Double down on the proven core loop','subCategories (568K views, 4K users) + verses (143K) + Quran (87K) are the habit; TV mode (374 users) is an emerging differentiator.','Deepen category content, cross-link Quran↔duas, market TV mode to the tablet/Android-TV niche.','Medium','Low'],
+];
+const dt = document.getElementById('decisionTable');
+dt.innerHTML = `<tr><th>#</th><th>Action &amp; evidence</th><th style="width:34%">How</th><th>Impact</th><th>Effort</th></tr>` +
+  decisions.map((d,i)=>`<tr>
+    <td>${String(i+1).padStart(2,'0')}</td>
+    <td><div class="action">${d[0]}</div><div class="evidence">${d[1]}</div></td>
+    <td style="color:var(--muted);font-size:12.5px">${d[2]}</td>
+    <td>${d[3].startsWith('High')?'<span class="pill good">High</span>':d[3].startsWith('Medium')?'<span class="pill mid">Medium</span>':`<span class="pill">${d[3]}</span>`}</td>
+    <td>${d[4].startsWith('Low')?'<span class="pill good">Low</span>':d[4].startsWith('Medium')?'<span class="pill mid">Medium</span>':`<span class="pill">${d[4]}</span>`}</td>
+  </tr>`).join('');
+
+/* ---------- 08 quality ---------- */
+const q = DATA.quality;
+document.getElementById('qualityList').innerHTML = [
+  `<b>Unattributed screens.</b> ${fmt(q.unattributedScreenViews)} of ${fmt(q.totalScreenViews)} screen views (${pct(q.unattributedShare,0)}) carry no screen name — mostly "(not set)" and "unknown". Content conclusions rest on the attributed ~64%.`,
+  `<b>"Unassigned" channel artifact.</b> 10,146 users, 782 sessions, 0.26% engagement rate and 14.4-hour "sessions" — an attribution gap at app start, not real behavior. Excluded from insights.`,
+  `<b>City concentration.</b> Ahmedabad = 40.4% of all 2026 sessions. Verify whether this reflects real user concentration, heavy personal/testing usage, or a device-farm artifact before making geo bets.`,
+  `<b>Jan–Feb 2026 inflation.</b> Screen views (1.29M / 0.71M) and events (17.1M / 8.3M) that month are crash-loop artifacts of v2.0.11. Use Mar 2026+ as the clean baseline for view/event metrics; sessions and users are unaffected.`,
+  `<b>MAU is not additive.</b> Active users are de-duplicated per period; monthly figures cannot be summed. 2026 totals above sum sessions/users-installs, not MAU.`,
+  `<b>Freshness.</b> Data through ${M.dataThrough} (generated ${M.generatedAt}); GA4 Standard processing can lag a few hours for same-day data. Realtime figure (${fmt(M.realtimeActiveUsers)} users) was captured at generation time.`,
+].map(x=>`<li>${x}</li>`).join('');
+
+/* ---------- top-10 recited & opened ---------- */
+const TC = DATA.top_content;
+document.getElementById('top10Range').textContent = TC.rangeLabel;
+const T10_LABELS = {ziyarat:'Ziyarat', duas:'Duas', namaz:'Namaz & prayers', surahs:'Surahs & ayat'};
+const rankRows = (arr)=>{
+  const max = arr[0] ? arr[0].v : 1;
+  return arr.map((x,i)=>`<div class="rankrow">
+    <span class="rk">${i+1}</span>
+    <div class="tt">
+      <div class="gu" title="${x.t}">${x.t}</div>
+      ${x.en?`<div class="en" title="${x.en}">${x.en}</div>`:''}
+      <div class="rb" style="width:${Math.max(6,Math.round(x.v/max*100))}%"></div>
+    </div>
+    <span class="ct">${fmt(x.v)}</span>
+  </div>`).join('');
+};
+document.getElementById('top10').innerHTML =
+  Object.entries(T10_LABELS).map(([k,label])=>`<div class="subcard"><h4>${label}<span class="hint">opens</span></h4>${rankRows(TC.lists[k])}</div>`).join('')+
+  `<div class="subcard gapcard"><h4>Favourites — not instrumented</h4>
+    <p>Only <b>${fmt(TC.fav.events)}</b> favourite events in the app's entire history (<code>added_favourites</code>), with no item parameters — yet <b>${fmt(TC.fav.screenUsers)}</b> users opened the /favourites screen in 2026. Favourites are stored device-locally; nothing syncs to GA4.</p>
+    <p><b>Fix:</b> log <code>added_favourites</code> with <code>title</code> + <code>type</code> params (both already-registered custom dimensions) on every save/unsave.</p>
+  </div>
+  <div class="subcard gapcard"><h4>Audio plays — not instrumented</h4>
+    <p>The CMS catalogue holds <b>${TC.audio.playlistItems}</b> playlist recitations + <b>${TC.audio.recordings}</b> category recordings, but GA4 has no audio event or type — recitation listens are indistinguishable from text opens.</p>
+    <p><b>Fix:</b> log <code>audio_play</code> / <code>audio_complete</code> with <code>title</code>, <code>reciter</code> and <code>type=audio</code>.</p>
+  </div>`;
+
+document.getElementById('footGen').textContent = `Generated ${M.generatedAt} · property ${M.propertyId}`;
+</script>
+</body>
+</html>

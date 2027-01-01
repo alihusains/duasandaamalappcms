@@ -1,0 +1,630 @@
+{
+  "successful": true,
+  "data": {
+    "dimensionHeaders": [
+      {
+        "name": "city"
+      }
+    ],
+    "kind": "analyticsData#runReport",
+    "metadata": {
+      "currencyCode": "USD",
+      "timeZone": "Etc/GMT-4"
+    },
+    "metricHeaders": [
+      {
+        "name": "sessions",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "activeUsers",
+        "type": "TYPE_INTEGER"
+      }
+    ],
+    "rowCount": 1552,
+    "rows": [
+      {
+        "dimensionValues": [
+          {
+            "value": "Ahmedabad"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "283094"
+          },
+          {
+            "value": "9450"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Rajkot"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "74276"
+          },
+          {
+            "value": "4029"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Mumbai"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "47092"
+          },
+          {
+            "value": "1285"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Vadodara"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "42857"
+          },
+          {
+            "value": "3085"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Surat"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "41753"
+          },
+          {
+            "value": "4419"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "(not set)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "32853"
+          },
+          {
+            "value": "3840"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Bhavnagar"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "28733"
+          },
+          {
+            "value": "1496"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Jamnagar"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "15107"
+          },
+          {
+            "value": "1759"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Pune"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "10180"
+          },
+          {
+            "value": "489"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Talaja"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6885"
+          },
+          {
+            "value": "241"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Dubai"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6340"
+          },
+          {
+            "value": "304"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Bengaluru"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5435"
+          },
+          {
+            "value": "220"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Junagadh"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "4514"
+          },
+          {
+            "value": "1039"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Najaf"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "4343"
+          },
+          {
+            "value": "651"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Mahuva"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3999"
+          },
+          {
+            "value": "568"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Dar es Salaam"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3938"
+          },
+          {
+            "value": "100"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Karachi"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3723"
+          },
+          {
+            "value": "55"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Muscat"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3538"
+          },
+          {
+            "value": "75"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Kinshasa"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3425"
+          },
+          {
+            "value": "130"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Tehran"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3151"
+          },
+          {
+            "value": "165"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Nagpur"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3114"
+          },
+          {
+            "value": "214"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Sydney"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2831"
+          },
+          {
+            "value": "58"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Melbourne"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2726"
+          },
+          {
+            "value": "59"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Antananarivo"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2700"
+          },
+          {
+            "value": "80"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Gandhidham"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2677"
+          },
+          {
+            "value": "811"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Palanpur"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2659"
+          },
+          {
+            "value": "346"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Baghdad"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2652"
+          },
+          {
+            "value": "483"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "London"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2644"
+          },
+          {
+            "value": "61"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Morbi"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2555"
+          },
+          {
+            "value": "712"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Luanda"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2507"
+          },
+          {
+            "value": "83"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Hyderabad"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2000"
+          },
+          {
+            "value": "238"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Navi Mumbai"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1990"
+          },
+          {
+            "value": "109"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Bhuj"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1866"
+          },
+          {
+            "value": "677"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Jeddah"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1834"
+          },
+          {
+            "value": "215"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Lubumbashi"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1784"
+          },
+          {
+            "value": "66"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Idar"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1773"
+          },
+          {
+            "value": "124"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Dholka"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1681"
+          },
+          {
+            "value": "121"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Mira Bhayandar"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1525"
+          },
+          {
+            "value": "75"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Adelaide"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1471"
+          },
+          {
+            "value": "51"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Porbandar"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1445"
+          },
+          {
+            "value": "492"
+          }
+        ]
+      }
+    ]
+  },
+  "error": null,
+  "logId": "log_Y1-pE9Ww_ats"
+}

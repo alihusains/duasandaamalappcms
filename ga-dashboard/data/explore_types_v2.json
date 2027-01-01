@@ -1,0 +1,70 @@
+{
+  "successful": true,
+  "data": {
+    "dimensionHeaders": [
+      {
+        "name": "customEvent:type"
+      }
+    ],
+    "kind": "analyticsData#runReport",
+    "metadata": {
+      "currencyCode": "USD",
+      "dataTruncationReasons": [
+        {
+          "dataTruncationDateRanges": [
+            {
+              "endDate": "2024-07-13",
+              "startDate": "2024-07-01"
+            }
+          ],
+          "dataTruncationType": "DATA_TRUNCATION_TYPE_DATE_RANGE"
+        },
+        {
+          "dataTruncationDateRanges": [
+            {
+              "endDate": "2024-07-13",
+              "startDate": "2024-07-01"
+            }
+          ],
+          "dataTruncationType": "DATA_TRUNCATION_TYPE_DATE_RANGE"
+        }
+      ],
+      "timeZone": "Etc/GMT-4"
+    },
+    "metricHeaders": [
+      {
+        "name": "eventCount",
+        "type": "TYPE_INTEGER"
+      }
+    ],
+    "rowCount": 2,
+    "rows": [
+      {
+        "dimensionValues": [
+          {
+            "value": "(not set)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1026097"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": ""
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "69"
+          }
+        ]
+      }
+    ]
+  },
+  "error": null,
+  "logId": "log_i5bYqY3yOehE"
+}

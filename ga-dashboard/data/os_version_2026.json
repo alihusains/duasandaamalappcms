@@ -1,0 +1,405 @@
+{
+  "successful": true,
+  "data": {
+    "dimensionHeaders": [
+      {
+        "name": "operatingSystemWithVersion"
+      }
+    ],
+    "kind": "analyticsData#runReport",
+    "metadata": {
+      "currencyCode": "USD",
+      "timeZone": "Etc/GMT-4"
+    },
+    "metricHeaders": [
+      {
+        "name": "sessions",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "activeUsers",
+        "type": "TYPE_INTEGER"
+      }
+    ],
+    "rowCount": 70,
+    "rows": [
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 15"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "184056"
+          },
+          {
+            "value": "4487"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 16"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "179300"
+          },
+          {
+            "value": "4604"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 13"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "97849"
+          },
+          {
+            "value": "1822"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 14"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "92959"
+          },
+          {
+            "value": "2065"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 12"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "53764"
+          },
+          {
+            "value": "1217"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 11"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "45359"
+          },
+          {
+            "value": "1139"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 10"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "30205"
+          },
+          {
+            "value": "588"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 17"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "10179"
+          },
+          {
+            "value": "790"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 9"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "7852"
+          },
+          {
+            "value": "234"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 8.1.0"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5040"
+          },
+          {
+            "value": "157"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "iOS 18.5"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "490"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "iOS 16.7.16"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "326"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "iOS 18.1"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "325"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 7.0"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "180"
+          },
+          {
+            "value": "20"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "iOS 26.1"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "150"
+          },
+          {
+            "value": "12"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "iOS 18.6.2"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "147"
+          },
+          {
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "iOS 17.6.1"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "132"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "iOS 26.5"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "132"
+          },
+          {
+            "value": "11"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 8.0.0"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "128"
+          },
+          {
+            "value": "11"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "iOS 16.7.14"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "128"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "iOS 17.4.1"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "125"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "iOS 26.3"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "121"
+          },
+          {
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "iOS 26.2"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "116"
+          },
+          {
+            "value": "12"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "iOS 17.5.1"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "108"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 7.1.1"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "99"
+          },
+          {
+            "value": "9"
+          }
+        ]
+      }
+    ]
+  },
+  "error": null,
+  "logId": "log_ic-EO-Kn3sDx"
+}

@@ -1,0 +1,9 @@
+{
+  "successful": false,
+  "data": {
+    "message": "API request failed with status 400. Invalid JSON payload received. Unknown name \"filters\" at 'dimension_filter.or_group': Cannot find field.",
+    "status_code": 400
+  },
+  "error": "API request failed with status 400. Invalid JSON payload received. Unknown name \"filters\" at 'dimension_filter.or_group': Cannot find field.",
+  "logId": "log_hYfvH7e3nzSc"
+}

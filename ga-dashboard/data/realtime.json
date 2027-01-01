@@ -1,0 +1,24 @@
+{
+  "successful": true,
+  "data": {
+    "kind": "analyticsData#runRealtimeReport",
+    "metricHeaders": [
+      {
+        "name": "activeUsers",
+        "type": "TYPE_INTEGER"
+      }
+    ],
+    "rowCount": 1,
+    "rows": [
+      {
+        "metricValues": [
+          {
+            "value": "80"
+          }
+        ]
+      }
+    ]
+  },
+  "error": null,
+  "logId": "log_XOr72RWHO3zV"
+}

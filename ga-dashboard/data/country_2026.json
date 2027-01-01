@@ -1,0 +1,1114 @@
+{
+  "successful": true,
+  "data": {
+    "dimensionHeaders": [
+      {
+        "name": "country"
+      }
+    ],
+    "kind": "analyticsData#runReport",
+    "metadata": {
+      "currencyCode": "USD",
+      "timeZone": "Etc/GMT-4"
+    },
+    "metricHeaders": [
+      {
+        "name": "sessions",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "activeUsers",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "engagementRate",
+        "type": "TYPE_FLOAT"
+      }
+    ],
+    "rowCount": 110,
+    "rows": [
+      {
+        "dimensionValues": [
+          {
+            "value": "India"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "619470"
+          },
+          {
+            "value": "13788"
+          },
+          {
+            "value": "0.94901286583692512"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Iraq"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "13960"
+          },
+          {
+            "value": "937"
+          },
+          {
+            "value": "0.95659025787965613"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "United Arab Emirates"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "9075"
+          },
+          {
+            "value": "411"
+          },
+          {
+            "value": "0.93597796143250689"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Australia"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "8326"
+          },
+          {
+            "value": "173"
+          },
+          {
+            "value": "0.94727360076867639"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "United States"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6430"
+          },
+          {
+            "value": "317"
+          },
+          {
+            "value": "0.96049766718507"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Saudi Arabia"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5837"
+          },
+          {
+            "value": "292"
+          },
+          {
+            "value": "0.95922562960424873"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "United Kingdom"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5710"
+          },
+          {
+            "value": "135"
+          },
+          {
+            "value": "0.918739054290718"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Congo - Kinshasa"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5556"
+          },
+          {
+            "value": "200"
+          },
+          {
+            "value": "0.96508279337652991"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Iran"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "4809"
+          },
+          {
+            "value": "218"
+          },
+          {
+            "value": "0.9467664795175712"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Oman"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "4797"
+          },
+          {
+            "value": "84"
+          },
+          {
+            "value": "0.94788409422555764"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Tanzania"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "4313"
+          },
+          {
+            "value": "117"
+          },
+          {
+            "value": "0.95965685137955015"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Pakistan"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3853"
+          },
+          {
+            "value": "103"
+          },
+          {
+            "value": "0.90111601349597714"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Madagascar"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3389"
+          },
+          {
+            "value": "89"
+          },
+          {
+            "value": "0.96665683092357624"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Angola"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2539"
+          },
+          {
+            "value": "83"
+          },
+          {
+            "value": "0.93186293816463173"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Réunion"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2294"
+          },
+          {
+            "value": "61"
+          },
+          {
+            "value": "0.92502179598953793"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "France"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1564"
+          },
+          {
+            "value": "89"
+          },
+          {
+            "value": "0.98081841432225059"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Canada"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1371"
+          },
+          {
+            "value": "86"
+          },
+          {
+            "value": "0.949671772428884"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Uganda"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1133"
+          },
+          {
+            "value": "23"
+          },
+          {
+            "value": "0.96822594880847312"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Singapore"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1047"
+          },
+          {
+            "value": "45"
+          },
+          {
+            "value": "0.90448901623686728"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Germany"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1018"
+          },
+          {
+            "value": "115"
+          },
+          {
+            "value": "0.95776031434184672"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Kenya"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "945"
+          },
+          {
+            "value": "27"
+          },
+          {
+            "value": "0.91322751322751328"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Zambia"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "499"
+          },
+          {
+            "value": "10"
+          },
+          {
+            "value": "0.93186372745490986"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Comoros"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "412"
+          },
+          {
+            "value": "18"
+          },
+          {
+            "value": "0.9563106796116505"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Netherlands"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "294"
+          },
+          {
+            "value": "72"
+          },
+          {
+            "value": "0.94217687074829937"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Ghana"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "210"
+          },
+          {
+            "value": "13"
+          },
+          {
+            "value": "0.99047619047619051"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "South Africa"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "204"
+          },
+          {
+            "value": "23"
+          },
+          {
+            "value": "0.94117647058823528"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Senegal"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "178"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "0.9550561797752809"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Qatar"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "164"
+          },
+          {
+            "value": "25"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Hungary"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "147"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "0.93877551020408168"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Sweden"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "109"
+          },
+          {
+            "value": "17"
+          },
+          {
+            "value": "0.981651376146789"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Côte d’Ivoire"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "96"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "0.97916666666666663"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "(not set)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "95"
+          },
+          {
+            "value": "91"
+          },
+          {
+            "value": "0.85263157894736841"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Italy"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "93"
+          },
+          {
+            "value": "20"
+          },
+          {
+            "value": "0.946236559139785"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Russia"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "89"
+          },
+          {
+            "value": "37"
+          },
+          {
+            "value": "0.93258426966292129"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Ethiopia"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "77"
+          },
+          {
+            "value": "32"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Japan"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "71"
+          },
+          {
+            "value": "20"
+          },
+          {
+            "value": "0.94366197183098588"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Zimbabwe"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "70"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "0.98571428571428577"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Nigeria"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "61"
+          },
+          {
+            "value": "23"
+          },
+          {
+            "value": "0.86885245901639341"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Poland"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "58"
+          },
+          {
+            "value": "19"
+          },
+          {
+            "value": "0.93103448275862066"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Hong Kong"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "56"
+          },
+          {
+            "value": "8"
+          },
+          {
+            "value": "0.9821428571428571"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Romania"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "48"
+          },
+          {
+            "value": "22"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Brazil"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "47"
+          },
+          {
+            "value": "30"
+          },
+          {
+            "value": "0.97872340425531912"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Indonesia"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "39"
+          },
+          {
+            "value": "16"
+          },
+          {
+            "value": "0.92307692307692313"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "China"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "34"
+          },
+          {
+            "value": "13"
+          },
+          {
+            "value": "0.94117647058823528"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Kuwait"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "34"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "0.67647058823529416"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Israel"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "33"
+          },
+          {
+            "value": "7"
+          },
+          {
+            "value": "0.87878787878787878"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Azerbaijan"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "32"
+          },
+          {
+            "value": "12"
+          },
+          {
+            "value": "0.96875"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Kazakhstan"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "32"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "0.90625"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Türkiye"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "32"
+          },
+          {
+            "value": "16"
+          },
+          {
+            "value": "0.875"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Switzerland"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "28"
+          },
+          {
+            "value": "14"
+          },
+          {
+            "value": "0.8928571428571429"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Bangladesh"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "27"
+          },
+          {
+            "value": "19"
+          },
+          {
+            "value": "0.96296296296296291"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Nepal"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "26"
+          },
+          {
+            "value": "6"
+          },
+          {
+            "value": "0.88461538461538458"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Jordan"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "25"
+          },
+          {
+            "value": "20"
+          },
+          {
+            "value": "0.92"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Bulgaria"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "22"
+          },
+          {
+            "value": "6"
+          },
+          {
+            "value": "0.81818181818181823"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Cyprus"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "22"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "0.90909090909090906"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Myanmar (Burma)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "21"
+          },
+          {
+            "value": "9"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Armenia"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "20"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Malaysia"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "20"
+          },
+          {
+            "value": "12"
+          },
+          {
+            "value": "0.95"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Mauritius"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "19"
+          },
+          {
+            "value": "8"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Gambia"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "18"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "0.77777777777777779"
+          }
+        ]
+      }
+    ]
+  },
+  "error": null,
+  "logId": "log_v0x0X7AHeYj5"
+}

@@ -1,0 +1,230 @@
+{
+  "successful": true,
+  "data": {
+    "dimensionHeaders": [
+      {
+        "name": "operatingSystemWithVersion"
+      }
+    ],
+    "kind": "analyticsData#runReport",
+    "metadata": {
+      "currencyCode": "USD",
+      "timeZone": "Etc/GMT-4"
+    },
+    "metricHeaders": [
+      {
+        "name": "eventCount",
+        "type": "TYPE_INTEGER"
+      }
+    ],
+    "rowCount": 17,
+    "rows": [
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 15"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "303959"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 14"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "241081"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 13"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "206205"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 16"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "125409"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 12"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "10555"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 11"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "10549"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 8.1.0"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3936"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 10"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3901"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 9"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3141"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 8.0.0"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "67"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 7.1.1"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "14"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 7.0"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "11"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 17"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "iOS 27.2.1"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Android 10.0"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "iOS 26.7.3"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "iOS 18.4.1"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1"
+          }
+        ]
+      }
+    ]
+  },
+  "error": null,
+  "logId": "log_Vz-T8i2qNGwv"
+}

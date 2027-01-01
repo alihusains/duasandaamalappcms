@@ -1,0 +1,143 @@
+{
+  "successful": true,
+  "data": {
+    "dimensionHeaders": [
+      {
+        "name": "sessionSourceMedium"
+      }
+    ],
+    "kind": "analyticsData#runReport",
+    "metadata": {
+      "currencyCode": "USD",
+      "timeZone": "Etc/GMT-4"
+    },
+    "metricHeaders": [
+      {
+        "name": "sessions",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "activeUsers",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "newUsers",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "engagementRate",
+        "type": "TYPE_FLOAT"
+      }
+    ],
+    "rowCount": 5,
+    "rows": [
+      {
+        "dimensionValues": [
+          {
+            "value": "(direct) / (none)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "534937"
+          },
+          {
+            "value": "10973"
+          },
+          {
+            "value": "1815"
+          },
+          {
+            "value": "0.95407122707907666"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "google-play / organic"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "150225"
+          },
+          {
+            "value": "7396"
+          },
+          {
+            "value": "6387"
+          },
+          {
+            "value": "0.94763188550507571"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Firebase / notification"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "19933"
+          },
+          {
+            "value": "734"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0.96548437264837206"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "google / organic"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2384"
+          },
+          {
+            "value": "128"
+          },
+          {
+            "value": "116"
+          },
+          {
+            "value": "0.96182885906040272"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "(not set)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "782"
+          },
+          {
+            "value": "10146"
+          },
+          {
+            "value": "109"
+          },
+          {
+            "value": "0.0025575447570332483"
+          }
+        ]
+      }
+    ]
+  },
+  "error": null,
+  "logId": "log_3yXbBfE5HZSG"
+}

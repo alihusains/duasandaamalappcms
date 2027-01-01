@@ -1,0 +1,101 @@
+{
+  "successful": true,
+  "data": {
+    "dimensionHeaders": [
+      {
+        "name": "deviceCategory"
+      }
+    ],
+    "kind": "analyticsData#runReport",
+    "metadata": {
+      "currencyCode": "USD",
+      "timeZone": "Etc/GMT-4"
+    },
+    "metricHeaders": [
+      {
+        "name": "sessions",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "activeUsers",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "engagementRate",
+        "type": "TYPE_FLOAT"
+      },
+      {
+        "name": "averageSessionDuration",
+        "type": "TYPE_SECONDS"
+      }
+    ],
+    "rowCount": 3,
+    "rows": [
+      {
+        "dimensionValues": [
+          {
+            "value": "mobile"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "700611"
+          },
+          {
+            "value": "15315"
+          },
+          {
+            "value": "0.94993512805251412"
+          },
+          {
+            "value": "1113.8891299029606"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "tablet"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3243"
+          },
+          {
+            "value": "128"
+          },
+          {
+            "value": "0.92846130126426152"
+          },
+          {
+            "value": "1274.0285103848289"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "desktop"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "8"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "0.75"
+          },
+          {
+            "value": "295.468235875"
+          }
+        ]
+      }
+    ]
+  },
+  "error": null,
+  "logId": "log_BqpTdXImWOUr"
+}

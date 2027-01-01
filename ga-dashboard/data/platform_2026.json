@@ -1,0 +1,101 @@
+{
+  "successful": true,
+  "data": {
+    "dimensionHeaders": [
+      {
+        "name": "platform"
+      }
+    ],
+    "kind": "analyticsData#runReport",
+    "metadata": {
+      "currencyCode": "USD",
+      "timeZone": "Etc/GMT-4"
+    },
+    "metricHeaders": [
+      {
+        "name": "sessions",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "activeUsers",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "newUsers",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "engagementRate",
+        "type": "TYPE_FLOAT"
+      }
+    ],
+    "rowCount": 3,
+    "rows": [
+      {
+        "dimensionValues": [
+          {
+            "value": "Android"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "699864"
+          },
+          {
+            "value": "15341"
+          },
+          {
+            "value": "8407"
+          },
+          {
+            "value": "0.94968022358629678"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "iOS"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3393"
+          },
+          {
+            "value": "94"
+          },
+          {
+            "value": "16"
+          },
+          {
+            "value": "0.95048629531388151"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "web"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "8"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "0.75"
+          }
+        ]
+      }
+    ]
+  },
+  "error": null,
+  "logId": "log_3chm4keOyHEo"
+}

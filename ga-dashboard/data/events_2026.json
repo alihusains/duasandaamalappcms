@@ -1,0 +1,735 @@
+{
+  "successful": true,
+  "data": {
+    "dimensionHeaders": [
+      {
+        "name": "eventName"
+      }
+    ],
+    "kind": "analyticsData#runReport",
+    "metadata": {
+      "currencyCode": "USD",
+      "timeZone": "Etc/GMT-4"
+    },
+    "metricHeaders": [
+      {
+        "name": "eventCount",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "activeUsers",
+        "type": "TYPE_INTEGER"
+      }
+    ],
+    "rowCount": 47,
+    "rows": [
+      {
+        "dimensionValues": [
+          {
+            "value": "app_lifecycle"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "7363722"
+          },
+          {
+            "value": "5041"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "user_engagement"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5170885"
+          },
+          {
+            "value": "15193"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "level_navigation"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "4219321"
+          },
+          {
+            "value": "13042"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "background_availability_check"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3066957"
+          },
+          {
+            "value": "4614"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "screen_view"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2797564"
+          },
+          {
+            "value": "15354"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "app_session_end"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2197632"
+          },
+          {
+            "value": "4324"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "select_content"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1474428"
+          },
+          {
+            "value": "11932"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "user_session_start"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1327024"
+          },
+          {
+            "value": "3558"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "session_end"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1256197"
+          },
+          {
+            "value": "2176"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "title_consumed"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1067493"
+          },
+          {
+            "value": "11724"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "app_exception"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "908848"
+          },
+          {
+            "value": "3529"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "app_session_start"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "876767"
+          },
+          {
+            "value": "2526"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "performance_metric"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "804421"
+          },
+          {
+            "value": "3740"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "session_start"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "719610"
+          },
+          {
+            "value": "15403"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "notification_receive"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "524554"
+          },
+          {
+            "value": "9382"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "navigation"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "417032"
+          },
+          {
+            "value": "4518"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "notification_dismiss"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "311605"
+          },
+          {
+            "value": "6730"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "fiam_impression"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "277021"
+          },
+          {
+            "value": "13912"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "fiam_dismiss"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "256585"
+          },
+          {
+            "value": "13463"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "service_initialization"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "81215"
+          },
+          {
+            "value": "4290"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "V2_content_consumption"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "37265"
+          },
+          {
+            "value": "738"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "tab_navigation"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "17651"
+          },
+          {
+            "value": "1568"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "share_button_clicked"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "8717"
+          },
+          {
+            "value": "3263"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "first_open"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "8423"
+          },
+          {
+            "value": "8492"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "notification_open"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6604"
+          },
+          {
+            "value": "3000"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "app_remove"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5088"
+          },
+          {
+            "value": "2801"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "os_update"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3134"
+          },
+          {
+            "value": "987"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "app_open"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "3064"
+          },
+          {
+            "value": "184"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "notification_foreground"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "1803"
+          },
+          {
+            "value": "737"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "content_consumption"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "623"
+          },
+          {
+            "value": "66"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "whatsapp_channel_button_clicked"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "337"
+          },
+          {
+            "value": "232"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "tv_screen_clicked"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "292"
+          },
+          {
+            "value": "122"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "app_update"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "283"
+          },
+          {
+            "value": "89"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "app_clear_data"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "214"
+          },
+          {
+            "value": "117"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "push_notification"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "179"
+          },
+          {
+            "value": "19"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "gujarati_font"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "48"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "arabic_font"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "34"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "firebase_in_app_message_impression"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "30"
+          },
+          {
+            "value": "24"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "check_last_update"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "19"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "firebase_in_app_message_dismiss"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "19"
+          },
+          {
+            "value": "19"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "page_view"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "14"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "API"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "8"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "first_visit"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "4"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "added_favourites"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "removed_favourites"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": ""
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "0"
+          },
+          {
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "(not set)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "0"
+          },
+          {
+            "value": "8504"
+          }
+        ]
+      }
+    ]
+  },
+  "error": null,
+  "logId": "log_x8HAxMiq-q54"
+}

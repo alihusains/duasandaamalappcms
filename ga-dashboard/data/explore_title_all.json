@@ -1,0 +1,1850 @@
+{
+  "successful": true,
+  "data": {
+    "dimensionHeaders": [
+      {
+        "name": "customEvent:title"
+      }
+    ],
+    "kind": "analyticsData#runReport",
+    "metadata": {
+      "currencyCode": "USD",
+      "dataTruncationReasons": [
+        {
+          "dataTruncationDateRanges": [
+            {
+              "endDate": "2024-07-14",
+              "startDate": "2024-07-01"
+            }
+          ],
+          "dataTruncationType": "DATA_TRUNCATION_TYPE_DATE_RANGE"
+        },
+        {
+          "dataTruncationDateRanges": [
+            {
+              "endDate": "2024-07-14",
+              "startDate": "2024-07-01"
+            }
+          ],
+          "dataTruncationType": "DATA_TRUNCATION_TYPE_DATE_RANGE"
+        }
+      ],
+      "timeZone": "Etc/GMT-4"
+    },
+    "metricHeaders": [
+      {
+        "name": "eventCount",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "activeUsers",
+        "type": "TYPE_INTEGER"
+      }
+    ],
+    "rowCount": 2801,
+    "rows": [
+      {
+        "dimensionValues": [
+          {
+            "value": "(not set)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "49480605"
+          },
+          {
+            "value": "28681"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે આશુરા / અલકમા"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "162860"
+          },
+          {
+            "value": "8124"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે વારેસા"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "100518"
+          },
+          {
+            "value": "7810"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ અહદ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "66389"
+          },
+          {
+            "value": "5682"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "હદીસે કિસાઅ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "53865"
+          },
+          {
+            "value": "7656"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "નમાઝે શબ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "53716"
+          },
+          {
+            "value": "5376"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે અમીનુલ્લાહ (હ. અલી અ. સ.)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "51526"
+          },
+          {
+            "value": "4551"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે આલે યાસીન"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "51267"
+          },
+          {
+            "value": "5618"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ તવસ્સુલ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "50339"
+          },
+          {
+            "value": "7176"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સૂરએ યાસીન"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "43067"
+          },
+          {
+            "value": "3400"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "નમાઝે ગોફયલા"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "39463"
+          },
+          {
+            "value": "4810"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": ""
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "28368"
+          },
+          {
+            "value": "966"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સૂરએ વાકેઆહ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "26894"
+          },
+          {
+            "value": "2096"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ સનમય કુરયશ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "24718"
+          },
+          {
+            "value": "3768"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ કુમૈલ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "23500"
+          },
+          {
+            "value": "6291"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ફજરની નમાઝ પછી"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "22105"
+          },
+          {
+            "value": "2628"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઇશાની નમાઝ પછી"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "21087"
+          },
+          {
+            "value": "1675"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "મગરીબની નમાઝ પછી"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "20674"
+          },
+          {
+            "value": "1763"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝોહરની નમાઝ પછી"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "19868"
+          },
+          {
+            "value": "2217"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે જ.ફાતેમા ઝહેરા (સ.અ.) (ઇતવાર)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "17707"
+          },
+          {
+            "value": "2645"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "અસરની નમાઝ પછી"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "17434"
+          },
+          {
+            "value": "1465"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે ઇમામે ઝમાના (અ.ત.ફ.સ.)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "16415"
+          },
+          {
+            "value": "1610"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ અલકમા"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "16248"
+          },
+          {
+            "value": "3524"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સૂરએ મુલ્ક"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "15946"
+          },
+          {
+            "value": "1612"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "નમાઝે હદીય એ વાલેદયન"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "15599"
+          },
+          {
+            "value": "3146"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ હુબ્બી"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "15306"
+          },
+          {
+            "value": "2344"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ નુદબા"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "15305"
+          },
+          {
+            "value": "4645"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સુરએ બકરહ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "15070"
+          },
+          {
+            "value": "3176"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ મુજીર"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "14922"
+          },
+          {
+            "value": "4028"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ : હર મુશ્કિલાત વકત કી.."
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "14783"
+          },
+          {
+            "value": "3764"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે ચહારદા માઅસુમીન (અ.સ.)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "14087"
+          },
+          {
+            "value": "2339"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારત વારેસા"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "13941"
+          },
+          {
+            "value": "1157"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "કબ્રસ્તાન ની દુઆઓ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "13553"
+          },
+          {
+            "value": "2891"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ યસ્તશીર"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "13535"
+          },
+          {
+            "value": "2106"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સૂરએ રહેમાન"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "13235"
+          },
+          {
+            "value": "1463"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ મશલુલ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "12983"
+          },
+          {
+            "value": "2962"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "આયએ મુલ્ક"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "12631"
+          },
+          {
+            "value": "1522"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "આયએ શહાદત"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "12355"
+          },
+          {
+            "value": "1310"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે રસુલે ખુદા (સ.અ.) (શનીચર)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "12182"
+          },
+          {
+            "value": "2769"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "આયએ આમનર રસુલો"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "12092"
+          },
+          {
+            "value": "1299"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સૂર-એ-ફાતેહા"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "11713"
+          },
+          {
+            "value": "4126"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ સબાસબ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "11331"
+          },
+          {
+            "value": "3417"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ સેમાત"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "10696"
+          },
+          {
+            "value": "2897"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "શનિવાર (સમબે)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "10382"
+          },
+          {
+            "value": "3833"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "આયતુલ કુરશી"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "10318"
+          },
+          {
+            "value": "951"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે ઇમામે ઝમાના (અ.ત.ફ.સ.) (ફજરની નમાજ પછી)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "10013"
+          },
+          {
+            "value": "686"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે હ.અલી (અ.સ.) (ઇતવાર)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "9842"
+          },
+          {
+            "value": "2806"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે ઇમામે હુસૈન (અ.સ.) (પીર)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "9810"
+          },
+          {
+            "value": "2655"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે જ.ફાતેમા ઝહેરા (સ.અ.)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "9184"
+          },
+          {
+            "value": "2129"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ કન્ઝુલ અર્શ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "9128"
+          },
+          {
+            "value": "2463"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "આયતે સખરા"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "8953"
+          },
+          {
+            "value": "1785"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે ઇમામે રઝા (અ.સ.) (બુધ)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "8810"
+          },
+          {
+            "value": "1544"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ સબાહ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "8707"
+          },
+          {
+            "value": "3017"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સૂરએ ફત્હ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "8295"
+          },
+          {
+            "value": "1367"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે ઇમામે ઝયનુલ આબેદીન (અ.સ.) (મંગલ)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "8194"
+          },
+          {
+            "value": "1547"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "તઅકીબાતે મુશ્તરેકા"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "8097"
+          },
+          {
+            "value": "1631"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ જવશને કબીર (૫૧ થી ૧૦૦)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "7975"
+          },
+          {
+            "value": "2395"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે ઇમામે હસન (અ.સ.) (પીર)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "7964"
+          },
+          {
+            "value": "1801"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ ઇસ્તેગાસહ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "7934"
+          },
+          {
+            "value": "2384"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "શુક્રવાર (જુમઅ)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "7870"
+          },
+          {
+            "value": "2258"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ નુર"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "7787"
+          },
+          {
+            "value": "2437"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઇફતારની દુઆ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "7773"
+          },
+          {
+            "value": "1466"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે જામેઆ સગીર"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "7720"
+          },
+          {
+            "value": "1397"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઅ‍ા એ તસ્બીહાત"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "7529"
+          },
+          {
+            "value": "1903"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ કદાહ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "7132"
+          },
+          {
+            "value": "1800"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે જનાબે ઝયનબ (સ.અ.)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "7082"
+          },
+          {
+            "value": "1223"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ: યા અલીયો યા અઝીમ...."
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "7077"
+          },
+          {
+            "value": "835"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ - ૨૩ દુઆ એ આફિયત"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6990"
+          },
+          {
+            "value": "802"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ જવશને કબીર (૧ થી ૫૦)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6974"
+          },
+          {
+            "value": "2270"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સૂરએ જુમ્આ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6875"
+          },
+          {
+            "value": "1157"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ મેઅરાજ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6813"
+          },
+          {
+            "value": "1151"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ગુ્રૂવાર(જુમેરાત)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6777"
+          },
+          {
+            "value": "1882"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ : ઇલાહી બે અખસ્સે શિફાતેકા..."
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6756"
+          },
+          {
+            "value": "1840"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ: અલ્લાહુમ્મ અદખીલ અલા...."
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6665"
+          },
+          {
+            "value": "733"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે આશુરા"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6604"
+          },
+          {
+            "value": "1076"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "નમાઝે જાઅફરે તૈયાર"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6604"
+          },
+          {
+            "value": "2060"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ માઆરિજ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6530"
+          },
+          {
+            "value": "773"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "બિમારી અને તંદુરસ્તીની હદીસો"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6445"
+          },
+          {
+            "value": "3037"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સૂરએ મુઝમ્મિલ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6392"
+          },
+          {
+            "value": "956"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ તીલાવતે કુરઆન"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6335"
+          },
+          {
+            "value": "2615"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ અદીલહ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6244"
+          },
+          {
+            "value": "1491"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સોમવાર(પીર)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6215"
+          },
+          {
+            "value": "1802"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "રવિવાર(ઇતવાર)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6200"
+          },
+          {
+            "value": "1948"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "અલ્લાહુમ્મરઝુકની હજજ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6137"
+          },
+          {
+            "value": "949"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારત-દુઆ એ ફરજ હ.હુજજત (અ.ત.ફ.સ.)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6035"
+          },
+          {
+            "value": "1259"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "મંગળવાર(સે સમબા)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "6020"
+          },
+          {
+            "value": "1662"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સૂરએ હશ્ર"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5987"
+          },
+          {
+            "value": "914"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "બુધવાર(ચાર સમબા)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5936"
+          },
+          {
+            "value": "1576"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઇબાદતોમાં ખામીને પુરી કરવાની દુઆ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5904"
+          },
+          {
+            "value": "994"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સફરની દુઆ (આયાત)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5738"
+          },
+          {
+            "value": "2836"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સૂરએ મુજાદેલહ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5647"
+          },
+          {
+            "value": "709"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "રીઝક.."
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5632"
+          },
+          {
+            "value": "826"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુરુદે રૂહી : કબ્રસ્તાન મે પઢનેકી સલવાત"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5625"
+          },
+          {
+            "value": "1644"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ ઇસ્તેગ્ફારે અસા"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5516"
+          },
+          {
+            "value": "2211"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "જાન, માલ, ઔલાદની હીફાઝત.."
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5502"
+          },
+          {
+            "value": "777"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "શબે કદ્રના મુખ્તસર આમાલ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5496"
+          },
+          {
+            "value": "2039"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દરરોજ રાત-દિવસ ના અમલ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5488"
+          },
+          {
+            "value": "1278"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "નમાઝે જાઅફરે તૈયાર (અ. સ.)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5460"
+          },
+          {
+            "value": "1258"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "હંમેશા રાત્રીના પઢવાની બીજી દુઆ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5421"
+          },
+          {
+            "value": "882"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સૂરએ કાફેરૂન"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5409"
+          },
+          {
+            "value": "1098"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "આલીશાન દુઆ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5396"
+          },
+          {
+            "value": "722"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સુરએ આલે ઈમરાન"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5341"
+          },
+          {
+            "value": "1651"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "હંમેશા રાત્રીના પઢવાની આલીશાન દુઆ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5314"
+          },
+          {
+            "value": "977"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સૂરએ ફલક"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5271"
+          },
+          {
+            "value": "1126"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સલવાત : અબુલ હસન ઝર્રાબ ઇસફહાની"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5250"
+          },
+          {
+            "value": "1510"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ અશરાત"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5249"
+          },
+          {
+            "value": "1845"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "નમાઝે ઇસ્તગ્ફાર"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5248"
+          },
+          {
+            "value": "2479"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "નમાઝે હદીયે મય્યત"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5233"
+          },
+          {
+            "value": "2279"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સૂરએ દહર"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5149"
+          },
+          {
+            "value": "935"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે હ.અબ્બાસ (અ.સ.)"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5145"
+          },
+          {
+            "value": "1513"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "તુલુઅ ઔર ગુરૂબ કે વકત કી દુઆ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5122"
+          },
+          {
+            "value": "1278"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સૂરએ નાસ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5090"
+          },
+          {
+            "value": "1424"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સૂરએ તકાસૂર"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5071"
+          },
+          {
+            "value": "846"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "હંમેશા રાત્રીના પઢવાની ઉમદા દુઆ"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5051"
+          },
+          {
+            "value": "887"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સૂરએ નબા"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5050"
+          },
+          {
+            "value": "677"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "દુઆ એ જવશને સગીર"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "5046"
+          },
+          {
+            "value": "2316"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "સલવાતે માહે રમઝાન"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "4976"
+          },
+          {
+            "value": "1533"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "ઝિયારતે જામેઆ કબીર"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "4954"
+          },
+          {
+            "value": "1651"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "શુક્રાને નેઅમત"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "4931"
+          },
+          {
+            "value": "781"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "અર્ષનો ખઝાનો.."
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "4929"
+          },
+          {
+            "value": "798"
+          }
+        ]
+      }
+    ]
+  },
+  "error": null,
+  "logId": "log_E0Z-NV6wJW6Z"
+}

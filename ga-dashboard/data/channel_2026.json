@@ -1,0 +1,154 @@
+{
+  "successful": true,
+  "data": {
+    "dimensionHeaders": [
+      {
+        "name": "sessionDefaultChannelGroup"
+      }
+    ],
+    "kind": "analyticsData#runReport",
+    "metadata": {
+      "currencyCode": "USD",
+      "timeZone": "Etc/GMT-4"
+    },
+    "metricHeaders": [
+      {
+        "name": "sessions",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "activeUsers",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "newUsers",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "engagedSessions",
+        "type": "TYPE_INTEGER"
+      },
+      {
+        "name": "engagementRate",
+        "type": "TYPE_FLOAT"
+      },
+      {
+        "name": "averageSessionDuration",
+        "type": "TYPE_SECONDS"
+      }
+    ],
+    "rowCount": 4,
+    "rows": [
+      {
+        "dimensionValues": [
+          {
+            "value": "Direct"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "534937"
+          },
+          {
+            "value": "10973"
+          },
+          {
+            "value": "1815"
+          },
+          {
+            "value": "510368"
+          },
+          {
+            "value": "0.95407122707907666"
+          },
+          {
+            "value": "1038.0021860522174"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Organic Search"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "152070"
+          },
+          {
+            "value": "7527"
+          },
+          {
+            "value": "6503"
+          },
+          {
+            "value": "144109"
+          },
+          {
+            "value": "0.9476491089629776"
+          },
+          {
+            "value": "1124.8222218600774"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Mobile Push Notifications"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "19933"
+          },
+          {
+            "value": "734"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "19245"
+          },
+          {
+            "value": "0.96548437264837206"
+          },
+          {
+            "value": "891.31447606993424"
+          }
+        ]
+      },
+      {
+        "dimensionValues": [
+          {
+            "value": "Unassigned"
+          }
+        ],
+        "metricValues": [
+          {
+            "value": "782"
+          },
+          {
+            "value": "10146"
+          },
+          {
+            "value": "109"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "0.0025575447570332483"
+          },
+          {
+            "value": "51730.119265382353"
+          }
+        ]
+      }
+    ]
+  },
+  "error": null,
+  "logId": "log_WIM4YEED-NDB"
+}
