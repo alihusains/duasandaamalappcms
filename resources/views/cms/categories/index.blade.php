@@ -51,10 +51,10 @@
                 @endif
             </div>
         </div>
-        <div class="d-flex flex-wrap align-items-center gap-2">
+        <div class="d-flex flex-wrap align-items-center gap-2 min-w-0" style="max-width: 100%;">
             <form method="GET" action="{{ route('admin.cms.categories.index') }}" class="d-flex align-items-center" role="search">
                 <input type="hidden" name="lang" value="{{ $lang }}">
-                <div class="input-group input-group-sm" style="width: 300px;">
+                <div class="input-group input-group-sm" style="width: 100%; max-width: 300px;">
                     <span class="input-group-text"><i class="bi bi-search"></i></span>
                     <input type="search" class="form-control" name="q" value="{{ $search }}" placeholder="Search by ID, English or Gujarati name" aria-label="Search categories and duas">
                     @if ($search !== '')
@@ -63,7 +63,7 @@
                     <button class="btn btn-primary" type="submit">Search</button>
                 </div>
             </form>
-            <div class="lang-switch d-flex align-items-center gap-2">
+            <div class="lang-switch lang-scroll d-flex align-items-center gap-2 min-w-0">
                 <span class="small text-muted fw-semibold text-uppercase">Language</span>
                 <div class="btn-group btn-group-sm" role="group" aria-label="Working language">
                     @foreach ($languages as $language)

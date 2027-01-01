@@ -27,13 +27,15 @@
                 <h5 class="mb-0 fw-bold">Quran</h5>
                 <div class="text-muted small">Browse surahs and edit translations. {{ $suras->count() }} surahs.</div>
             </div>
-            <div class="ms-auto btn-group btn-group-sm" role="group">
-                @foreach ($languages as $language)
-                    <a class="btn {{ $lang === $language->code ? 'btn-primary' : 'btn-outline-secondary' }}"
-                       href="{{ route('admin.cms.quran.index', ['lang' => $language->code]) }}">
-                        {{ $language->name }} ({{ $language->code }})
-                    </a>
-                @endforeach
+            <div class="ms-auto lang-scroll">
+                <div class="btn-group btn-group-sm" role="group">
+                    @foreach ($languages as $language)
+                        <a class="btn {{ $lang === $language->code ? 'btn-primary' : 'btn-outline-secondary' }}"
+                           href="{{ route('admin.cms.quran.index', ['lang' => $language->code]) }}">
+                            {{ $language->name }} ({{ $language->code }})
+                        </a>
+                    @endforeach
+                </div>
             </div>
         </div>
     </div>

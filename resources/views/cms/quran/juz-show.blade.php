@@ -5,7 +5,7 @@
         <a href="{{ route('admin.cms.quran.juz.index', ['lang' => $lang]) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i> All Juz</a>
         <h5 class="mb-0 fw-bold">Juz {{ $juz }}</h5>
         <div class="text-muted small">{{ $ayat->count() }} ayahs</div>
-        <div class="ms-auto btn-group btn-group-sm">@foreach($languages as $language)<a class="btn {{ $lang === $language->code ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ route('admin.cms.quran.juz.show', ['juz' => $juz, 'lang' => $language->code]) }}">{{ $language->name }}</a>@endforeach</div>
+        <div class="ms-auto lang-scroll"><div class="btn-group btn-group-sm">@foreach($languages as $language)<a class="btn {{ $lang === $language->code ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ route('admin.cms.quran.juz.show', ['juz' => $juz, 'lang' => $language->code]) }}">{{ $language->name }}</a>@endforeach</div></div>
     </div>
     @foreach($ayat as $ayah)
         @php $tr = $translations[$ayah->ayat_id] ?? null; @endphp

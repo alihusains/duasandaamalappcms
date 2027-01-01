@@ -15,13 +15,15 @@
             </h5>
             <div class="text-muted small">{{ $ayat->count() }} ayah(s) &middot; editing translations for: <strong>{{ $lang }}</strong></div>
         </div>
-        <div class="ms-auto btn-group btn-group-sm" role="group">
-            @foreach ($languages as $language)
-                <a class="btn {{ $lang === $language->code ? 'btn-primary' : 'btn-outline-secondary' }}"
-                   href="{{ route('admin.cms.quran.show', ['sura' => $sura, 'lang' => $language->code]) }}">
-                    {{ $language->name }}
-                </a>
-            @endforeach
+        <div class="ms-auto lang-scroll">
+            <div class="btn-group btn-group-sm" role="group">
+                @foreach ($languages as $language)
+                    <a class="btn {{ $lang === $language->code ? 'btn-primary' : 'btn-outline-secondary' }}"
+                       href="{{ route('admin.cms.quran.show', ['sura' => $sura, 'lang' => $language->code]) }}">
+                        {{ $language->name }}
+                    </a>
+                @endforeach
+            </div>
         </div>
     </div>
 

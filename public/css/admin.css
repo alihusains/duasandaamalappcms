@@ -136,6 +136,7 @@ body {
 .item-preview .p-label { font-size: 10px; text-transform: uppercase; letter-spacing: .6px; color: #8291a9; font-weight: 700; margin-bottom: 3px; }
 .arabic, .arabic textarea { direction: rtl; text-align: right; font-family: 'Noto Naskh Arabic', 'Traditional Arabic', 'Amiri', serif; font-size: 16px; line-height: 1.9; }
 .lang-gu { font-family: 'Noto Serif Gujarati', 'Poppins', sans-serif; }
+.noto-serif-gu { font-family: 'Noto Serif Gujarati', 'Noto Serif', serif; }
 
 /* Noto Sans for the transliteration column in the Majmuo sync mirror lines table */
 .mirror-lines .col-translit,
@@ -159,7 +160,7 @@ body {
     .sidebar.open { left: 0; box-shadow: 0 0 40px rgba(0,0,0,.35); }
     .content { padding: 14px; }
     .topbar { padding: 10px 14px; }
-    .btn-row-icon, .drag-handle, .toggle-tree { min-width: 44px; min-height: 44px; }
+    .btn-row-icon, .drag-handle, .toggle-tree, .cat-open { min-width: 44px; min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -221,6 +222,9 @@ body {
 .cms-breadcrumb a { color: #2f6fde; font-weight: 500; }
 .cms-toolbar h4 { font-size: 20px; }
 .lang-switch { background: #eef3fb; border: 1px solid #dde6f5; border-radius: 10px; padding: 6px 8px; }
+/* Language switchers scroll horizontally on narrow screens instead of overflowing the page */
+.lang-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.lang-scroll .btn-group { flex-wrap: nowrap; }
 .category-card { overflow: hidden; }
 .category-table thead th { background: #f8fafd; }
 .category-table tbody tr { transition: background .12s ease; }
