@@ -143,6 +143,44 @@ class MajmuoService
         $db->statement('CREATE INDEX IF NOT EXISTS idx_pending_status ON majmuo_pending_changes (status, category_id)');
         $db->statement('CREATE INDEX IF NOT EXISTS idx_pending_dua ON majmuo_pending_changes (dua_id, change_type, status)');
 
+        $db->statement('CREATE TABLE IF NOT EXISTS majmuo_place_audit (
+            dua_id INTEGER PRIMARY KEY,
+            in_app INTEGER NOT NULL DEFAULT 0,
+            reason TEXT,
+            checked_at TEXT
+        )');
+
+        $db->statement('CREATE TABLE IF NOT EXISTS majmuo_categories (
+            cat_id INTEGER PRIMARY KEY,
+            cat_name TEXT,
+            cat_name_en TEXT,
+            cat_parent INTEGER,
+            cat_srno INTEGER,
+            cat_status INTEGER,
+            created_on TEXT,
+            modified_on TEXT
+        )');
+
+        $db->statement('CREATE TABLE IF NOT EXISTS majmuo_category_imports (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            majmuo_cat_id INTEGER NOT NULL,
+            local_category_id INTEGER NOT NULL,
+            created_ids TEXT NOT NULL,
+            item_ids TEXT,
+            category_count INTEGER NOT NULL DEFAULT 0,
+            item_count INTEGER NOT NULL DEFAULT 0,
+            user_id INTEGER,
+            user_name TEXT,
+            created_at TEXT,
+            reverted_at TEXT
+        )');
+        $db->statement('CREATE INDEX IF NOT EXISTS idx_cat_imports_majmuo ON majmuo_category_imports (majmuo_cat_id)');
+
+        $columns = array_column($db->select('PRAGMA table_info(majmuo_category_imports)'), 'name');
+        if (! in_array('item_ids', $columns, true)) {
+            $db->statement('ALTER TABLE majmuo_category_imports ADD COLUMN item_ids TEXT');
+        }
+
         $db->statement('CREATE TABLE IF NOT EXISTS majmuo_sync_state (
             key TEXT PRIMARY KEY,
             value TEXT
@@ -290,6 +328,516 @@ class MajmuoService
     }
 
     /**
+     * Mark pending new_dua duas whose content already exists in the app.
+     *
+     * A dua counts as already added when any of its lines is linked to an
+     * existing item, when it is mapped to a local category, when one of its
+     * lines matches an item's text exactly, or when a legacy HTML blob item
+     * contains most of its content lines. Results are stored in
+     * majmuo_place_audit so the place page stays fast.
+     *
+     * @return array<string, int>
+     */
+    public function auditPlacedDuas(): array
+    {
+        $this->ensureSchema();
+        $db = CmsService::db();
+
+        $duaIds = $db->table('majmuo_pending_changes')
+            ->where('status', 'pending')
+            ->where('change_type', 'new_dua')
+            ->pluck('dua_id')
+            ->filter()
+            ->map(fn ($id) => (int) $id)
+            ->unique()
+            ->values()
+            ->all();
+
+        if ($duaIds === []) {
+            return ['audited' => 0, 'in_app' => 0, 'not_added' => 0];
+        }
+
+        $itemLineSet = array_flip(array_map('intval', $db->table('items')
+            ->whereNotNull('majmuo_cont_id')
+            ->pluck('majmuo_cont_id')
+            ->all()));
+
+        $mappedSet = array_flip(array_map('intval', $db->table('majmuo_local_map')
+            ->whereNotNull('local_category_id')
+            ->pluck('dua_id')
+            ->all()));
+
+        $linesByDua = [];
+        $lines = $db->table('majmuo_dualines')
+            ->whereIn('dua_id', $duaIds)
+            ->get(['dua_id', 'cont_id', 'cont_ar', 'cont_status']);
+        foreach ($lines as $line) {
+            if ($this->lineIsActive($line)) {
+                $linesByDua[(int) $line->dua_id][] = $line;
+            }
+        }
+
+        $itemTextSet = [];
+        $blobTexts = [];
+        $items = $db->table('items')
+            ->whereNotNull('arabic')
+            ->where('arabic', '!=', '')
+            ->get(['id', 'arabic']);
+        foreach ($items as $item) {
+            $normalized = $this->normalizeText($item->arabic);
+            if ($normalized === '') {
+                continue;
+            }
+            $itemTextSet[$normalized] = true;
+            if (mb_strlen($normalized) > 300) {
+                $blobTexts[] = $normalized;
+            }
+        }
+
+        $checkedAt = now()->toDateTimeString();
+        $inApp = 0;
+        $notAdded = 0;
+
+        foreach ($duaIds as $duaId) {
+            $contentLines = [];
+            $reason = null;
+
+            foreach ($linesByDua[$duaId] ?? [] as $line) {
+                if (isset($itemLineSet[(int) $line->cont_id])) {
+                    $reason = 'line_already_in_app';
+                    break;
+                }
+                $normalized = $this->normalizeText($line->cont_ar);
+                if (mb_strlen($normalized) > 25) {
+                    $contentLines[] = $normalized;
+                }
+            }
+
+            if ($reason === null && isset($mappedSet[$duaId])) {
+                $reason = 'mapped_local_category';
+            }
+
+            if ($reason === null) {
+                foreach ($contentLines as $normalized) {
+                    if (mb_strlen($normalized) > 40 && isset($itemTextSet[$normalized])) {
+                        $reason = 'line_text_already_in_app';
+                        break;
+                    }
+                }
+            }
+
+            if ($reason === null && count($contentLines) >= 3) {
+                $needed = (int) ceil(count($contentLines) * 0.6);
+                foreach ($blobTexts as $blob) {
+                    $matched = 0;
+                    foreach ($contentLines as $normalized) {
+                        if (str_contains($blob, $normalized)) {
+                            $matched++;
+                            if ($matched >= $needed) {
+                                break;
+                            }
+                        }
+                    }
+                    if ($matched >= $needed) {
+                        $reason = 'legacy_blob_contains_content';
+                        break;
+                    }
+                }
+            }
+
+            $db->table('majmuo_place_audit')->updateOrInsert(
+                ['dua_id' => $duaId],
+                [
+                    'in_app' => $reason !== null ? 1 : 0,
+                    'reason' => $reason,
+                    'checked_at' => $checkedAt,
+                ]
+            );
+
+            if ($reason !== null) {
+                $inApp++;
+            } else {
+                $notAdded++;
+            }
+        }
+
+        return ['audited' => count($duaIds), 'in_app' => $inApp, 'not_added' => $notAdded];
+    }
+
+    /**
+     * Mirror the majmuo.com category tree so previews can show where a dua
+     * lives upstream.
+     */
+    public function syncMirrorCategories(): int
+    {
+        $this->ensureSchema();
+        $db = CmsService::db();
+
+        $count = 0;
+        foreach ($this->api->fetchCategories() as $row) {
+            if (! is_array($row) || ! isset($row['cat_id'])) {
+                continue;
+            }
+
+            $db->table('majmuo_categories')->updateOrInsert(
+                ['cat_id' => (int) $row['cat_id']],
+                [
+                    'cat_name' => (string) ($row['cat_name'] ?? ''),
+                    'cat_name_en' => (string) ($row['cat_name_en'] ?? ''),
+                    'cat_parent' => (int) ($row['cat_parent'] ?? 0),
+                    'cat_srno' => (int) ($row['cat_srno'] ?? 0),
+                    'cat_status' => (int) ($row['cat_status'] ?? 1),
+                    'created_on' => $row['created_on'] ?? null,
+                    'modified_on' => $row['modified_on'] ?? null,
+                ]
+            );
+            $count++;
+        }
+
+        return $count;
+    }
+
+    /**
+     * Upstream category path (root -> category) from the majmuo mirror.
+     *
+     * @return array<int, object>
+     */
+    public function mirrorCategoryPath(int $catId): array
+    {
+        $path = [];
+        $current = $catId;
+        $guard = 0;
+
+        while ($current > 0 && $guard < 50) {
+            $row = CmsService::db()->table('majmuo_categories')->where('cat_id', $current)->first();
+            if (! $row) {
+                break;
+            }
+            array_unshift($path, $row);
+            $current = (int) ($row->cat_parent ?? 0);
+            $guard++;
+        }
+
+        return $path;
+    }
+
+    /**
+     * Copy a majmuo category and everything inside it (sub-folders with
+     * duas, each dua as a category with line items) into the app tree
+     * under a local parent category. Records the move for revert.
+     *
+     * @return array<string, mixed>
+     */
+    public function importMajmuoCategory(int $majmuoCatId, int $parentId, ?int $userId = null, ?string $userName = null, ?int $beforeId = null): array
+    {
+        $this->ensureSchema();
+        $db = CmsService::db();
+
+        $cat = $db->table('majmuo_categories')->where('cat_id', $majmuoCatId)->first();
+        if (! $cat) {
+            throw new \RuntimeException('Majmuo category #'.$majmuoCatId.' is not in the mirror yet. Run Sync first.');
+        }
+
+        $parent = $parentId > 0 ? $db->table('categories')->where('id', $parentId)->first() : null;
+        if ($parentId > 0 && ! $parent) {
+            throw new \RuntimeException('The destination folder no longer exists.');
+        }
+
+        $already = $db->table('majmuo_category_imports')
+            ->where('majmuo_cat_id', $majmuoCatId)
+            ->whereNull('reverted_at')
+            ->first();
+        if ($already) {
+            throw new \RuntimeException('This majmuo folder was already added to the app.');
+        }
+
+        $mirrorRows = $db->table('majmuo_categories')->get(['cat_id', 'cat_name', 'cat_name_en', 'cat_parent']);
+        $mirrorById = $mirrorRows->keyBy('cat_id');
+
+        // BFS the majmuo subtree below the dragged folder.
+        $childrenOf = [];
+        foreach ($mirrorRows as $row) {
+            $childrenOf[(int) ($row->cat_parent ?? 0)][] = (int) $row->cat_id;
+        }
+        $subtree = [$majmuoCatId];
+        $queue = [$majmuoCatId];
+        $guard = 0;
+        while ($queue !== [] && $guard < 5000) {
+            foreach ($childrenOf[array_shift($queue)] ?? [] as $childId) {
+                $subtree[] = $childId;
+                $queue[] = $childId;
+            }
+            $guard++;
+        }
+
+        $duasByCat = [];
+        foreach ($db->table('majmuo_duas')->whereIn('cat_id', $subtree)->orderBy('sr_no')->orderBy('dua_id')->get() as $dua) {
+            $duasByCat[(int) $dua->cat_id][] = $dua;
+        }
+
+        // A majmuo category needs a local copy when it (or a descendant) holds duas.
+        $directCats = array_fill_keys(array_keys($duasByCat), true);
+        $contentCats = [];
+        foreach ($subtree as $id) {
+            $cur = $id;
+            $steps = 0;
+            while ($cur > 0 && $steps < 50) {
+                if (isset($directCats[$cur])) {
+                    $contentCats[$id] = true;
+                    break;
+                }
+                $row = $mirrorById[$cur] ?? null;
+                if (! $row) {
+                    break;
+                }
+                $cur = (int) ($row->cat_parent ?? 0);
+                $steps++;
+            }
+        }
+
+        $languageCode = (string) (($parent->language_code ?? null) ?: 'gu');
+        $rootName = trim((string) ($cat->cat_name ?: $cat->cat_name_en)) ?: 'Majmuo folder #'.$majmuoCatId;
+        $rootEnglish = trim((string) ($cat->cat_name_en ?: '')) ?: $rootName;
+
+        $createdIds = [];
+        $createdItemIds = [];
+        $itemCount = 0;
+        $skipped = 0;
+        $localByMajmuo = [];
+
+        $db->transaction(function () use (
+            $db, $majmuoCatId, $parentId, $rootName, $rootEnglish, $languageCode, $beforeId,
+            $subtree, $duasByCat, $contentCats, $mirrorById,
+            &$createdIds, &$createdItemIds, &$itemCount, &$skipped, &$localByMajmuo
+        ): void {
+            $rootId = $this->createImportCategory($rootName, $rootEnglish, $parentId, $languageCode, 0, $beforeId);
+            $createdIds[] = $rootId;
+            $localByMajmuo[$majmuoCatId] = $rootId;
+
+            foreach ($subtree as $id) {
+                if ($id === $majmuoCatId || ! isset($contentCats[$id])) {
+                    continue;
+                }
+                $row = $mirrorById[$id] ?? null;
+                $parentLocal = $localByMajmuo[(int) ($row->cat_parent ?? 0)] ?? $rootId;
+                $name = trim((string) ($row->cat_name ?: $row->cat_name_en)) ?: 'Majmuo folder #'.$id;
+                $english = trim((string) ($row->cat_name_en ?: '')) ?: $name;
+                $localByMajmuo[$id] = $this->createImportCategory($name, $english, $parentLocal, $languageCode);
+                $createdIds[] = $localByMajmuo[$id];
+            }
+
+            foreach ($subtree as $id) {
+                foreach ($duasByCat[$id] ?? [] as $dua) {
+                    $lines = $db->table('majmuo_dualines')
+                        ->where('dua_id', $dua->dua_id)
+                        ->orderBy('cont_lineno')
+                        ->orderBy('cont_id')
+                        ->get()
+                        ->filter(fn ($line) => $this->lineIsActive($line))
+                        ->values();
+
+                    if ($lines->isEmpty()) {
+                        $skipped++;
+
+                        continue;
+                    }
+
+                    $parentLocal = $localByMajmuo[$id] ?? $rootId;
+                    $duaName = trim((string) ($dua->dua_name_guj ?: $dua->dua_name)) ?: 'Dua #'.$dua->dua_id;
+                    $duaEnglish = trim((string) ($dua->dua_name ?: '')) ?: $duaName;
+
+                    $hasTransliteration = false;
+                    foreach ($lines as $line) {
+                        [$ar, $tr, $tl] = $this->lineFields($line);
+                        if ($tl !== null) {
+                            $hasTransliteration = true;
+                            break;
+                        }
+                    }
+
+                    $duaCategoryId = $this->createImportCategory($duaName, $duaEnglish, $parentLocal, $languageCode, $hasTransliteration ? 1 : 0);
+                    $createdIds[] = $duaCategoryId;
+
+                    $firstItemId = null;
+                    $count = 0;
+                    foreach ($lines as $index => $line) {
+                        [$ar, $tr, $tl, $en] = $this->lineFields($line);
+                        $itemId = $db->table('items')->insertGetId([
+                            'category_id' => $duaCategoryId,
+                            'sequence' => 2 + $index,
+                            'language_title' => $duaName,
+                            'arabic' => $ar,
+                            'translation' => $tr,
+                            'transliteration' => $tl,
+                            'is_visible' => 1,
+                            'english' => $en,
+                            'is_line_by_line' => 1,
+                            'majmuo_cont_id' => (int) $line->cont_id,
+                        ]);
+                        if ($firstItemId === null) {
+                            $firstItemId = (int) $itemId;
+                        }
+                        $createdItemIds[] = (int) $itemId;
+                        $count++;
+                    }
+                    $itemCount += $count;
+
+                    $db->table('majmuo_local_map')->updateOrInsert(
+                        ['dua_id' => $dua->dua_id],
+                        [
+                            'dua_name' => (string) ($dua->dua_name ?? ''),
+                            'dua_name_guj' => (string) ($dua->dua_name_guj ?? ''),
+                            'local_category_id' => $duaCategoryId,
+                            'local_item_id' => $firstItemId,
+                            'local_title' => $duaName,
+                            'score' => null,
+                            'matched_lines' => $count,
+                            'matchable_lines' => $count,
+                            'status' => 'manual',
+                        ]
+                    );
+                }
+            }
+        });
+
+        $result = [
+            'root_category_id' => $createdIds[0] ?? 0,
+            'created_ids' => $createdIds,
+            'category_count' => count($createdIds),
+            'item_count' => $itemCount,
+            'skipped' => $skipped,
+        ];
+
+        $db->table('majmuo_category_imports')->insert([
+            'majmuo_cat_id' => $majmuoCatId,
+            'local_category_id' => $result['root_category_id'],
+            'created_ids' => json_encode($createdIds),
+            'item_ids' => json_encode($createdItemIds),
+            'category_count' => $result['category_count'],
+            'item_count' => $itemCount,
+            'user_id' => $userId,
+            'user_name' => $userName,
+            'created_at' => now()->toDateTimeString(),
+        ]);
+
+        CmsService::log(
+            'majmuo_category_import',
+            'categories',
+            $result['root_category_id'],
+            'Imported majmuo category "'.$rootName.'" (#'.$majmuoCatId.') as category #'.$result['root_category_id']
+                .' ('.$result['category_count'].' folder(s), '.$itemCount.' item(s))',
+            ['majmuo_cat_id' => $majmuoCatId, 'parent_id' => $parentId, 'skipped' => $skipped]
+        );
+
+        return $result;
+    }
+
+    /**
+     * Undo an accidental category import. Only works while the whole
+     * created subtree is still empty (no items, no new sub-categories).
+     *
+     * @return array<string, int>
+     */
+    public function revertMajmuoCategoryImport(int $importId): array
+    {
+        $this->ensureSchema();
+        $db = CmsService::db();
+
+        $import = $db->table('majmuo_category_imports')->where('id', $importId)->first();
+        if (! $import) {
+            throw new \RuntimeException('Move record not found.');
+        }
+        if ($import->reverted_at) {
+            throw new \RuntimeException('This move was already reverted.');
+        }
+
+        $createdIds = array_values(array_filter(array_map('intval', json_decode((string) $import->created_ids, true) ?: [])));
+        if ($createdIds === []) {
+            throw new \RuntimeException('Nothing to revert for this move.');
+        }
+        $idSet = array_flip($createdIds);
+
+        $rows = $db->table('categories')->whereIn('id', $createdIds)->get(['id', 'parent_id', 'lang_name'])->keyBy('id');
+
+        foreach ($db->table('categories')->whereIn('parent_id', $createdIds)->get(['id', 'lang_name']) as $child) {
+            if (! isset($idSet[(int) $child->id])) {
+                throw new \RuntimeException('Cannot revert: "'.($child->lang_name ?: 'category #'.$child->id)
+                    .'" was added inside the imported folder. Remove it first.');
+            }
+        }
+
+        $importedItemIds = array_flip(array_map('intval', json_decode((string) $import->item_ids, true) ?: []));
+
+        foreach ($db->table('items')->whereIn('category_id', $createdIds)->get(['id', 'category_id']) as $item) {
+            if (! isset($importedItemIds[(int) $item->id])) {
+                $name = $rows[(int) $item->category_id]->lang_name ?? ('category #'.$item->category_id);
+                throw new \RuntimeException('Cannot revert: content was added inside "'.$name.'". Remove it first.');
+            }
+        }
+
+        $depth = function (int $id) use ($rows): int {
+            $depth = 0;
+            $cur = $id;
+            $guard = 0;
+            while (isset($rows[$cur]) && $guard < 50) {
+                $depth++;
+                $cur = (int) ($rows[$cur]->parent_id ?? 0);
+                $guard++;
+            }
+
+            return $depth;
+        };
+
+        $ordered = $createdIds;
+        usort($ordered, fn ($a, $b) => $depth($b) <=> $depth($a));
+
+        foreach ($ordered as $catId) {
+            if ($rows->has($catId)) {
+                $db->table('items')->where('category_id', $catId)->delete();
+                $db->table('categories')->where('id', $catId)->delete();
+            }
+        }
+
+        $db->table('majmuo_category_imports')->where('id', $importId)->update([
+            'reverted_at' => now()->toDateTimeString(),
+        ]);
+
+        CmsService::log(
+            'majmuo_category_import_reverted',
+            'categories',
+            (int) $import->local_category_id,
+            'Reverted majmuo import #'.$importId.' (removed '.count($ordered).' category(ies))',
+            ['import_id' => $importId, 'majmuo_cat_id' => (int) $import->majmuo_cat_id]
+        );
+
+        return ['deleted' => count($ordered)];
+    }
+
+    private function createImportCategory(string $langName, string $englishName, int $parentId, string $languageCode, int $isTrans = 0, ?int $beforeId = null): int
+    {
+        return CmsService::insertCategory([
+            'parent_id' => $parentId > 0 ? $parentId : null,
+            'sequence' => 0,
+            'lang_name' => $langName,
+            'english_name' => $englishName,
+            'audio_url' => null,
+            'video_url' => null,
+            'duas_url' => null,
+            'local_audio_url' => null,
+            'local_video_url' => null,
+            'is_trans' => $isTrans,
+            'related1' => null,
+            'related2' => null,
+            'notify_hijri_date' => null,
+            'label1' => null,
+            'label2' => null,
+            'is_last_level' => 0,
+            'language_code' => $languageCode,
+            'content_source_id' => null,
+        ], $beforeId);
+    }
+
+    /**
      * Keep the Majmuo mirror in sync and record pending review changes.
      * Never edits local items.
      *
@@ -300,6 +848,10 @@ class MajmuoService
         ini_set('memory_limit', '512M');
         $this->ensureSchema();
         $db = CmsService::db();
+
+        if (! $dryRun) {
+            $this->syncMirrorCategories();
+        }
 
         $metaRows = $this->api->fetchDuas();
         if (! is_array($metaRows)) {

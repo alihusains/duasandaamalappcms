@@ -13,6 +13,8 @@ class MajmuoApi
 {
     public const BASE_URL = 'https://majmuo.com/webservices/';
 
+    public const AUDIO_BASE_URL = 'https://majmuo.com/data/audio/';
+
     public const HEADERS = [
         'accept' => 'application/json',
         'accept-language' => 'en-US,en;q=0.9',

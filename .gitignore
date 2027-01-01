@@ -26,3 +26,11 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Local Qoder settings
+/.qoder/
+
+# Oversized scraper database dumps (over GitHub 100MB limit)
+/duas.org/duas.db
+/duas.org/duas_optimized.db
+/duas.org/frontend/duas.db

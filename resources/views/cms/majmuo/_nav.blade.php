@@ -1,5 +1,6 @@
 @php
     $majmuoPendingTotal = $stats['pending_total'] ?? null;
+    $majmuoNewDuaTotal = $stats['pending_by_type']['new_dua'] ?? null;
 @endphp
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
     <div>
@@ -19,6 +20,19 @@
             @if ($majmuoPendingTotal !== null)
                 <span class="badge {{ $majmuoPendingTotal > 0 ? 'text-bg-danger' : 'badge-soft' }} ms-1">{{ $majmuoPendingTotal }}</span>
             @endif
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('admin.cms.majmuo.place') ? 'active' : '' }}" href="{{ route('admin.cms.majmuo.place') }}">
+            <i class="bi bi-box-arrow-in-down me-1"></i> Add to DNA App
+            @if ($majmuoNewDuaTotal !== null)
+                <span class="badge {{ $majmuoNewDuaTotal > 0 ? 'text-bg-success' : 'badge-soft' }} ms-1">{{ $majmuoNewDuaTotal }}</span>
+            @endif
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('admin.cms.majmuo.categories') || request()->routeIs('admin.cms.majmuo.categories.*') ? 'active' : '' }}" href="{{ route('admin.cms.majmuo.categories') }}">
+            <i class="bi bi-folder-symlink me-1"></i> Majmuo Categories
         </a>
     </li>
     <li class="nav-item">

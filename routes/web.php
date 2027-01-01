@@ -170,6 +170,14 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
             Route::get('/pending', [MajmuoController::class, 'pending'])->name('pending');
             Route::post('/pending/apply', [MajmuoController::class, 'applyPending'])->name('pending.apply');
             Route::post('/pending/reject', [MajmuoController::class, 'rejectPending'])->name('pending.reject');
+            Route::get('/place', [MajmuoController::class, 'place'])->name('place');
+            Route::post('/place/confirm', [MajmuoController::class, 'placeConfirm'])->name('place.confirm');
+            Route::post('/place/folder', [MajmuoController::class, 'placeFolder'])->name('place.folder');
+            Route::get('/categories', [MajmuoController::class, 'catNav'])->name('categories');
+            Route::post('/categories/import', [MajmuoController::class, 'catImport'])->name('categories.import');
+            Route::get('/categories/moves', [MajmuoController::class, 'catMoves'])->name('categories.moves');
+            Route::post('/categories/revert', [MajmuoController::class, 'catRevert'])->name('categories.revert');
+            Route::post('/categories/reorder', [MajmuoController::class, 'catReorder'])->name('categories.reorder');
             Route::get('/events', [MajmuoController::class, 'events'])->name('events');
             Route::get('/today', [MajmuoController::class, 'today'])->name('today');
             Route::get('/history', [MajmuoController::class, 'history'])->name('history');
